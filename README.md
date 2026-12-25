@@ -9,7 +9,10 @@ PS1 games: put your games in a folder, pick one from the list, and the emulator 
 > **Status:** tested in the PCSX2 emulator only. It has not been confirmed on a real PS2 yet, so speed and sound on
 > a console are unknown. Reports are welcome.
 
-No games, covers, BIOS files or compiled programs are included. Use games you have the right to use.
+**[Download the latest version](https://github.com/ironsniper1/PS2-NES-RiptOPL/releases)**: get the
+`PS2-NES-RiptOPL` zip, which has both programs, the Windows helpers and a guide.
+
+No games, covers or BIOS files are included. Use games you have the right to use.
 
 ## Features
 
@@ -30,7 +33,8 @@ No games, covers, BIOS files or compiled programs are included. Use games you ha
 
 ## Using it
 
-Build the two programs first ([see below](#building)), then set up your drive like this:
+Unzip the [download](https://github.com/ironsniper1/PS2-NES-RiptOPL/releases), or [build it yourself](#building), then
+set up your drive like this:
 
 ```
 USB drive
@@ -81,7 +85,10 @@ Super Mario Bros. 2 and Super Mario Bros. 3.
 
 ## Building
 
-Both builds need Linux or WSL.
+You only need this to change the code. Both builds need Linux or WSL.
+
+The emulator's full source is here. RiptOPL's is not: it is a separate project, so this repository holds only the
+changes to it, and the steps below download the original and add them.
 
 ### The emulator
 
