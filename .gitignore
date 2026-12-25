@@ -9,6 +9,10 @@ __pycache__/
 *.nes
 *.NES
 *.sav
+*.sfc
+*.smc
+*.srm
 release/NES/
+release/SNES/
 release/ART/
 release/pc-test/work/

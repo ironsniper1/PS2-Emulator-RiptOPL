@@ -1,34 +1,44 @@
-# NES games in RiptOPL (PlayStation 2)
+# NES and SNES games in RiptOPL (PlayStation 2)
 
-A small NES emulator for the PlayStation 2, plus a version of
-[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) with an **NES tab** and box art. The full source of both is here. It works much like POPS does for
-PS1 games: put your games in a folder, pick one from the list, and the emulator starts with that game.
+Two emulators for the PlayStation 2, one for NES and one for SNES games, plus a version of
+[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) with an **NES tab**, an **SNES tab** and box art. The full source of
+everything is here. It works much like POPS does for PS1 games: put your games in a folder, pick one from the list, and
+the emulator starts with that game.
 
 ![The NES tab in RiptOPL, showing the included demo game](docs/nes-tab.png)
+
+![The SNES tab in RiptOPL, showing the included demo game](docs/snes-tab.png)
 
 > **Status:** tested in the PCSX2 emulator only. It has not been confirmed on a real PS2 yet, so speed and sound on
 > a console are unknown. Reports are welcome.
 
 **[Download the latest version](https://github.com/ironsniper1/PS2-NES-RiptOPL/releases)**: get the
-`PS2-NES-RiptOPL` zip, which has both programs, the Windows helpers and a guide.
+`PS2-NES-RiptOPL` zip, which has all three programs, the Windows helpers and a guide.
 
 No games, covers or BIOS files are included. Use games you have the right to use.
 
 ## Features
 
-**NES tab in RiptOPL**
-- Lists every `.nes` file in the `NES` folder of your drive, and hides itself when there are none
+**NES and SNES tabs in RiptOPL**
+- List the games in the `NES` and `SNES` folders of your drive; each tab hides itself when it has none
 - Box art in the list and in the larger cover view, flat or 3D-style
 - Leaving a game returns you to RiptOPL
 
-**Emulator (`nes.elf`)**
+**NES emulator (`nes.elf`)**, written for this project
 - All five NES sound channels, two controllers, and battery saves kept as files on the drive
-- 60 Hz picture with the pixel shape of a real NES on a 4:3 screen
-- If a frame runs late it skips drawing, not game time, so games and music keep their speed
+
+**SNES emulator (`snes.elf`)**, a port of Snes9x 2005 with its slow parts rewritten for the PS2
+- `.sfc` and `.smc` games, NTSC at 60 Hz and PAL at 50 Hz, two controllers, stereo sound
+- Battery saves as `.srm` files, which Snes9x and RetroArch can also use
+- About 1.6 times as fast as the plain port in a heavy test scene ([details](#speed-of-the-snes-emulator))
+
+**Both emulators**
+- The pixel shape of the real console on a 4:3 screen
+- If a frame runs late they skip drawing, not game time, so games and music keep their speed
 - Can also be used without RiptOPL
 
 **Windows helpers**
-- A script that downloads covers for the games in your `NES` folder and shrinks them for the PS2
+- A script that downloads covers for the games in your folders and shrinks them for the PS2
 - A double-click test that runs everything in PCSX2 with its own settings
 
 ## Using it
@@ -38,10 +48,14 @@ set up your drive like this:
 
 ```
 USB drive
-  NES/nes.elf                the emulator
-  NES/Some Game.nes          your games, unzipped
-  NES/SAVES/Some Game.sav    made by the emulator
-  ART/Some Game_COV.png      optional cover
+  NES/nes.elf                    the NES emulator
+  NES/Some Game.nes              your games, unzipped
+  NES/SAVES/Some Game.sav        made by the emulator
+  SNES/snes.elf                  the SNES emulator
+  SNES/Other Game.sfc            or .smc
+  SNES/SAVES/Other Game.srm      made by the emulator
+  ART/Some Game_COV.png          optional cover for an NES game
+  ART/Other Game.sfc_COV.png     optional cover for an SNES game
 ```
 
 Start `riptopl-packed.elf` the way you normally start RiptOPL. If USB games do not show up, turn on USB in RiptOPL's
@@ -51,16 +65,21 @@ settings.
 
 ### Controls
 
-| PS2 | NES |
-|---|---|
-| D-pad or left stick | D-pad |
-| Cross or Circle | A |
-| Square or Triangle | B |
-| START, SELECT | START, SELECT |
-| L3 + R3 | Reset |
-| L1 + L2 + R1 + R2 + SELECT + START | Save and leave the game |
+| PS2 | NES | SNES |
+|---|---|---|
+| D-pad or left stick | D-pad | D-pad |
+| Cross | A | B |
+| Circle | A | A |
+| Square | B | Y |
+| Triangle | B | X |
+| L1 or L2, R1 or R2 | | L, R |
+| START, SELECT | START, SELECT | START, SELECT |
+| L3 + R3 | Reset | Reset |
+| L1 + L2 + R1 + R2 + SELECT + START | Save and leave the game | The same |
 
 ## Compatibility
+
+### NES
 
 Supported cartridge types (iNES mappers):
 
@@ -83,35 +102,65 @@ Known limits:
 Tried so far in PCSX2, for the first moments of each game only: Super Mario Bros. + Duck Hunt (the Mario half),
 Super Mario Bros. 2 and Super Mario Bros. 3.
 
+### SNES
+
+So far this has been tested only with test programs written for this project, **not with commercial games**. In those,
+the picture and sound of every frame match the original Snes9x core, which had one bug fixed first (it read past the end of
+video memory).
+
+Known limits:
+- Ordinary cartridges should do best. Games with an extra chip (Super FX, SA-1, DSP, S-DD1, SPC7110 and others) use
+  Snes9x's code for it, untested here; Super FX and SA-1 games will probably be slow
+- No multitap, mouse or Super Scope
+- The clock in the few cartridges that have one is not saved
+- Games up to 8 MB
+
+### Speed of the SNES emulator
+
+Time the PS2's main processor needs for one frame, measured in PCSX2, where 100% is all of a 1/60 second. The demo is made
+to be heavy: every layer filled with random tiles, transparency, many sprites and eight sound channels.
+
+| Test | Plain port | This version |
+|---|---|---|
+| Demo, drawing the picture | 150% | 95% |
+| Demo, picture skipped | 30% | 25% |
+| Processor test | 35% | 27% |
+| Sound test | 47% | 38% |
+
+PCSX2 does not imitate the PS2's memory caches, so a real console will be slower than this by an unknown amount.
+
 ## Building
 
-You only need this to change the code. Both builds need Linux or WSL.
+You only need this to change the code. All of it needs Linux or WSL.
 
-### The emulator
+### The emulators
 
 Needs the [ps2dev](https://github.com/ps2dev/ps2dev) toolchain with PS2SDK and gsKit, and `PS2DEV`, `PS2SDK` and
 `GSKIT` set.
 
 ```sh
-cd nes-emu
-make          # writes build/nes.elf
+make -C nes-emu       # writes nes-emu/build/nes.elf
+make -C snes-emu      # writes snes-emu/build/snes.elf
 ```
 
-The tests run on the PC and need only `gcc`:
+The NES tests run on the PC and need only `gcc`:
 
 ```sh
-make test
+make -C nes-emu test
 ```
 
-`tests/make_demo.py` writes a small original NES game for trying things out:
+These write small original programs for trying things out, a demo for each console and the SNES test programs:
 
 ```sh
-python3 tests/make_demo.py demo.nes
+python3 nes-emu/tests/make_demo.py demo.nes
+python3 snes-emu/tests/make_roms.py roms
 ```
 
-### RiptOPL with the NES tab
+`snes-emu/tests/run.c` runs a game on the PC and prints checksums of each frame, for comparing two versions of the core.
 
-The `RiptOPL` folder is the complete source of RiptOPL at commit `8596171` with the NES tab already added. It uses its
+### RiptOPL with the tabs
+
+The `RiptOPL` folder is the complete source of RiptOPL at commit `8596171` with the NES and SNES tabs already added. It uses its
 own SDK, [ps2build](https://github.com/ps2build), which the first command downloads.
 
 ```sh
@@ -127,12 +176,14 @@ python3 tools/build.py                    # writes build/bin/riptopl-packed.elf
 RiptOPL's `ship` folder is left out. It holds compiled programs by other authors, such as Ember and POPSTARTER, which
 the build does not use; get them from [RiptOPL's own releases](https://github.com/NathanNeurotic/RiptOPL/releases).
 
-To see exactly what was changed, read [riptopl-nes.patch](riptopl-nes/riptopl-nes.patch). To add the NES tab to a
+To see exactly what was changed, read [riptopl-nes.patch](riptopl-nes/riptopl-nes.patch). To add the tabs to a
 newer RiptOPL, run `python3 riptopl-nes/apply.py <RiptOPL folder>`; it stops if something it expects has moved.
+
 ### Testing on a PC
 
-Copy `nes.elf` to `release/NES/` and `riptopl-packed.elf` to `release/`, add `.nes` files to `release/NES/`, then
-double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 already set up with your own BIOS.
+Copy `nes.elf` to `release/NES/`, `snes.elf` to `release/SNES/` and `riptopl-packed.elf` to `release/`, add games to those
+two folders, then double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 already set up with your own
+BIOS.
 
 ## How it works
 
@@ -141,24 +192,31 @@ double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 alread
 | `nes-emu/core` | The NES itself in portable C: CPU, picture, sound and cartridges. No PS2 code. |
 | `nes-emu/ps2` | The PS2 side: files, controllers, video, sound and saves |
 | `nes-emu/tests` | Tests for the core, a demo game generator and a command-line runner |
-| `RiptOPL` | The full source of RiptOPL with the NES tab in it |
+| `snes-emu/core` | Snes9x 2005, with drawing, sound mixing, memory access and timing reworked for speed |
+| `snes-emu/ps2`, `snes-emu/tests` | The PS2 side and the speed test; the test programs and a command-line runner |
+| `RiptOPL` | The full source of RiptOPL with the NES and SNES tabs in it |
 | `riptopl-nes` | Only the changes to RiptOPL, as a patch and as a script, for adding them to newer versions |
 | `release` | The player's guide, cover downloader and PC test |
 
-RiptOPL starts the emulator with `nes.elf <game.nes> -k -r=<elf>`. `-k` keeps RiptOPL's drivers running, so the drive
+RiptOPL starts an emulator with `nes.elf <game.nes> -k -r=<elf>`. `-k` keeps RiptOPL's drivers running, so the drive
 stays mounted, and `-r` names the program to return to.
 
 ## Credits and license
 
 - [RiptOPL](https://github.com/NathanNeurotic/RiptOPL) by NathanNeurotic, a fork of
   [Open PS2 Loader](https://github.com/ps2homebrew/Open-PS2-Loader) by Ifcaro, jimmikaelkael and many others.
-  The `RiptOPL` folder is their work, modified here to add the NES tab. See its [credits](RiptOPL/CREDITS).
+  The `RiptOPL` folder is their work, modified here to add the NES and SNES tabs. See its [credits](RiptOPL/CREDITS).
+- [Snes9x](https://www.snes9x.com/) by Gary Henderson, Jerremy Koot and many others, through libretro's
+  [Snes9x 2005](https://github.com/libretro/snes9x2005) (commit `a79dfe9`), modified here for the PS2
 - [PS2SDK, gsKit and the ps2dev toolchain](https://github.com/ps2dev)
 - Covers are downloaded from the
-  [libretro thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System) collection
-  and belong to their owners.
+  [libretro thumbnails](https://github.com/libretro-thumbnails) collection and belong to their owners.
 
 Licensed under the Academic Free License version 3.0, the license RiptOPL uses. See [LICENSE](LICENSE). Third-party parts
 inside `RiptOPL` keep their own licenses, which are next to their files.
+
+**The exception is `snes-emu` and `snes.elf`: they are Snes9x and derived from it, free for non-commercial use only.** They
+may not be sold or put in anything that is. Their terms are in [snes-emu/copyright](snes-emu/copyright), which has to go
+with every copy.
 
 This is an unofficial fan project, not connected to or endorsed by Nintendo, Sony or the RiptOPL project.

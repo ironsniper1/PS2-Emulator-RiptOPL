@@ -39,7 +39,7 @@
 #include "include/httpsupport.h"
 #include "include/hddsupport.h"
 #include "include/appsupport.h"
-#include "include/nessupport.h"
+#include "include/romsupport.h"
 #include "include/favsupport.h"
 #include "include/folderbrowse.h" // folderDepth -- favourites suppression inside subfolders
 #include "include/mmcesupport.h"  // mmceLoadModules() -- MMCE boot branch of resolveBootDirToMass
@@ -222,7 +222,7 @@ static void itemExecSelect(struct menu_item *curMenu)
                     return;
                 }
                 guiMarkLaunchTransitionPlayed(1);
-                if (support->mode != NES_MODE)
+                if (!isRomMode(support->mode))
                     itemRecordRecent(support, &curMenu->current->item);
                 gsOf(support)->launch(support, launchId, configSet);
                 if (ownsConfig)
@@ -272,8 +272,8 @@ void itemExecRefresh(struct menu_item *curMenu)
         // again or shows as missing (a removed cover stayed until the console restarted).
         cacheDropLoadedArt();
         ps1CacheForceRefresh(support->mode);
-        if (support->mode == NES_MODE)
-            libViewMarkDirty(NES_MODE);
+        if (isRomMode(support->mode))
+            libViewMarkDirty(support->mode);
         // FAV has no device to rescan: loadFavourites() re-reads favourites.bin and schedules its
         // own rebuild. HDD's VCD view is intentionally cached across ordinary L3 flips, so an
         // explicit user Refresh must invalidate that cache before posting the deferred update.
@@ -443,7 +443,7 @@ void itemExecFav(struct menu_item *curMenu)
     if (!support)
         return;
 
-    if (support->mode == NES_MODE) // not kept in favourites.bin: it knows PS2, PS1 and app rows
+    if (isRomMode(support->mode)) // not kept in favourites.bin: it knows PS2, PS1 and app rows
         return;
 
     submenu_item_t *it = &curMenu->current->item;
@@ -612,7 +612,7 @@ void itemExecTriangle(struct menu_item *curMenu)
             // The app menu has only Rename and Delete, which a read-only server would drop
             if (menuCheckParentalLock() == 0 && itemTriangleSameRow(curMenu, &row) && gEnableWrite &&
                 !(support->mode == APP_MODE && appIsReadOnly(support, row.id)) &&
-                !(support->mode == NES_MODE && nesIsReadOnly(row.id))) {
+                !(isRomMode(support->mode) && romIsReadOnly(support->mode, row.id))) {
                 menuInitAppMenu();
                 guiSwitchScreen(GUI_SCREEN_APP_MENU);
             }

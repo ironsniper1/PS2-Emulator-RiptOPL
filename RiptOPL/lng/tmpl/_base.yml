@@ -3284,3 +3284,9 @@ gui_strings:
 - comment: Shown with the missing file's path.
   label: NES_ELF_MISSING
   string: "The NES emulator is missing. Copy nes.elf into the NES folder of this device."
+- comment: Page title, the console's name.
+  label: SNES
+  string: SNES
+- comment: Shown with the missing file's path.
+  label: SNES_ELF_MISSING
+  string: "The SNES emulator is missing. Copy snes.elf into the SNES folder of this device."

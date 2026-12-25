@@ -24,10 +24,14 @@ enum IO_MODES {
     UDPFS_MODE, // reserved (item 6); appended last so existing mode values don't shift
     HTTP_MODE,  // games.csv catalog + byte-range ISO reads; appended for the same reason
     MMCE_MODE1, // mmce1: (Slot 2); appended last so existing mode values don't shift
-    NES_MODE,   // NES/*.nes from every device (nessupport.h); appended for the same reason
+    NES_MODE,   // NES/*.nes from every device (romsupport.h); appended for the same reason
+    SNES_MODE,  // SNES/*.sfc and *.smc, likewise
 
     MODE_COUNT
 };
+
+// A console page, gathered from the other devices
+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
 
 typedef struct
 {

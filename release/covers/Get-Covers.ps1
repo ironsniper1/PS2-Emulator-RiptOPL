@@ -1,9 +1,10 @@
 <#
-Finds box art for the games in <drive>\NES and saves it as <drive>\ART\<game>_COV.png, sized for the PS2.
+Finds box art for the games in <drive>\NES and <drive>\SNES and saves it in <drive>\ART, sized for the PS2:
+"Game.nes" gets "Game_COV.png", "Game.sfc" gets "Game.sfc_COV.png".
 The pictures come from the libretro thumbnails collection on GitHub.
 
-  Get-NesCovers.ps1                       asks for what it needs
-  Get-NesCovers.ps1 -Drive E: -Style 3D
+  Get-Covers.ps1                       asks for what it needs
+  Get-Covers.ps1 -Drive E: -Style 3D
   -Replace   also remake covers that are already there
   -List      only show which picture each game would get; nothing is saved
 #>
@@ -12,27 +13,32 @@ param(
     [ValidateSet('Flat', '3D')][string]$Style,
     [switch]$Replace,
     [switch]$List,
-    [string]$ListUrl = 'https://api.github.com/repos/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/git/trees/master?recursive=1',
-    [string]$ImageUrl = 'https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/'
+    [string]$ListUrl = 'https://api.github.com/repos/libretro-thumbnails/{0}/git/trees/master?recursive=1',
+    [string]$ImageUrl = 'https://raw.githubusercontent.com/libretro-thumbnails/{0}/master/Named_Boxarts/'
+)
+$consoles = @(
+    @{ Name = 'NES'; Match = '\.nes$'; Art = 'Nintendo_-_Nintendo_Entertainment_System' }
+    @{ Name = 'SNES'; Match = '\.(sfc|smc)$'; Art = 'Nintendo_-_Super_Nintendo_Entertainment_System' }
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $asked = -not $Drive
 
 if (-not $Drive) {
-    $found = @([IO.DriveInfo]::GetDrives() | Where-Object { $_.IsReady -and (Test-Path -LiteralPath (Join-Path $_.Name 'NES')) } | ForEach-Object { $_.Name })
+    $found = @([IO.DriveInfo]::GetDrives() | Where-Object { $_.IsReady -and ((Test-Path -LiteralPath (Join-Path $_.Name 'NES')) -or (Test-Path -LiteralPath (Join-Path $_.Name 'SNES'))) } | ForEach-Object { $_.Name })
     if ($found.Count -eq 1) {
         $Drive = $found[0]
-        Write-Host "Found an NES folder on $Drive"
+        Write-Host "Found your games on $Drive"
     } else {
-        $Drive = Read-Host 'Which drive has your NES folder (for example E:)'
+        $Drive = Read-Host 'Which drive has your NES or SNES folder (for example E:)'
     }
 }
 if ($Drive -match '^[A-Za-z]:?$') { $Drive = $Drive.Substring(0, 1) + ':\' }
-$nes = Join-Path $Drive 'NES'
-if (-not (Test-Path -LiteralPath $nes)) { Write-Host "There is no NES folder in $Drive"; exit 1 }
-$games = @([IO.Directory]::GetFiles($nes) | Where-Object { $_ -like '*.nes' } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) } | Sort-Object)
-if (-not $games.Count) { Write-Host "There are no .nes files in $nes"; exit 1 }
+foreach ($c in $consoles) {
+    $folder = Join-Path $Drive $c.Name
+    $c.Games = @(if (Test-Path -LiteralPath $folder) { [IO.Directory]::GetFiles($folder) | Where-Object { $_ -match $c.Match } | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object })
+}
+if (-not ($consoles | Where-Object { $_.Games.Count })) { Write-Host "There are no .nes, .sfc or .smc files in the NES and SNES folders of $Drive"; exit 1 }
 
 if (-not $Style) {
     $Style = 'Flat'
@@ -42,7 +48,7 @@ if ($asked -and -not $List -and -not $Replace) { $Replace = (Read-Host 'Replace 
 
 Add-Type -ReferencedAssemblies System.Drawing @'
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.IO;
-public static class NesCover {
+public static class GameCover {
     // At most this big: 256 x 360 with transparency still fits the memory RiptOPL sets aside for one cover
     const int W = 256, H = 360;
 
@@ -102,17 +108,32 @@ public static class NesCover {
             Put(g, src, new RectangleF(x, (height - h) / 2, 1, h), new RectangleF(at, 0, step, src.Height), light0 + (light1 - light0) * t);
         }
     }
-    public static byte[] Make(byte[] data, bool box, string title) {
-        using (MemoryStream ms = new MemoryStream(data))
-        using (Image src = Image.FromStream(ms))
+    // SNES boxes are mostly wider than high, and RiptOPL draws them in a square: the rest of it is left clear
+    static byte[] Save(Bitmap b, bool square) {
         using (MemoryStream result = new MemoryStream()) {
-            if (!box) {
-                double k = Math.Min(1.0, Math.Min((double)W / src.Width, (double)H / src.Height));
-                using (Bitmap b = Flat(src, Math.Max(1, (int)Math.Round(src.Width * k)), Math.Max(1, (int)Math.Round(src.Height * k)), PixelFormat.Format24bppRgb))
-                    b.Save(result, ImageFormat.Png);
-                return result.ToArray();
+            if (!square) b.Save(result, ImageFormat.Png);
+            else using (Bitmap s = new Bitmap(W, W, PixelFormat.Format32bppArgb)) {
+                using (Graphics g = Graphics.FromImage(s)) g.DrawImage(b, new Rectangle((W - b.Width) / 2, (W - b.Height) / 2, b.Width, b.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel);
+                s.Save(result, ImageFormat.Png);
             }
-            int cw = W * 2, ch = H * 2, edge = 62; // drawn at twice the size, then reduced
+            return result.ToArray();
+        }
+    }
+    public static byte[] Make(byte[] data, bool box, string title, bool square) {
+        using (MemoryStream ms = new MemoryStream(data))
+        using (Image src = Image.FromStream(ms)) {
+            int maxH = square ? W : H;
+            if (!box) {
+                double k = Math.Min(1.0, Math.Min((double)W / src.Width, (double)maxH / src.Height));
+                using (Bitmap b = Flat(src, Math.Max(1, (int)Math.Round(src.Width * k)), Math.Max(1, (int)Math.Round(src.Height * k)), PixelFormat.Format24bppRgb))
+                    return Save(b, square);
+            }
+            int w = W, h = H, edge = 62;
+            if (square) { // the box keeps the picture's shape, wide or tall
+                double k = Math.Min((double)(W - edge / 2) / src.Width, (double)W / src.Height);
+                w = (int)Math.Round(src.Width * k) + edge / 2; h = (int)Math.Round(src.Height * k);
+            }
+            int cw = w * 2, ch = h * 2; // drawn at twice the size, then reduced
             using (Bitmap front = Flat(src, cw - edge, ch, PixelFormat.Format32bppArgb))
             using (Bitmap spine = Spine(front, title, edge * 2, ch * 2))
             using (Bitmap big = new Bitmap(cw, ch, PixelFormat.Format32bppArgb)) {
@@ -122,12 +143,11 @@ public static class NesCover {
                     Side(g, spine, 2, edge, ch * 0.93f, ch - 4f, ch, 0.55f, 0.9f);
                     Side(g, front, edge, cw - 2, ch - 4f, ch * 0.93f, ch, 1f, 0.95f);
                 }
-                using (Bitmap b = new Bitmap(W, H, PixelFormat.Format32bppArgb)) {
-                    using (Graphics g = Canvas(b)) Put(g, big, new RectangleF(0, 0, W, H), new RectangleF(0, 0, cw, ch), 1f);
-                    b.Save(result, ImageFormat.Png);
+                using (Bitmap b = new Bitmap(w, h, PixelFormat.Format32bppArgb)) {
+                    using (Graphics g = Canvas(b)) Put(g, big, new RectangleF(0, 0, w, h), new RectangleF(0, 0, cw, ch), 1f);
+                    return Save(b, square);
                 }
             }
-            return result.ToArray();
         }
     }
 }
@@ -154,52 +174,56 @@ function Get-Rank([string]$art, [string]$region) {
     $rank * 1000 + $art.Length
 }
 
-Write-Host 'Reading the list of covers...'
-$web = New-Object Net.WebClient
-$web.Encoding = [Text.Encoding]::UTF8
-$web.Headers['User-Agent'] = 'nes-covers'
-try { $json = $web.DownloadString($ListUrl) } catch { Write-Host "Could not reach the cover collection: $($_.Exception.GetBaseException().Message)"; exit 1 }
-$exact = @{}
-$byKey = @{}
-foreach ($m in [regex]::Matches($json, '"path"\s*:\s*"Named_Boxarts/((?:[^"\\]|\\.)+)\.png"')) {
-    $art = [regex]::Unescape($m.Groups[1].Value)
-    $exact[$art] = $art
-    if ($art -match '\[(h|t|p|b)\d*\b') { continue } # hacks and bad dumps only count for an exact name
-    $key = Get-Key $art
-    if ($key) { if (-not $byKey.ContainsKey($key)) { $byKey[$key] = New-Object Collections.ArrayList }; [void]$byKey[$key].Add($art) }
-}
-if (-not $exact.Count) { Write-Host 'The cover collection sent no list. Try again later.'; exit 1 }
-
 $artDir = Join-Path $Drive 'ART'
 if (-not $List) { [void][IO.Directory]::CreateDirectory($artDir) }
 $made = 0; $kept = 0; $missing = @(); $failed = @()
-foreach ($game in $games) {
-    $out = Join-Path $artDir ($game + '_COV.png')
-    if (-not $Replace -and -not $List -and [IO.File]::Exists($out)) { $kept++; continue }
-
-    $art = $exact[($game -replace '[&*/:`<>?\\|"]', '_')]
-    if (-not $art) {
-        $region = Get-Region $game
-        $art = $byKey[(Get-Key $game)] | Sort-Object { Get-Rank $_ $region } | Select-Object -First 1
+$web = New-Object Net.WebClient
+$web.Encoding = [Text.Encoding]::UTF8
+foreach ($c in $consoles) {
+    if (-not $c.Games.Count) { continue }
+    Write-Host "Reading the list of $($c.Name) covers..."
+    $web.Headers['User-Agent'] = 'covers'
+    try { $json = $web.DownloadString(($ListUrl -f $c.Art)) } catch { Write-Host "Could not reach the cover collection: $($_.Exception.GetBaseException().Message)"; exit 1 }
+    $exact = @{}
+    $byKey = @{}
+    foreach ($m in [regex]::Matches($json, '"path"\s*:\s*"Named_Boxarts/((?:[^"\\]|\\.)+)\.png"')) {
+        $art = [regex]::Unescape($m.Groups[1].Value)
+        $exact[$art] = $art
+        if ($art -match '\[(h|t|p|b)\d*\b') { continue } # hacks and bad dumps only count for an exact name
+        $key = Get-Key $art
+        if ($key) { if (-not $byKey.ContainsKey($key)) { $byKey[$key] = New-Object Collections.ArrayList }; [void]$byKey[$key].Add($art) }
     }
-    if (-not $art) { $missing += $game; continue }
-    if ($List) { Write-Host "$game  ->  $art"; continue }
-    try {
-        $file = $art + '.png'
-        for ($hop = 0; ; $hop++) {
-            $web.Headers['User-Agent'] = 'nes-covers'
-            $data = $web.DownloadData($ImageUrl + [Uri]::EscapeDataString($file))
-            if ($data.Length -gt 8 -and $data[0] -eq 0x89 -and $data[1] -eq 0x50) { break }
-            if ($hop -ge 3 -or $data.Length -gt 300) { throw 'the file is not a picture' }
-            $file = ([Text.Encoding]::UTF8.GetString($data).Trim() -split '/')[-1] # an entry that names another one
+    if (-not $exact.Count) { Write-Host 'The cover collection sent no list. Try again later.'; exit 1 }
+
+    foreach ($file in $c.Games) {
+        $game = [IO.Path]::GetFileNameWithoutExtension($file)
+        $out = Join-Path $artDir ($(if ($c.Name -eq 'SNES') { $file } else { $game }) + '_COV.png')
+        if (-not $Replace -and -not $List -and [IO.File]::Exists($out)) { $kept++; continue }
+
+        $art = $exact[($game -replace '[&*/:`<>?\\|"]', '_')]
+        if (-not $art) {
+            $region = Get-Region $game
+            $art = $byKey[(Get-Key $game)] | Sort-Object { Get-Rank $_ $region } | Select-Object -First 1
         }
-        $png = [NesCover]::Make($data, $Style -eq '3D', (Get-Title $game))
-        [IO.File]::WriteAllBytes($out + '.tmp', $png)
-        if ([IO.File]::Exists($out)) { [IO.File]::Delete($out) }
-        [IO.File]::Move($out + '.tmp', $out)
-        $made++
-        Write-Host "$game"
-    } catch { $failed += "$game ($($_.Exception.GetBaseException().Message))" }
+        if (-not $art) { $missing += $game; continue }
+        if ($List) { Write-Host "$game  ->  $art"; continue }
+        try {
+            $picture = $art + '.png'
+            for ($hop = 0; ; $hop++) {
+                $web.Headers['User-Agent'] = 'covers'
+                $data = $web.DownloadData(($ImageUrl -f $c.Art) + [Uri]::EscapeDataString($picture))
+                if ($data.Length -gt 8 -and $data[0] -eq 0x89 -and $data[1] -eq 0x50) { break }
+                if ($hop -ge 3 -or $data.Length -gt 300) { throw 'the file is not a picture' }
+                $picture = ([Text.Encoding]::UTF8.GetString($data).Trim() -split '/')[-1] # an entry that names another one
+            }
+            $png = [GameCover]::Make($data, $Style -eq '3D', (Get-Title $game), $c.Name -eq 'SNES')
+            [IO.File]::WriteAllBytes($out + '.tmp', $png)
+            if ([IO.File]::Exists($out)) { [IO.File]::Delete($out) }
+            [IO.File]::Move($out + '.tmp', $out)
+            $made++
+            Write-Host "$game"
+        } catch { $failed += "$game ($($_.Exception.GetBaseException().Message))" }
+    }
 }
 Write-Host ''
 if (-not $List) { Write-Host "$made saved, $kept already there." }

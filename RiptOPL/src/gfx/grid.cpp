@@ -500,6 +500,7 @@ static int gridGlyphFor(struct menu_list *m)
             return gAllGames ? GRID_GLYPH_ALL : GRID_GLYPH_STAR;
         case APP_MODE:
         case NES_MODE:
+        case SNES_MODE:
             return GRID_GLYPH_APPS;
         case HDD_MODE:
             return GRID_GLYPH_HDD;

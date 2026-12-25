@@ -1,5 +1,5 @@
 <#
-Tries RiptOPL and the NES emulator in PCSX2. The NES and ART folders next to pc-test are packed into a disk image that
+Tries RiptOPL and the emulators in PCSX2. The NES, SNES and ART folders next to pc-test are packed into a disk image that
 PCSX2 plugs in as a USB stick. PCSX2 gets its own settings folder here, copied from yours, so
 your normal PCSX2 settings are only read.
 #>
@@ -20,16 +20,21 @@ $userIni = Join-Path $Settings 'inis\PCSX2.ini'
 foreach ($need in $Pcsx2, $userIni) {
     if (-not (Test-Path -LiteralPath $need)) { Write-Host "Not found: $need"; Write-Host 'PCSX2 has to be installed and set up with your BIOS first.'; exit 1 }
 }
-foreach ($d in "$release\NES", "$release\ART", "$work\opl", "$work\data\PCSX2\inis") { [void][IO.Directory]::CreateDirectory($d) }
+foreach ($d in "$release\NES", "$release\SNES", "$release\ART", "$work\opl", "$work\data\PCSX2\inis") { [void][IO.Directory]::CreateDirectory($d) }
 Copy-Item -LiteralPath "$release\riptopl-packed.elf" "$work\opl\riptopl.elf" -Force
 if (-not (Test-Path "$work\opl\settings_riptopl.cfg")) { [IO.File]::WriteAllText("$work\opl\settings_riptopl.cfg", "usb_mode=2`r`nenable_usb=1`r`n") }
 
-$games = @([IO.Directory]::GetFiles("$release\NES") | Where-Object { $_ -like '*.nes' })
-Write-Host "$($games.Count) NES game(s) in $release\NES"
-if (-not $games.Count) { Write-Host 'Put your .nes files in that folder, then start this again.'; exit 1 }
-$bare = @($games | Where-Object { -not (Test-Path -LiteralPath "$release\ART\$([IO.Path]::GetFileNameWithoutExtension($_))_COV.png") })
+$nes = @([IO.Directory]::GetFiles("$release\NES") | Where-Object { $_ -like '*.nes' })
+$snes = @([IO.Directory]::GetFiles("$release\SNES") | Where-Object { $_ -match '\.(sfc|smc)$' })
+Write-Host "$($nes.Count) NES game(s) and $($snes.Count) SNES game(s) in $release"
+if (-not ($nes.Count + $snes.Count)) { Write-Host 'Put .nes files in the NES folder or .sfc and .smc files in the SNES folder, then start this again.'; exit 1 }
+foreach ($need in $(if ($nes.Count) { 'NES\nes.elf' }), $(if ($snes.Count) { 'SNES\snes.elf' })) {
+    if ($need -and -not (Test-Path -LiteralPath "$release\$need")) { Write-Host "$need is missing from $release"; exit 1 }
+}
+$art = @($nes | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) }) + @($snes | ForEach-Object { [IO.Path]::GetFileName($_) })
+$bare = @($art | Where-Object { -not (Test-Path -LiteralPath "$release\ART\$($_)_COV.png") })
 if (-not $NoCovers -and $bare.Count -and (Read-Host "$($bare.Count) without a cover. Look for covers first? Type Y or N") -match '^\s*y') {
-    & powershell -NoProfile -ExecutionPolicy Bypass -File "$release\covers\Get-NesCovers.ps1" -Drive $release
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$release\covers\Get-Covers.ps1" -Drive $release
 }
 
 Add-Type @'
@@ -120,7 +125,7 @@ public static class UsbImage {
             byte[] v = new byte[SEC]; v[0] = 0xEB; v[1] = 0x58; v[2] = 0x90; Encoding.ASCII.GetBytes("MSDOS5.0").CopyTo(v, 3);
             P16(v, 11, SEC); v[13] = (byte)spc; P16(v, 14, RES); v[16] = 2; v[21] = 0xF8; P16(v, 24, 63); P16(v, 26, 255);
             P32(v, 28, START); P32(v, 32, part); P32(v, 36, fatSec); P32(v, 44, root); P16(v, 48, 1); P16(v, 50, 6);
-            v[64] = 0x80; v[66] = 0x29; P32(v, 67, 0x4E455331); Encoding.ASCII.GetBytes("NESTEST    FAT32   ").CopyTo(v, 71); v[510] = 0x55; v[511] = 0xAA;
+            v[64] = 0x80; v[66] = 0x29; P32(v, 67, 0x52455431); Encoding.ASCII.GetBytes("RETROTEST  FAT32   ").CopyTo(v, 71); v[510] = 0x55; v[511] = 0xAA;
             byte[] n = new byte[SEC]; Encoding.ASCII.GetBytes("RRaA").CopyTo(n, 0); Encoding.ASCII.GetBytes("rrAa").CopyTo(n, 484);
             P32(n, 488, clusters + 2 - fat.Count); P32(n, 492, fat.Count); n[510] = 0x55; n[511] = 0xAA;
             foreach (int s in new int[] { 0, 6 }) { f.Position = (START + s) * SEC; f.Write(v, 0, SEC); f.Write(n, 0, SEC); }
@@ -133,12 +138,12 @@ public static class UsbImage {
 '@
 
 # The image is only rebuilt when the folders changed, because saves made in PCSX2 live inside it
-$sig = (Get-ChildItem -LiteralPath "$release\NES", "$release\ART" -Recurse -File | Where-Object { $_.Name -ne 'nes.elf' } | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
-$sig += "`n" + (Get-FileHash -LiteralPath "$release\NES\nes.elf").Hash
+$sig = (Get-ChildItem -LiteralPath "$release\NES", "$release\SNES", "$release\ART" -Recurse -File | Where-Object { $_.Name -notin 'nes.elf', 'snes.elf' } | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
+foreach ($elf in "$release\NES\nes.elf", "$release\SNES\snes.elf") { if (Test-Path -LiteralPath $elf) { $sig += "`n" + (Get-FileHash -LiteralPath $elf).Hash } }
 if (-not (Test-Path $image) -or -not (Test-Path $sigFile) -or [IO.File]::ReadAllText($sigFile) -ne $sig) {
-    Write-Host 'Packing the NES and ART folders...'
+    Write-Host 'Packing the NES, SNES and ART folders...'
     if (Test-Path $sigFile) { Remove-Item $sigFile }
-    try { [void][UsbImage]::Make($release, @('NES', 'ART'), $image) } catch { Write-Host "Could not write the USB image. Is the test already running? ($($_.Exception.GetBaseException().Message))"; exit 1 }
+    try { [void][UsbImage]::Make($release, @('NES', 'SNES', 'ART'), $image) } catch { Write-Host "Could not write the USB image. Is the test already running? ($($_.Exception.GetBaseException().Message))"; exit 1 }
     [IO.File]::WriteAllText($sigFile, $sig)
 }
 
