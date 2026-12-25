@@ -1,0 +1,1146 @@
+translations:
+  AUTOSORT: Oyunları Alfabetik Sırala
+  RUMBLE: Menülerde Kumanda Titreşimi
+  HINT_RUMBLE: İmleci taşırken, onaylarken veya geri dönerken kısa titreşim -- analog moddaki bir DualShock gerekir
+  FOLDER_NAV: Oyun Listesinde Klasörlere Göz At
+  HINT_FOLDER_NAV: CD/DVD alt klasörlerini gezilebilir öğeler olarak göster; açmak için seç, geri dönmek için iptal et
+  SETTINGS_NO_HOME: Hafıza kartı bulunamadı -- ayarlar kaydedilemez. OPL bir ağ aygıtından başlatıldı, ayarları yerel bir kartta durmalı.
+  ERROR_SAVING_SETTINGS_TO: Ayarlar %s konumuna yazılamadı (hata %d)
+  GENERAL_SETTINGS: Genel Ayarlar
+  DEVICE_SETTINGS: Cihaz Ayarları
+  LAUNCH_PS2_DISC: PS2 Diski Başlat
+  DISC_LAUNCH_ERR: Sürücüde PS2 diski yok.
+  DEFAULT: Varsayılan
+  HINT_MODE7: Yalnızca Neutrino -- IOP arabelleğini aşan oyunları düzeltir (-gc=7)
+  MODE7: Mode 7
+  ENABLEIMAGE: PS2RD Hile Görüntüsü
+  HINT_ENABLEIMAGE: Oyununuza önceden derlenmiş bir PS2RD .img yaması uygulayın.
+  UDPBD_GAMES: UDPBD Oyunları
+  MMCE: MMCE
+  MMCE_GAMES: MMCE Oyunları
+  MMCEMODE: MMCE Başlangıç Modu
+  MMCE_PREFIX: MMCE Önek Yolu
+  MMCE_SLOT: MMCE Yuvası
+  MMCEIGR_SLOT: IGR Önyükleme Kartı Yuvası
+  HINT_MMCEIGR_SLOT: IGR'de seçili yuvalara önyükleme kartı komutu gönderilir
+  MMCE_ADVANCED: Gelişmiş
+  MMCE_SETTINGS: MMCE Ayarları
+  SOURCE_MMCE_SETTINGS: "      MMCE Ayarları"
+  MMCE_SEMA: Kilit Sema Sıralama Yöntemi
+  HINT_MMCE_SEMA: THFIFO uyumluluğu artırabilir ancak performansı düşürebilir
+  MMCE_WAIT_CYCLES: /ACK düşüşünden sonra bekleme döngüleri
+  HINT_MMCE_WAIT_CYCLES: Düşük değerler performansı artırabilir ancak kararsızlığa yol açabilir
+  MMCE_USE_ALARMS: Zaman aşımı alarmlarını kullan
+  HINT_MMCE_USE_ALARMS: KAPALI performansı artırabilir ancak MMCE zaman aşımları donmalara neden olabilir
+  CORE_LOADER: Yükleyici Çekirdeği
+  NEUTRINO_BAD_FORMAT: Neutrino bu dosya biçimini desteklemiyor, <OPL> çekirdeğiyle başlatılıyor
+  NEUTRINO_NOT_FOUND: Neutrino ELF bulunamadı, <OPL> çekirdeğiyle başlatılıyor
+  UDPBD_NEEDS_STATIC_IP: "UDPFS/UDPBD, PS2'nin kayıtlı sabit IP'sini kullanır; bunlar için zorunludur. DHCP seçiminiz SMB/HTTP için korunur."
+  NEUTRINO_SETTING_NA: Bu ayar Neutrino çekirdeğiyle kullanılmaz.
+  POPSTARTER_NOT_FOUND: POPSTARTER.ELF eksik
+  POPSTARTER_SMB_MISSING: POPSTARTER SMB gereksinimleri eksik
+  WRITE_POPSTARTER_NET: POPSTARTER Ağ Yapılandırmasını Yaz
+  HINT_WRITE_POPSTARTER_NET: Bu IP + SMB paylaşım değerlerini hafıza kartındaki POPSTARTER'ın IPCONFIG.DAT / SMBCONFIG.DAT dosyalarına da kaydet (SMB üzerinden VCD için).
+  POPSTARTER_NET_ERR: POPSTARTER ağ yapılandırması hafıza kartına yazılamadı.
+  VCD: PS1
+  VCD_ON: PS1 oyunları gösteriliyor
+  VCD_OFF: "PS2 oyunları gösteriliyor"
+  NEUTRINO_ARGS: Neutrino Başlatma Parametreleri
+  HINT_NEUTRINO_ARGS: "Gelişmiş Neutrino seçenekleri. Genel olanlar tüm oyunlar içindir; oyununkiler üzerine eklenir. Extra desteklenen diğer seçenekleri alır. Bir seçeneğin önüne $ koymak onu silmeden kapatır."
+  NEUTRINO_VIDEO: Neutrino Video
+  HINT_NEUTRINO_VIDEO: "Neutrino'nun GS çıkış video modunu zorla (-gsm). Kapalı = oyunun varsayılanını kullan."
+  NEUTRINO_PATH: Neutrino ELF Yolu
+  POPSTARTER_PATH: POPSTARTER.ELF Yolu
+  BDMA_SOURCE: BDMA Kaynağı
+  HINT_BDMA_SOURCE: BDMAssault sürücü dosyalarını (usbd.irx.* / usbhdfsd.irx.*) barındıran POPS klasörünün bulunduğu cihaz.
+  BDMA_MODE: BDMA Modu
+  HINT_BDMA_MODE: POPSTARTER'ın yüklediği exFAT blok aygıtı sürücüsü. Değiştirmek modülleri karta kopyalar; FAT32 = yok (yerleşik sürücü).
+  BDMA_SRC_USB: USB
+  BDMA_SRC_MX4SIO: MX4SIO
+  BDMA_SRC_MMCE: MMCE
+  BDMA_SRC_HDD: Dahili HDD
+  BDMA_MODE_FAT32: USB (FAT32)
+  BDMA_MODE_USBEXFAT: USB (exFAT)
+  BDMA_MODE_MX4SIO: MX4SIO (exFAT)
+  BDMA_MODE_MMCE: MMCE (exFAT)
+  BDMA_MODE_ATA: HDD (exFAT)
+  BDMA_ERR_SRC: BDMA modül dosyaları kaynak cihazda bulunamadı.
+  BDMA_ERR_SPACE: Hafıza kartında BDMA modülleri için yeterli alan yok.
+  BDMA_ERR_IO: BDMA modülleri hafıza kartına yazılırken hata oluştu.
+  COVERFLOW_SETTINGS: Coverflow Ayarları
+  COVERFLOW_COUNT: Kapak Sayısı
+  COVERFLOW_SCALE: Merkez Ölçeği
+  COVERFLOW_ANIM: Animasyon Hızı
+  COVERFLOW_DIM: Yan Kapakları Karart
+  NONE: Yok
+  SMALL: Küçük
+  LARGE: Büyük
+  NORMAL: Normal
+  FAV: Favoriler
+  FAVMODE: Favoriler Başlangıç Modu
+  FAV_HINT: Favori
+  FAV_MSG: '%s Favoriler Menüsünden erişilemiyor.'
+  FAV_PERSISTENCE_MSG: '%s, öğe favori olarak işaretliyken kullanılamaz.'
+  NEUTRINO_DEVICE: Neutrino Cihazı
+  HINT_NEUTRINO_DEVICE: neutrino.elf dosyasını barındıran cihaz (NEUTRINO/ veya neutrino/ klasöründe). Otomatik olarak önce mc0, sonra mc1 taranır.
+  NARGS_QB: Hızlı Başlatma (-qb)
+  NARGS_CWD: Çalışma Dizini (-cwd)
+  NARGS_CFG: Yapılandırma (-cfg)
+  NARGS_ELF: Önyükleme ELF (-elf)
+  NARGS_ATA0: "Sanal HDD Görüntüsü (-ata0)"
+  NARGS_ATA0ID: "Sanal HDD ID (-ata0id)"
+  NARGS_ATA1: "Sanal HDD 2 Görüntüsü (-ata1)"
+  NARGS_EXTRA: Ekstra Parametreler
+  NARGS_AUTO_NOTE: "Auto: oyunun aygıtı ve ISO'su, oyunun uyumluluğu ve VMC'si, seçilen görüntü modu"
+  ENABLE_ART_TAR: Kapak resmi .tar arşivi
+  DISABLE_ALL: Tümünü Devre Dışı Bırak
+  BOOT_LOADING_CONFIG: Ayarlar yükleniyor...
+  BOOT_SCANNING_BDM: USB / kart / ağ sürücüleri taranıyor...
+  BOOT_SCANNING_NET: Ağ başlatılıyor...
+  BOOT_SCANNING_HDD: HDD taranıyor...
+  BOOT_READY: Hazır.
+  UDPFS_GAMES: "UDPFS Oyunları"
+  UDPFSBD_GAMES: "UDPFSBD Oyunları"
+  NET_PROTOCOL: "Ağ Protokolü"
+  NET_NEEDS_NEUTRINO: "Ağ (UDP) oyunları yalnızca Neutrino çekirdeğiyle başlatılabilir. neutrino.elf'in mevcut olduğunu ve biçimin desteklendiğini doğrulayın."
+  VCD_NOT_ON_NET: "PS1 (.VCD) oyunları ağ aygıtı üzerinden başlatılamaz."
+  MX4SIO_PADEMU_WARN: "MX4SIO ile kol emülasyonu SIO2 veri yolunu paylaşır ve oyun başlatılamayabilir."
+  HINT_OSD_SETTINGS_LNG: "Özel bir dil yapılandırması zorla"
+  OSD_SETTINGS_TVASPECT: "Ekran Boyutu"
+  FULL_SCREEN: "Tam Ekran"
+  OSD_SETTINGS_VMODE: "Video Modu"
+  SYSTEM_DEFAULT: "Sistem Varsayılanı"
+  HIGH: "Yüksek"
+  LOW: "Düşük"
+  XSENSITIVITY: "Analog X Ekseni Hassasiyeti"
+  YSENSITIVITY: "Analog Y Ekseni Hassasiyeti"
+  FILE_COUNT: "Bulunan dosyalar: %i"
+  CHEAT_SELECTION: "Hile Seçimi"
+  HDD_HINT: "Yalnızca bir HDD'ye izin verilir; etkinleştirmek APA veya GPT'yi kilitler."
+  MMCE_GAMEID_NEUTRINO_SKIP: "MMCE GameID uygulanmadı -- neutrino.elf bu kartta (değiştirmek Neutrino'yu bellekten kaldırır)."
+  POPSTARTER_DEVICE: "POPSTARTER.ELF Aygıtı"
+  HINT_POPSTARTER_DEVICE: "PS1 VCD başlatmaları için POPS/POPSTARTER.ELF içeren aygıt. Varsayılan = önyükleme aygıtı (cwd), ardından VCD'nin kendi aygıtı. Özel, serbest metin yolu gösterir."
+  BDMA_APPLY: "Başlatmada VCD BDMA Uygula"
+  HINT_BDMA_APPLY: "Açık: başlatılan VCD'ye uygun exFAT sürücüsünü önyüklemeden önce hafıza kartına otomatik yerleştir (önerilir). Kapalı: aşağıdaki BDMA Kaynak/Mod seçicileriyle kendiniz yönetin."
+  NETBOOT_RESTART: "Ağ önyükleme protokolü değişikliğini uygulamak için OPL'yi yeniden başlatın."
+  UDPFS_MODE: "UDPFS Erişimi"
+  "MENU": "Menü"
+  "APPS": "Uygulamalar"
+  "DEBUG": "Hata Ayıklama Renkleri"
+  "COVERART": "Kapak Resmi"
+  "IP_ADDRESS_TYPE_DHCP": "DHCP"
+  "PORT": "Port"
+  "ADDR_TYPE_IP": "IP"
+  "ADDR_TYPE_NETBIOS": "NetBIOS"
+  "ENABLE_WRITE": "Yazma İşlemleri"
+  "MODE1": "Mod 1"
+  "MODE2": "Mod 2"
+  "MODE3": "Mod 3"
+  "MODE4": "Mod 4"
+  "MODE5": "Mod 5"
+  "MODE6": "Mod 6"
+  "ENABLEGSM": "GSM Seçici"
+  "OVERSCAN": "Overscan"
+  "ENABLECHEAT": "PS2RD Hile Motoru"
+  "PADEMU_ENABLE": "Kol Emülatörü"
+  "DS34USB_MODE": "DualShock3/4 USB"
+  "PADEMU_PORT": "Emülasyon"
+  "PADEMU_VIB": "Titreşim"
+  "PADEMU_WORKAROUND": "Sahte DS3 Geçici Çözümü"
+  "SFX": "Ses Efektleri"
+  "BOOT_SND": "Açılış Sesi"
+  "ENABLE_NOTIFICATIONS": "Bildirimler"
+  "OPTIONS": "Seçenekler"
+  "GLOBAL_SETTINGS": "Genel"
+  "INFO_GENRE": "Tür"
+  "INFO_RELEASE": "Çıkış"
+  "INFO_DESCRIPTION": "Açıklama"
+  "BLOCKDEVICE_SETTINGS": "Blok Aygıtlar"
+  "CONTROLLER_SETTINGS": "Kumanda Ayarları"
+  "HINT_BDM_START": "Blok Aygıt Yöneticisini aç/kapat."
+  "HINT_BLOCK_DEVICES": "Blok Aygıtları aç/kapat (ör. USB)."
+  "USB_GAMES": "USB Oyunları"
+  "ILINK_GAMES": "iLink Oyunları"
+  "MX4SIO_GAMES": "MX4SIO Oyunları"
+  "PADMACROCONFIG": "PADMACRO Yapılandır"
+  "PADMACRO_SETTINGS": "Kol makro Ayarları"
+  "PADMACRO_ENABLE": "Kol makroları"
+  "PADMACRO_SLOWDOWN": "Analog yavaşlatma:"
+  "HINT_PADMACRO_SLOWDOWN_AXIS": "Düğmeye basıldığında analog çubuğun hareket aralığını azalt"
+  "LEFT_ANALOG": "Sol çubuk"
+  "RIGHT_ANALOG": "Sağ çubuk"
+  "PADMACRO_INVERT_AXIS": "Analog eksen ters çevirme:"
+  "HINT_PADMACRO_INVERT_AXIS": "Analog çubuk eksenini ters çevir"
+  "TURBO_SPEED": "Turbo düğme hızı"
+  "HINT_TURBO_SPEED": "Turbo etkinken düğmeye ne kadar hızlı basılacağı"
+  "ACT_WHILE_PRESSED": "Düğmeye basılıyken"
+  "ACT_TOGGLED": "Düğme ile açılıp kapanır"
+  "LANGUAGE_JAPANESE": "JAPONCA"
+  "LANGUAGE_ENGLISH": "İNGİLİZCE"
+  "LANGUAGE_FRENCH": "FRANSIZCA"
+  "LANGUAGE_SPANISH": "İSPANYOLCA"
+  "LANGUAGE_GERMAN": "ALMANCA"
+  "LANGUAGE_ITALIAN": "İTALYANCA"
+  "LANGUAGE_DUTCH": "FELEMENKÇE"
+  "LANGUAGE_PORTUGUESE": "PORTEKİZCE"
+  "LANGUAGE_RUSSIAN": "RUSÇA"
+  "LANGUAGE_KOREAN": "KORECE"
+  "LANGUAGE_TRAD_CHINESE": "GELENEKSEL ÇİNCE"
+  "LANGUAGE_SIMPL_CHINESE": "BASİTLEŞTİRİLMİŞ ÇİNCE"
+  "OSD_SETTINGS": "OSD ayarları"
+  "OSD_SETTINGS_LNG": "OSD Dili"
+  "ENABLE_LNG": "Dili değiştir"
+  "BGM": "Arka Plan Müziği"
+  "BGM_VOLUME": "Arka Plan Müziği Sesi"
+  "DEF_BGM_PATH": "Varsayılan Tema Müziği"
+  "DEF_BGM_PATH_HINT": "Dahili tema için akış müziği yolunu ayarla."
+  "BOOT_SCANNING_MC": "Hafıza kartları taranıyor..."
+  "BOOT_LOADING_DRIVERS": "Depolama sürücüleri yükleniyor..."
+  "BOOT_LOADING_USB": "USB depolama sürücüsü yükleniyor..."
+  "BOOT_ARMING_MMCE": "MMCE oyun kimliği hazırlanıyor..."
+  "BOOT_LOADING_SOUNDS": "Tema sesleri yükleniyor..."
+  "BOOT_BUILDING_MENU": "Menü oluşturuluyor..."
+  "NET_UDPFS_TAB_HINT": "UDPFS açık -- yeni UDPFS sekmesini aç ve bağlanmak için Onayla'ya bas. PC tarafında udpfsd -fsroot <games folder> çalışır."
+  "NET_UDPBD_TAB_HINT": "Ağ blok aygıtı açık -- PC sunucusu yanıt verdiğinde sekmesi görünür (UDPFS Image için udpfsd -bdpath, UDPBD için udpbd-server)."
+  "NEUTRINO_VMC_MISSING": "Oyuna özel VMC dosyası bulunamadı -- onsuz başlatılıyor (oyun gerçek kartını kullanır)."
+  "NEUTRINO_DEV_UNSUPPORTED": "Neutrino bu aygıttan başlatılamıyor -- başlatma iptal edildi."
+  "NEUTRINO_TOML_SYNC_FAILED": "Neutrino ağ yapılandırması (bsd toml) eksik veya yazılamıyor -- başlatma iptal edildi, neutrino klasörünü kontrol edin."
+  "NEUTRINO_TOO_FRAGMENTED": "Neutrino için fazla parçalanmış (%d parça, sınır %d VMC'ler dahil) -- bunun yerine OPL çekirdeği deneniyor."
+  "NEUTRINO_TOO_FRAGMENTED_NET": "Neutrino için fazla parçalanmış (%d parça, sınır %d VMC'ler dahil) -- PC'de birleştirin; başlatma iptal edildi."
+  "NEUTRINO_GSM_COMP": "Neutrino GSM Uyumluluğu"
+  "HINT_NEUTRINO_GSM_COMP": "Zorlanmış bir Neutrino Video modu altında titreyen veya yırtılan oyunlar için alan çevirme düzeltmesi. Ayarlanmış bir Neutrino Video modu gerektirir."
+  "NARGS_DBC": "Hata Ayıklama Renkleri (-dbc)"
+  "NARGS_LOGO": "PS2 Logosu (-logo)"
+  "VMC_SLOT1_DISABLE": "VMC 1'i devre dışı bırak (kartı koru)"
+  "VMC_SLOT2_DISABLE": "VMC 2'yi devre dışı bırak (kartı koru)"
+  "HINT_VMC_SLOT_DISABLE": "Bu yuvanın kartı yapılandırılmış kalırken bu yuvanın VMC'si olmadan başlat. Yalnızca Neutrino başlatmaları; oyun daha sonra o yuvadaki gerçek kartı kullanır."
+  "NEUTRINO_BSDFS": "Neutrino Dosya Sistemi"
+  "HINT_NEUTRINO_BSDFS": "Neutrino'nun blok aygıt dosya sistemini zorla (-bsdfs). Auto = aygıta özgü varsayılan. hdl/bd uzman seçenekleridir; otomatik yol yapısı uymuyorsa bunları başlatma argümanlarındaki eşleşen bir -dvd= ile birlikte kullanın."
+  "PLASCOLOR": "Plazma Karışım Rengi"
+  "VCD_HIDE_GAMEID": "PS1 Oyun Kimliğini Gizle (VCD listesi)"
+  "HINT_VCD_HIDE_GAMEID": "Yalnızca görsel -- PS1/VCD liste adlarından baştaki oyun kimliği önekini (örn. SLUS_005.51.) gizle. Kimliği olmayan adlar olduğu gibi gösterilir. Başlatmayı, kapak resmini veya favorileri değiştirmez."
+  "VCD_FIRST_DISC": "Yalnızca ilk disk (çok diskli PS1)"
+  "HINT_VCD_FIRST_DISC": "Cihaz listelerinde çok diskli bir PS1 oyununun yalnızca Disk 1'ini göster (POPSLoader tarzı). (Disc 2), (CD 2) vb. adlı dosyaları gizler. Oyun içi disk değiştirme için tüm diskler kartta kalır; Favoriler filtrelenmez."
+  "GAMES_DEVICE": "Oyunun Aygıtı"
+  "DEFAULT_CORE": "Varsayılan Yükleyici Çekirdeği"
+  "HINT_DEFAULT_CORE": "Oyuna özel Yükleyici Çekirdeği Default olarak ayarlanmış oyunlar için genel varsayılan çekirdek. <OPL> yerel çekirdektir; Neutrino harici neutrino.elf'i zincirler. Oyuna özel bir seçim bunu her zaman geçersiz kılar."
+  "VCD_SETTINGS": "VCD Ayarları"
+  "FINANCIAL_SUPPORT": "Mali Destek"
+  ADVANCED_ARGUMENTS: Gelişmiş argümanlar
+  ADVANCED_SETTINGS: Gelişmiş
+  ARTWORK_SETTINGS: Kapak ayarları
+  BDMA_SETTINGS: BDMA ayarları
+  COLORS_SETTINGS: Renkler
+  COMM_SETTINGS: İletişim ayarları
+  CONTROLLER_EMULATION: Kumanda emülasyonu
+  CONTROLLER_MACROS: Kumanda makroları
+  DISPLAY_SETTINGS: Görüntü
+  GAME_LAUNCHING: Oyun başlatma
+  GAME_LIST_SETTINGS: Oyun listesi ayarları
+  GAME_SOURCES: Oyun kaynakları
+  HINT_POPSTARTER_RETROGEM_GAMEID: PS1 VCD başlatılırken Pixel FX / RetroGEM / PS2Digital için optik barkod gösterir
+  HINT_POPS_IMPORT: "POPSTARTER'ın IPCONFIG.DAT ve SMBCONFIG.DAT dosyalarını bağlı SMB paylaşımının POPS klasöründen okur. Tamam ile onaylayana kadar hiçbir şey yazılmaz."
+  HINT_POPS_PORT: Sunucudaki SMB bağlantı noktası -- varsayılan 445. Normal bir paylaşım için 0 (veya 445) bırakın; eski SMB1 sunucuları için 139 kullanın.
+  HINT_VCD_SHOW_PP_POPS: Yalnızca HDD -- PP.<ID>.POPS.<name> (ör. PP.SCES-01492.POPS.MEDIEVIL) adlı tek oyunluk bölümleri PS1 oyunu olarak listeler. Yalnızca listeleme; başlatma değişmez. Diğer PP.* bölümleri (uygulamalar, PS2 oyunları) gizli kalır.
+  INTERFACE_SETTINGS: Arayüz
+  MENU_NETWORK: Ağ
+  NEUTRINO_DEFAULTS: Neutrino varsayılanları
+  OSD_DEFAULTS: OSD varsayılanları
+  PATH_PREFIXES: Yol önekleri
+  PATH_SETTINGS: Yol ayarları
+  POPSTARTER: PS emülasyon ayarları
+  POPSTARTER_RETROGEM_GAMEID: RetroGEM Oyun Kimliği
+  POPSTARTER_NETWORK_SETTINGS: POPSTARTER ağ ayarları
+  GAMEID_MODE_ALL: Açık (tümü)
+  GAMEID_MODE_POPSTARTER: Açık (yalnızca POPSTARTER)
+  GAMEID_MODE_PS2: Açık (yalnızca PS2)
+  GAMEID_MODE_OFF: Kapalı
+  POPS_IMPORT: SMB POPS klasöründen içe aktar
+  POPS_NONE_DETECTED: Mevcut bir POPStarter SMB yapılandırması bulunamadı. Yeni bir tane oluşturmadan önce doğru ağ ayarlarını girin.
+  POPS_SMB_SECTION: POPStarter SMB ağı
+  SECURITY_SETTINGS: Güvenlik
+  STORAGE_CACHE: Depolama ve önbellek
+  TOOLS: Araçlar
+  VCD_SHOW_PP_POPS: PP.<ID>.POPS bölümlerindeki oyunları göster (HDD)
+  VCD_USB_MODE_HINT: exFAT olmayan USB bellekler için fat32 önerilir.
+  VCD_USB_MODE_QUESTION: USB modu fat32 mı exFAT mı?
+  VCD_USB_MODE_TITLE: USB VCD modu
+  MENU_CONTROLLER: Kumanda
+  MENU_AUDIO: Ses
+  MMCE_GAMEID_UNSETTLED: MMCE kart değişimi doğrulanmadı -- yine de başlatılıyor
+  NEUTRINO_SMB_FALLBACK: SMB oyunlarının Neutrino desteği yok -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_VMC_HDD_UNSUPPORTED: Neutrino APA HDD üzerinde VMC kullanamaz (pfs desteği yok) -- VMC olmadan başlatılıyor.
+  POPS_LOADED_FROM: '%s konumundan yüklendi'
+  POPSTARTER_NET_INVALID: POPSTARTER ağ yapılandırması geçersiz. POPSTARTER ağ ayarlarından düzeltin.
+  POPSTARTER_SMB_NEEDS_STATIC: POPSTARTER SMB, statik bir ağ yapılandırması gerektirir. Önce POPSTARTER ağ ayarlarını yapın.
+  POPS_OVERWRITE_TITLE: POPSTARTER yapılandırması değiştirilsin mi?
+  POPS_OVERWRITE_MSG: Zaten bir POPSTARTER ağ yapılandırması var. Bu ayarlarla değiştirilsin mi?
+  POPS_KEEP_EXISTING: Mevcut kalsın
+  POPS_REPLACE: Değiştir
+  GSM_1080P_WARNING: "UYARI -- zorlanmış aşamalı 1080p standart dışı bir GSM tarama düzeni kullanır. Gerçek donanımda çalıştı, ama ekranınız görüntü vermeyebilir. Sorumluluk size aittir."
+  GSM_1080P_PROCEED: Bu oyun için 1080p zorlansın mı?
+  GSM_1080P_SURE: "Emin misiniz? Bu oyun zorlanmış aşamalı 1080p ile çalışacak."
+  CUSTOM_SETTINGS_PATH: Özel ayar yolu
+  HINT_CUSTOM_SETTINGS_PATH: "Ayarları seçtiğiniz bir klasöre kaydeder, ör. mass0:/OPL. OPL'nin açıldığı klasörü kullanmak için boş bırakın. Aygıt gerektiğinde yüklenir, bu yüzden yazarken bağlı olması gerekmez."
+  PERGAME_MIXED_SETTINGS: Oyun başına + genel
+  GSM_DEFAULTS: GSM varsayılanları (tüm oyunlar)
+  ERR_DEVICE_BUSY_TIMEOUT: 'Aygıt meşgul: ayarların yazımı hiç başlamadı. Yükleme bitince tekrar deneyin.'
+  BDMA_EQUIPPING: Hafıza kartında PS1 sürücüsü hazırlanıyor...
+  VCD_USB_BDMA: USB BDMA sürücüsü
+  HINT_VCD_USB_BDMA: "Yalnızca USB bellekten PS1 (VCD) başlatmayı etkiler. PS2, belleğin fat32 mı exFAT mı olduğunu algılayamaz; bu yüzden POPSTARTER'ın sürücüsü seçilmelidir. Sor seçeneğinde her başlatmada sorulur; exFAT veya fat32 ise yanıtı sabitler ve soruyu atlar."
+  VCD_USB_BDMA_ASK: Sor
+  SETTINGS_HDD_FALLBACK: 'HDD ayarları güvenli yedek konumu kullandı: %s'
+  HDD_BACKEND_RECONCILED: Dahili APA ve exFAT HDD birlikte etkindi -- biri otomatik olarak kapatıldı (Aygıt ayarlarına bakın).
+  SETTINGS_SAVE_PROMPT: AYARLAR KAYDEDİLSİN Mİ?
+  SETTINGS_SAVE_PROMPT_LINE1: Değişiklikleriniz şu anda etkin.
+  SETTINGS_SAVE_PROMPT_LINE2: Sonraki açılışlar için kaydetmek ister misiniz?
+  SETTINGS_SAVE: Ayarları kaydet
+  SETTINGS_EXIT_WITHOUT_SAVING: Kaydetmeden çık
+  SETTINGS_CONTINUE_EDITING: Düzenlemeye devam et
+  CONFIGURE: Yapılandır
+  HDD_UNAVAILABLE_ERROR: '%d: Sabit disk kullanılamıyor.'
+  HDD_PFS_UNAVAILABLE_ERROR: '%d: Sabit diskin PFS desteği kullanılamıyor.'
+  POPS_LOADING_SETTINGS: POPSTARTER ayarları yükleniyor...
+  POPS_SMB_NOT_CONNECTED: SMB bağlı değil.
+  POPS_SMB_SETTINGS_NOT_FOUND: SMB POPS klasöründe POPSTARTER ayarı bulunamadı.
+  HDD_OPL_PLUS_NOT_FOUND: +OPL bölümü bulunamadı.
+  HDD_OPL_COMMON_NOT_FOUND: __common bölümü bulunamadı.
+  HDD_OPL_PARTITION_RESTART: "Seçilen OPL bölümünü uygulamak için RiptOPL'yi yeniden başlatın."
+  HDD_OPL_PARTITION_CHECKING: HDD OPL bölümü denetleniyor...
+  HDD_OPL_PARTITION_BUSY: HDD meşgul. Yükleme bitince tekrar deneyin.
+  GENERAL_SYSTEM: Genel ve sistem
+  EMBER_NOT_FOUND: ember.elf eksik
+  EMBER_BIOS_MISSING: ember.elf yanında bios.bin eksik
+  EMBER_BAD_NAME: Ember bu klasör adını kullanamaz (eğik çizgi, iki nokta veya ters eğik çizgi olamaz ve başta nokta bulunamaz).
+  EMBER_NO_DISC: Bu Ember oyun klasöründe PS1 disk imajı yok.
+  VIEW_APPS: Uygulamalar gösteriliyor
+  EMBER_DISPLAY: Ember görüntü modu
+  HINT_EMBER_DISPLAY: "Ember'in PS1 oyunları için görüntü modu; oyunun aygıtındaki EMBER klasöründe settings.txt dosyasına yazılır. 480p komponent veya HDMI ister. Varsayılan, elle yazılmış bir ayara dokunmaz; bir değişiklikten sonra seçilirse onu kaldırır."
+  LOGOART: "Oyun Logoları"
+  HINT_LOGOART: "Tema kullanıyorsa oyun logosunu (<ID>_LGO) gösterir. Kapatmak varsayılan görüntüyü de gizler; kapaklar, disk görselleri ve arka planlar etkilenmez."
+  ETH_100MFDX: 100Mbit Tam çift yönlü
+  ETH_100MHDX: 100Mbit Yarı çift yönlü
+  ETH_10MFDX: 10Mbit Tam çift yönlü
+  ETH_10MHDX: 10Mbit Yarı çift yönlü
+  PS2LOGO: PS2 Logosu
+  DS34BT_MODE: DualShock3/4 BT
+  HINT_NEUTRINO_AUTO_ELF: Oyunun önyükleme ELF'ini oyuna özel yapılandırmayı araması için Neutrino'ya iletir. Varsayılan olarak açık; elle ayarlanan Boot ELF seçeneği önceliklidir.
+  HINT_POPSTARTER_PATH: POPSTARTER.ELF'in yeri. Boş bırakılırsa RiptOPL bir sürücüde bulduğunu yazar; başkasını kullanmak için üzerine yazın, örneğin usb:/POPS/POPSTARTER.ELF
+  NEUTRINO_ARGS_TOO_LONG: Neutrino argümanları kaydedilebilecek uzunluğu aşıyor. Kaydetmeden önce bir alanı kısaltın.
+  NEUTRINO_LAUNCH_ARGS_OVERFLOW: Neutrino başlatma argümanları güvenli sınırı aşıyor. Genel veya oyuna özel argümanları kısaltın.
+  NEUTRINO_AUTO_ELF: Otomatik Boot ELF (-elf)
+  HINT_NEUTRINO_PATH: 'neutrino.elf nerede? <ayarlanmadı> = Oyunun Cihazı -> mc0/mc1. Özel bir tam yol önce denenir. Örnekler: mass0:/neutrino/neutrino.elf | ata:/neutrino/neutrino.elf | mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutrino.elf'
+  GAME_VIEW_MODE: PS2/PS1 Oyun Görünümü
+  HINT_GAME_VIEW_MODE: "Both, PS2 ve PS1 için ayrı sayfalar kullanır ve L3 aralarında geçer. Mixed onları birleştirir ve L3 Mixed, PS2 ve PS1 arasında döner. PS2 veya PS1 filtreyi sabitler. Temada birden çok görünüm varsa L3'ü basılı tutmak yine görünümü değiştirir. Uygulamaların ve Favorilerin kendi filtreleri vardır."
+  VIEW_MIXED: PS2 + PS1 oyunları gösteriliyor
+  VIEW_PS1_ELF: PS1 ELF uygulamaları gösteriliyor
+  APPS_DISPLAY: Uygulama Görünümü
+  HINT_APPS_DISPLAY: Tümü her ELF'i tek bir APPS listesinde gösterir ve L3 kapalıdır. Uygulamalar / PS1ELF, [PS1] içeren başlıkları ikinci bir L3 sayfasına ayırır; başlatma davranışı değişmez.
+  VIEW: Görünüm
+  VIEW_PS2: Yıldızlı PS2 oyunları gösteriliyor
+  VIEW_PS1: Yıldızlı PS1 oyunları gösteriliyor
+  VIEW_ELF: Yıldızlı ELF'ler gösteriliyor
+  VIEW_ALL: Tüm yıldızlı oyunlar gösteriliyor
+  VMC_FRAGMENTED_ON_CREATE: VMC oluşturuldu, ama parçalı. Hafıza kartı öykünmesi kesintisiz tek bir dosya ister, bu yüzden bu VMC başlatmada atlanır ve yerine gerçek kart kullanılır. Yer açıp yeniden oluşturun ya da başka bir cihazdan kopyalayın.
+  KEYB_MOVE_CURSOR: İmleci taşı
+  TITLECOLOR: Oyun Başlığı Rengi
+  RA_CHECK_GAME: RetroAchievements desteğini kontrol et
+  RA_TEST_LINK: RetroAchievements PC bağlantısını test et
+  RA_CHECKING_IMAGE: Görüntü kontrol ediliyor, bu birkaç saniye sürer...
+  RA_CHECK_RUNNING: Bir görüntü kontrolü zaten çalışıyor
+  RA_LOOKING_FOR_PC: PC istemcisi aranıyor...
+  RA_UL_UNSUPPORTED: UL/USBExtreme oyunları henüz kontrol edilemiyor
+  RA_UL_UNSUPPORTED2: Yalnızca DVD/ veya CD/ içindeki düz .iso görüntüleri desteklenir
+  RA_UNKNOWN_IMAGE: RetroAchievements bu görüntüyü tanımıyor
+  RA_STILL_IDENTIFYING: PC görüntüyü hâlâ tanımlıyor
+  RA_TRY_AGAIN: Birkaç saniye sonra yeniden deneyin
+  RA_NO_SOCKET: Konsol bir ağ soketi açamadı
+  RA_NO_SOCKET2: Konsolu yeniden başlatın veya ayarlarda ETH cihazını kontrol edin
+  RA_TEST_NO_SOCKET2: Kabloyu ve ayarlardaki ETH'yi kontrol edin; ağ çalışıyorsa konsolu yeniden başlatın
+  RA_PC_NO_ANSWER: PC istemcisi yanıt vermedi
+  RA_PC_NO_ANSWER2: xeRAbora'nın çalıştığını kontrol edin ya da PC bağlantı testini deneyin
+  RA_SUPPORTED: RetroAchievements tarafından destekleniyor
+  RA_START_TO_TRACK: Başarımları izlemek için oyunu başlatın
+  RA_ACHIEVEMENTS: '%d başarım'
+  RA_ACHIEVEMENTS_FULL: '%d başarım -- %d açıldı, %d desteklenmiyor'
+  RA_HASH_FAILED: Görüntünün özeti hesaplanamadı
+  RA_HASH_FAILED2: Nedeni için oyunların yanındaki RA/hashes.txt dosyasına bakın
+  RA_NET_BUSY: Ağ bir UDP aktarımı tarafından kullanılıyor
+  RA_NET_BUSY2: RA, SMB yığınına ihtiyaç duyar -- protokolü değiştirin ya da .wl dosyasını PC'de oluşturun
+  RA_NET_BUSY_HASH: Özet RA/hashes.txt içinde -- xeRAbora .wl dosyasını ondan oluşturabilir
+  RA_NO_IP: Konsolun IP adresi yok
+  RA_NO_IP2: Ağ ayarlarında DHCP'yi veya statik adresi kontrol edin
+  RA_TEST_NO_ANSWER: 3 saniye içinde hiçbir PC istemcisi yanıt vermedi
+  RA_TEST_NO_ANSWER2: Konsol%s. xeRAbora'nın çalıştığını ve UDP 18194'ün açık olduğunu kontrol edin
+  RA_TEST_FOUND: PC istemcisi bulundu%s%s %s
+  RA_TEST_FOUND2: '%u ms içinde yanıt, konsol%s'
+  RA_NA_NEUTRINO: RA izleme <OPL> çekirdeğine ihtiyaç duyar -- Neutrino başlatmaları ee_core'u hiç yüklemez
+  RA_NA_UDPFS: UDPFS üzerinde RA izleme kullanılamaz -- oyunlar Neutrino ile başlar
+  RA_NA_PS1: PS1 oyunları için RA izleme kullanılamaz
+  RA_TELEMETRY: RetroAchievements telemetrisi
+  RA_BADGES: RetroAchievements rozetleri
+  HTTP_GAMES: HTTP Oyunları
+  HTTP_SERVER: HTTP sunucusu
+  HTTP_PORT: HTTP bağlantı noktası
+  HTTP_BASE_PATH: HTTP temel yolu
+  HTTP_TEST: HTTP sunucusunu test et
+  HTTP_TEST_OK: Sunucu tamam -- oyunlar listelendi
+  HTTP_TEST_EMPTY: Katalog boş -- geçerli, ama bayt aralıkları hakkında hiçbir şey kanıtlamaz
+  HTTP_TEST_NO_ISO: Katalogda bayt aralığını test edecek desteklenen bir görüntü yok
+  HTTP_ERR_CONNECT: HTTP sunucusuna ulaşılamıyor
+  HTTP_ERR_CATALOG: games.csv eksik, okunamıyor veya çok büyük
+  HTTP_ERR_RANGE: Sunucu istenen baytları tam olarak döndürmedi
+  HTTP_LAUNCH_UNAVAILABLE: HTTP ile başlatma henüz uygulanmadı -- katalog yalnızca göz atılabilir
+  HTTP_ERR_COMPRESSED: Sıkıştırılmış görüntüler (.zso) HTTP üzerinden henüz desteklenmiyor
+  HTTP_NO_VMC: HTTP üzerinden sanal hafıza kartları kullanılamaz -- fiziksel bir kart kullanın
+  HTTP_TAB_HINT: HTTP, games.csv dosyasını sunucunuzdan okur. Ağ ayarlarında adresi, bağlantı noktasını ve temel yolu ayarlayın, sonra Test'i kullanın.
+  RA_DISC_CHECK: 'RA: disk desteğini kontrol et'
+  RA_DISC_LAUNCH: 'RA: diski başlat'
+  RA_DISC_CHECKING: Disk RetroAchievements için kontrol ediliyor
+  RA_DISC_HASH_FAILED: Diskin özeti hesaplanamadı -- ayarlar klasöründeki RA/hashes.txt dosyasını kontrol edin
+  RA_DISC_HOME_ERROR: Ayarlar yolu disk izleme listeleri için kullanılamaz
+  RA_DISC_ENABLE: Önce RetroAchievements ayarlarında RetroAchievements telemetrisini açın
+  RA_DISC_CHECK_FIRST: 'Bu disk için izleme listesi yok -- önce RA: disk desteğini kontrol et''i kullanın'
+  HDD_APA_TABLE_UNREADABLE_ERROR: '%d: HDD bulundu, ama APA bölüm tablosu okunamıyor. Biçimlendirmeyin -- oyunlarınız kurtarılabilir.'
+  BDM_UNSUPPORTED_SECTOR_SIZE_ERROR: '%d: Sektörleri 512 bayt olmadığı için bir sürücü bağlanmadı (örneğin 4K sektörlü bir sürücü). OPL yalnızca 512 baytlık sektörleri okuyabilir.'
+  HDD_PARTITION_RENAME_UNSUPPORTED: Bu başlık kendi APA bölümüdür ve OPL bölüm tablosunu asla düzenlemez. Onu bir PC'de yeniden adlandırın.
+  POPS_SETTINGS_UNREADABLE: POPSTARTER'ın ayarları okunamadı -- hafıza kartı meşgul veya okunamıyor. Yükleme bitince yeniden deneyin.
+  GLOBAL_PS_EMULATION_SETTINGS: Genel PS Öykünme Ayarları
+  RA_NO_LINK_UNTRACKED: Ağ kullanılamıyor -- bu sefer RetroAchievements olmadan başlatılıyor.
+  IGR_USB_DRIVERS_PROMPT: IGR Yolu USB'de, ama %s içinde USBD.IRX ve USBHDFSD.IRX yok; konsol, Oyun İçi Sıfırlama'dan sonra USB'ye ulaşmak için bunlara ihtiyaç duyar. Bunlar olmadan IGR PS2 tarayıcısına düşer. RiptOPL'nin sürücüleri şimdi oraya kopyalansın mı? FMCB, OpenTuna ve diğer exploit'ler de bu dosyaları yükler ve onlarla farklı davranabilir. Var olan dosyalar asla değiştirilmez. Yalnızca FAT32 USB.
+  IGR_USB_DRIVERS_FAILED: USB sürücüleri %s içine kopyalanamadı (kart dolu veya yazılamıyor). IGR PS2 tarayıcısına düşecek.
+  OFFICIAL_CFG_NOTIFICATION: Resmî OPL ayarları %s konumundan yüklendi
+  CFM_VMODE_HOLD_KEEP: Korumak için basılı tutun
+  BDM_PS2_FOLDERS_UNREADABLE: '%s içindeki CD veya DVD klasörü açılamadı (hata %d), bu yüzden o cihaz hiç PS2 oyunu listelemiyor. Yeniden denemek için sayfasında SELECT''e basın.'
+  NEUTRINO_BD_NO_DEVICE_NUMBER: Neutrino Dosya Sistemi bd olarak ayarlı, ama bu cihaz cihaz numarasını hiç bildirmedi, bu yüzden Neutrino ona yönlendirilemez. Bu oyunun Neutrino Dosya Sistemi'ni Auto veya exfat yapın.
+  CFM_VMODE_REVERT_IN: '%d sn içinde geri alınıyor'
+  EMBER_DITHER: Ember Titreklemesi
+  HINT_EMBER_DITHER: Ember titreklemesi (Açık veya Kapalı), başlatılan cihazın EMBER/settings.txt dosyasına yazılır. Oyuna özel bir değer bunu geçersiz kılar.
+  EMBER_SHADING: Ember Gölgelendirme
+  HINT_EMBER_SHADING: 'Ember renk derinliği: 15 bit veya 24 bit (deneysel). Başlatılan cihazın EMBER/settings.txt dosyasına yazılır. Oyuna özel bir değer bunu geçersiz kılar.'
+  EMBER_CONTROLLER: Ember Denetleyicisi
+  HINT_EMBER_CONTROLLER: 'Ember denetleyici modu: Otomatik, Analog veya D2A. Genellikle en iyisi oyuna özel ayarlamaktır (Üçgen > Ember Oyun Ayarları), o bunu geçersiz kılar.'
+  EMBER_480P_CONFIRM: Ember 480p kompozit üzerinden görüntü vermez. 480p kullanılsın mı?
+  EMBER_SHADING_24: 24 bit (deneysel)
+  EMBER_GAME_SETTINGS: Ember Oyun Ayarları
+  HINT_EMBER_GAME_SETTING: Yalnızca bu oyun. Başlatmadan önce EMBER/games/<ad>/settings.txt dosyasını yazmak için OK'e basın. Dokunulmamış bir Varsayılan dosyadaki mevcut değeri korur; bir değeri Varsayılan'a geri almak onun geçersiz kılmasını kaldırır.
+  EMBER_TIMING: Ember Zamanlaması
+  HINT_EMBER_TIMING: 'Ember video zamanlaması: Otomatik disk bölgesini izler, NTSC 60 Hz''i, PAL 50 Hz''i zorlar. Başlatılan cihazın EMBER/settings.txt dosyasına yazılır.'
+  EMBER_GLOBAL_WARNING: Bu Ember ayarları her PS1 oyununa uygulanır ve bazı oyunlar onlarla çöker. Yalnızca bir oyunu değiştirmek için o oyunda Üçgen > Ember Oyun Ayarları'nı kullanın.
+  PS1_SAVE_GUIDANCE: PS1 kayıtları Ember'a veya POPSTARTER'a bağlıdır; PS2 VMC ayarları uygulanmaz.
+  GAME_TYPE_LABELS: '[PS1]/[PS2] Etiketlerini Göster'
+  AUTO_CREATE_VMC: İlk Başlatmada VMC Oluştur
+  AUTO_VMC_CREATING: Bu oyunun VMC'si oluşturuluyor...
+  AUTO_VMC_FAILED: Bu oyunun VMC'si oluşturulamadı. Oyun VMC olmadan başlar.
+  FAV_SAVING: Yıldızlı Oyunlar'a kaydediliyor...
+  FAV_SAVED: Yıldızlı Oyunlar'a kaydedildi
+  FAV_SAVE_FAILED: Yıldızlı Oyunlar'a kaydedilemedi
+  FAV_REMOVED: Yıldızlı Oyunlar'dan kaldırıldı
+  FAV_REMOVE_FAILED: Yıldızlı Oyunlar'dan kaldırılamadı
+  POPS_UDPFS_SETTINGS: POPS UDPFS Ağ Ayarları
+  POPS_UDPFS_DISCOVERY: "mc?:/SYS-CONF/ | 0.0.0.0 = keşif"
+  POPS_UDPFS_NOT_READY: "POPS UDPFS ağ ayarları hafıza kartından okunamadı."
+  HINT_POPS_UDPFS_IP: POPS UDPFS sürücüsünün IOP sıfırlamasından sonra kullandığı statik PS2 IP'si.
+  POPS_UDPFS_INVALID_SUFFIX: ' (geçersiz)'
+  POPS_UDPFS_INCOMPLETE_SUFFIX: ' (eksik)'
+  POPS_UDPFS_DRIVER_NOT_READY: POPS UDPFS, hafıza kartına kurulu .udpfs sürücü çiftine ihtiyaç duyar. Elle kurun veya BDMA Başlatmada Uygula'yı açın.
+  VMC_REPLACE_REQUIRES_DELETE: VMC boyutunu değiştirmek kayıtlı oyunlarını siler. Yeni bir boyut oluşturmadan önce mevcut VMC'yi yedekleyin ve Sil'i kullanın.
+  VMC_CREATE_FAILED: VMC oluşturulamadı. Cihazı, bağlantıyı ve yazma erişimini kontrol edin. Mevcut kayıtlar değiştirilmedi.
+  UDPFS_IP_CONFLICT: Ağınızdaki başka bir cihaz bu PS2'nin IP adresini kullanıyor, bu yüzden UDPFS sunucusunun yanıtları ona gidiyor. Ağ Ayarları'nda farklı bir PS2 IP'si ayarlayın.
+  CFG_TITLES: Oyun Listelerinde CFG Başlıklarını Göster
+  HINT_CFG_TITLES: Dosya adı yerine her oyunun CFG'sindeki Başlığı gösterir ve ona göre sıralar. Bir liste yenilendiğinde her CFG'yi okur, bu yüzden listeler daha yavaş yüklenir. Yalnızca görünüm.
+  PARENLOCK_GAME: Ebeveyn Kilidi
+  PARENLOCK_GAME_HINT: Bu oyunu başlatmak için ebeveyn kilidi parolasını iste.
+  PARENLOCK_GAME_NO_PASSWORD: Bir ebeveyn kilidi parolası ayarlayın, yoksa bu oyun kilitlenmez.
+  SAVE_ICONS: 3D Kayıt Simgeleri
+  HINT_SAVE_ICONS: Temada yeri varsa seçili oyunun kayıt simgesini dönerek gösterir. Önce oyunun kendi VMC'sini, sonra hafıza kartlarını okur.
+  HINT_NET_PROTOCOL: "RiptOPL'nin hangi ağ hizmetini kullandığı: SMB paylaşımı, UDPFS, UDPBD, HTTP veya NFS dışa aktarımı. Çalışan bir hizmetten geçmek için yeniden başlatma gerekir."
+  HINT_UDPFS_ACCESS: Yalnızca UDPFS. Dosyalar, sunucunun oyun klasöründen tek tek ISO'ları okur; IMG bir disk görüntüsünü sürücü olarak okur. SMB ve HTTP her zaman Dosyalar'ı, UDPBD her zaman IMG'yi kullanır.
+  HINT_SMB_VERSION: "Windows, Samba, NAS veya PS2 Servers'ın SMBv2/SMBv3 kartları için SMB2 (sunucu isterse SMB 3'e çıkar). PS2 Servers'ın SMBv1 kartı veya eski bir sunucu için SMBv1."
+  HINT_NET_ADVANCED: Ethernet Bağlantı Modu ve SMB Bağlantı Noktası düzenlemesinin kilidini açar.
+  HINT_ETH_LINK_MODE: Ağ bağlantısının hızını ve çift yönlülüğünü zorlar. Bağlantı sürekli kopmuyorsa Otomatik'te bırakın.
+  HINT_IP_ADDR_TYPE: Statik aşağıdaki adresi kullanır; DHCP yönlendiricinize sorar. UDPFS ve UDPBD her zaman Statik kullanır.
+  HINT_PS2_IP: PS2'nin kendi IP adresi. PC'nizle aynı aralıkta, başka hiçbir cihazın kullanmadığı birini seçin.
+  HINT_NETMASK: Alt ağ maskesi, genellikle 255.255.255.0.
+  HINT_GATEWAY: Yönlendiricinizin adresi, genellikle ilk üç sayısı aynı ve .1 ile biter.
+  HINT_DNS: DNS sunucusu adresi. Genellikle ağ geçidiyle aynıdır.
+  HINT_SMB_ADDR_TYPE: PC'ye IP adresiyle mi yoksa NetBIOS (bilgisayar) adıyla mı ulaşılacağı.
+  HINT_SMB_ADDRESS: 'Oyunlarınızı paylaşan PC: IP adresi, ya da Adres Türü NetBIOS iken bilgisayar adı.'
+  HINT_SMB_USER: SMB kullanıcı adı. Çoğu paylaşımda guest çalışır.
+  HINT_HTTP_SERVER: HTTP oyun sunucusunun IP adresi.
+  HINT_HTTP_PORT: HTTP oyun sunucusunun dinlediği bağlantı noktası.
+  HINT_HTTP_BASE: HTTP sunucusunda games.csv dosyasını tutan klasör. / sunucunun köküdür.
+  HINT_HTTP_TEST: HTTP sunucusunu yukarıdaki değerlerle dener ve bulduğunu bildirir.
+  HINT_RA_TELEMETRY: RetroAchievements ana anahtarı. Kapalıyken oyunlar ağ yığını veya anlık görüntü olmadan, normal bir derlemeyle aynı şekilde başlar.
+  HINT_RA_BADGES: Listede başarımları olan oyunları işaretler. Telemetri kapalıyken sönük kalır.
+  HINT_POPS_NET_BUTTON: SMB üzerinden PS1 oyunlarının ihtiyaç duyduğu POPSTARTER'ın kendi ağ dosyalarını (IPCONFIG.DAT, SMBCONFIG.DAT) düzenler.
+  HINT_POPS_IP_TYPE: 'Bir PS1 oyunu SMB üzerinden çalışırken PS2''nin adresini nasıl aldığı: Statik veya DHCP.'
+  HINT_POPS_IP: Bir PS1 oyunu SMB üzerinden çalışırken PS2'nin IP adresi.
+  HINT_POPS_SMB_IP: PS1 oyunlarınızı paylaşan PC'nin IP adresi.
+  HINT_POPS_SMB_SHARE: O PC'de POPS klasörünü tutan paylaşımın adı.
+  HINT_LASTPLAYED: Geçen sefer başlattığınız oyundan başlar.
+  HINT_LANGUAGE: Menü dili. Bir LNG klasörüne lang_*.lng dosyaları koyarak daha fazlasını ekleyin.
+  HINT_DEFDEVICE: RiptOPL'nin açılışta açtığı sayfa.
+  HINT_MMCE_MODE: Bir SD2PSX veya MemCard PRO2 üzerindeki oyunlar. Otomatik açılışta, El ile sayfayı açtığınızda başlar, Kapalı onu gizler.
+  HINT_ENABLE_USB: USB depolama sürücüsünü yükler.
+  HINT_ENABLE_MX4SIO: MX4SIO SD kart adaptörü sürücüsünü yükler.
+  HINT_ENABLE_ILINK: iLink (FireWire) depolama sürücüsünü yükler.
+  HINT_NETSTART: 'Ağı başlatır: Otomatik açılışta, El ile sayfasını açtığınızda. Kapalı ağ adaptörüne dokunmaz.'
+  HINT_APPMODE: Uygulamalar sayfası. Otomatik açılışta, El ile açtığınızda başlar, Kapalı onu gizler.
+  HINT_FAVMODE: Yıldızlı Oyunlar sayfası. Otomatik açılışta, El ile açtığınızda başlar, Kapalı onu gizler.
+  HINT_VCD_LIST_BUTTON: 'PS1 oyunlarının nasıl listelendiği: oyun kimliklerini gizle, yalnızca disk 1''i göster, HDD PP bölümlerini göster.'
+  HINT_MMCE_SLOT: MMCE cihazının hangi hafıza kartı yuvasında olduğu. Otomatik onu bulur.
+  HINT_MMCE_GAMEID: MMCE cihazına hangi oyunun başladığını söyler, böylece o oyunun hafıza kartına geçebilir.
+  HINT_MMCE_PREFIX: MMCE kartında CD, DVD ve diğer OPL klasörlerini tutan alt klasör. Boş, kartın kökünü kullanır.
+  HINT_GAME_TYPE_LABELS: Her oyun adının başına [PS1] veya [PS2] ekler. Yalnızca görünüm.
+  HINT_MENU_VMODE: Menünün video çıkışı. Oyunlar bunun yerine GSM kullanır. Yeni bir modu korumak için Onayla'yı basılı tutun.
+  HINT_THEME: Menünün görünümü. Temalar her cihazdaki THM klasöründen okunur.
+  HINT_COVERFLOW_BUTTON: Coverflow teması için kapak sayısı, boyut, animasyon ve karartma.
+  HINT_ARTWORK_BUTTON: 'Hangi resimlerin yüklendiği: kapaklar, disk resmi, arka planlar ve kayıt simgeleri.'
+  HINT_COLORS_BUTTON: Metin, vurgu, iletişim kutusu ve arka plan renkleri.
+  HINT_NOTIFICATIONS: Bir yapılandırma, tema veya dil dosyası yüklendiğinde kısa bildirimler.
+  HINT_AUTOSORT: "A'dan Z'ye, listeleri ada göre sıralar. Son oynanan, son 10 oyunu en yenisi üstte olmak üzere öne, kalanları A'dan Z'ye altına koyar. Kapalı, bulundukları sırayı korur."
+  HINT_AUTOREFRESH: Elle yenilemeden yeni bağlanan cihazlardaki oyunları ekler.
+  HINT_COVERART: ART klasöründen kapak resmi yükler.
+  HINT_DISCART: Disk resmini (<ID>_ICO) gösterir. Kapalı diski gizler ama kapakları ve arka planları korur.
+  HINT_BGART: Tema arka plan kullanıyorsa bir oyunun arka planını (<ID>_BG) gösterir.
+  HINT_ART_TAR: ART/art.tar içinde paketlenmiş resimleri de okur.
+  HINT_ART_DELAY: Resmi yüklenmeden önce imlecin bir oyun üzerinde ne kadar beklediği. Daha yüksek değer hızlı kaydırırken resimleri atlar.
+  HINT_TXTCOLOR: Normal menü metninin rengi.
+  HINT_SELCOLOR: Vurgulanan öğenin rengi.
+  HINT_UICOLOR: İletişim kutularının arka plan tonu.
+  HINT_TITLECOLOR: Listedeki oyun başlıklarının rengi.
+  HINT_BGCOLOR: Menü arka plan rengi.
+  HINT_PLASCOLOR: Hareketli arka plana karışan renk.
+  HINT_RESETCOLOR: Temanınkileri değil, RiptOPL'nin yerleşik renklerini geri getirir.
+  HINT_WIDESCREEN: Menüyü 16:9 bir TV için çizer.
+  HINT_XOFF: "Menüyü ekranda sola veya sağa kaydırır. Her video modu için ayrı saklanır."
+  HINT_YOFF: "Menüyü ekranda yukarı veya aşağı kaydırır. Her video modu için ayrı saklanır."
+  HINT_MENU_OVERSCAN: "TV kenarları kesiyorsa menüyü içe doğru küçültür. Her video modu için ayrı saklanır."
+  HINT_APPLYGAMEID: Bir oyun başlarken bir barkod gösterir, böylece Pixel FX, RetroGEM ve PS2Digital cihazları profil değiştirir.
+  HINT_ENWRITEOP: Oyunları yeniden adlandırmaya, silmeye ve VMC oluşturmaya izin verir. HDD bölüm tablosuna asla dokunmaz.
+  HINT_DEBUG: 'Geliştirici yardımı: bir oyun açılırken renkli ekranlar ve menüde resim yükleme sayaçları.'
+  HINT_BDMPREFIX: USB, MX4SIO, iLink ve exFAT sürücülerinde oyun klasörlerini tutan alt klasör. Boş, sürücünün kökünü kullanır.
+  HINT_ETHPREFIX: SMB paylaşımında oyun klasörlerini tutan alt klasör. Boş, paylaşımın kökünü kullanır.
+  HINT_HDDGAMELISTCACHE: "Açık: dahili HDD son kaydedilen oyun listesiyle açılır, böylece oyunları daha çabuk görünür. PC'de oyun ekledikten veya sildikten sonra sürücüyü yeniden okumak için oyun listesinde SELECT'e basın. Kapalı (varsayılan): her açılışta sürücüyü okur."
+  HINT_BDMCACHE: "Yalnızca oyun çalışırken önemlidir ve oyun listeleriyle ilgisi yoktur. Oyunun küçük disk okumaları, bu sayıda 2 KB'lık bloktan oluşan bir arabellekten gelir (16 = 32 KB). Dahili HDD (exFAT), PC CARD CF ve UDPFS için de kullanılır. 0 kapatır. Bir oyun sorun çıkarmadıkça 16 olarak bırakın."
+  HINT_HDDCACHE: "Yalnızca oyun çalışırken önemlidir ve oyun listeleriyle ilgisi yoktur. Oyunun küçük disk okumaları, bu sayıda 2 KB'lık bloktan oluşan bir arabellekten gelir (8 = 16 KB). 0 kapatır. Bir oyun sorun çıkarmadıkça 8 olarak bırakın."
+  HINT_SMBCACHE: "Yalnızca oyun çalışırken önemlidir ve oyun listeleriyle ilgisi yoktur. Oyunun küçük disk okumaları, bu sayıda 2 KB'lık bloktan oluşan bir arabellekten gelir (16 = 32 KB). 0 kapatır. Bir oyun sorun çıkarmadıkça 16 olarak bırakın."
+  HINT_CORE_LOADER: "İkisi de mümkünse bu oyunun çekirdeği. HTTP yalnızca <OPL> ile çalışır. Varsayılan, PS2 Oyunları altındaki Varsayılan Yükleyici Çekirdeği'ni izler. RA paketinde UDPFS'de Varsayılan Neutrino'dur."
+  HINT_DMA_MODE: Bu oyun için dahili HDD aktarım modu. Oyun takılır veya donarsa düşürün.
+  HINT_DNAS_GAMEID: DNAS çevrimiçi oyunları için disk kimliği. Diskten Yükle onu orijinal diskten okur.
+  HINT_LOAD_FROM_DISC: DNAS kimliğini sürücüdeki orijinal diskten okur.
+  HINT_ALTSTARTUP: SYSTEM.CNF'nin adlandırdığı yerine bu ELF'i disk görüntüsünden önyükler.
+  HINT_VMC_DEFINE: Bu yuvanın sanal hafıza kartını seçin, oluşturun veya yeniden boyutlandırın.
+  HINT_VMC_ACTION: Genel Kullan bu yuvaya ortak bir kart verir; Sıfırla seçimi temizler.
+  HINT_VMC_NAME: VMC klasöründe tutulan kart dosyasının adı.
+  HINT_VMC_CREATE: Kartı oluşturur ya da ona yeni bir boyut uygular.
+  HINT_VMC_DELETE: Bu kart dosyasını siler.
+  HINT_SFX: Menü ses efektleri.
+  HINT_BOOT_SND: RiptOPL başlarken bir ses çalar.
+  HINT_BGM: Temanın müziğini veya Varsayılan Tema Müziği dosyanızı çalar.
+  HINT_SFX_VOLUME: Menü ses efektlerinin ses düzeyi.
+  HINT_BOOT_SND_VOLUME: Açılış sesinin ses düzeyi.
+  HINT_BGM_VOLUME: Arka plan müziğinin ses düzeyi.
+  HINT_SCROLL: Bir yönü basılı tuttuğunuzda listelerin ne kadar hızlı kaydığı.
+  HINT_SELECTBUTTON: 'Hangi tuşun onayladığı: Çarpı veya Daire.'
+  HINT_XSENSITIVITY: Sol çubuğun imleci sola ve sağa ne kadar kolay taşıdığı. Kapalı onu yok sayar.
+  HINT_YSENSITIVITY: Sol çubuğun imleci yukarı ve aşağı ne kadar kolay taşıdığı. Kapalı onu yok sayar.
+  NEUTRINO_SHOW_ARGS: Başlatma Argümanlarını Göster
+  HINT_NEUTRINO_SHOW_ARGS: Her Neutrino başlatmasından önce Neutrino'nun alacağı her argümanı gösterir ve devam edilsin mi diye sorar. Geri, başlatmadan menüye döner.
+  NEUTRINO_ARGS_CONFIRM: Neutrino bu argümanlarla başlayacak. Başlatılsın mı?
+  NEUTRINO_CHEATS_WRITE_FAILED: Hile listesi Neutrino klasörüne kaydedilemedi, bu yüzden Neutrino onu kullanamaz. Hilesiz başlatılsın mı?
+  HINT_ENABLE_DVR: Deneysel DESR DVR ISO keşfi. HDD kaynağının açık olmasını gerektirir; oyun başlatmak için harici DVR destekli Neutrino gerekir.
+  HINT_ENABLE_PCCF: Erken Japon PS2 PC CARD CompactFlash. Yalnızca yerel PS2 oyunları; CF'nin PC CARD'a özel erişimi gerekir. Serbest bırakmak için yeniden başlatın.
+  PCCF_GAMES: PC CARD CF Oyunları
+  PCCF_UNAVAILABLE: 'CF kullanılamıyor: erken bir Japon PC CARD PS2, uyumlu bir kart ve etkin olmayan DEV9/HDD/ağ sürücüsü gerekir.'
+  PCCF_UNSUPPORTED_GAME: CF şu anda yalnızca yerel PS2 oyunlarını destekler. CF VMC, PS1 yükleme ve ağ başarımları kullanılamaz.
+  NEUTRINO_PADEMU_WARN: Neutrino ile kol öykünmesi kullanılamaz. Bir PS2 denetleyicisi ya da <OPL> çekirdeğini destekleyen bir kaynak kullanın.
+  RA_MODE: RA Modu
+  HINT_RA_MODE: PC istemcisini seçin. Xerabora varsayılandır; Caduceus önce oturum açılmış oturumunu kontrol eder.
+  RA_HOST_IP: RA yardımcı IP'si (0.0.0.0 = otomatik)
+  HINT_RA_HOST_IP: İsteğe bağlı, RetroAchievements'a ayrılmış PC IPv4 adresi. Eski SMB/HTTP yedeği veya Xerabora keşfi için 0.0.0.0 kullanın. Oyun sunucusu ayarlarını değiştirmez.
+  RA_UDPFS_LOAD_FIRST: Ağ modülünün yüklenmesi için UDPFS sayfasını bir kez açın, sonra yeniden deneyin.
+  RA_WL_NOT_SAVED: İzleme listesi kaydedilemedi. Oyunun cihazının veya paylaşımının yazılabilir olduğundan emin olun, sonra yeniden kontrol edin.
+  CAD_UNTRACKED: Caduceus hazır değil. Bu sefer başarımlar olmadan başlatılıyor.
+  RA_CADUCEUS_OFFLINE: Caduceus RA oturumu çevrimdışı.
+  RA_CADUCEUS_SIGN_IN: Caduceus'ta RetroAchievements'a giriş yapıp yeniden deneyin.
+  RA_EXPERIMENTAL_CARDS: Deneysel kartlar
+  HINT_RA_EXPERIMENTAL_CARDS: Deneysel PS2 oyun içi başarım kartları. Titreyebilir veya oyunları dondurabilir. Kapalı altın nabzı kullanır. Bir sonraki oyun başlatmada geçerli olur.
+  CAD_ACHIEVEMENTS: Caduceus başarımları
+  CAD_VIEW_ACHIEVEMENTS: Başarımları görüntüle
+  CAD_BACK: Geri
+  CAD_BACK_REFRESH: Geri OPL'ye döner. Select bu sayfayı yeniler.
+  CAD_CONNECTION_ERROR: Caduceus sorgulanamıyor. Bağlantıyı kontrol edin, sonra yeniden denemek için Select'e basın.
+  CAD_EARNED: Kazanılan
+  CAD_EMPTY_FILTER: Bu filtreyle eşleşen başarım yok.
+  CAD_EMPTY_LIBRARY: Bu hesapta ilerleme kaydedilmiş oyun yok.
+  CAD_FILTER_ALL: Tümü
+  CAD_GAMES: Hesapta %d oyun
+  CAD_GAME_CONTROLS: 'L1/R1: sayfa   Kare: filtre   Select: yenile'
+  CAD_GAME_PROGRESS: '%d / %d başarım  |  %d zorlu'
+  CAD_HARDCORE: Zorlu
+  CAD_HASH_UNSUPPORTED: Bu biçimin özeti hesaplanamaz. Bunun yerine hesap kitaplığına göz atın.
+  CAD_HEADING: BAŞARIMLAR
+  CAD_LIBRARY: RetroAchievements hesap kitaplığı
+  CAD_LIBRARY_CONTROLS: 'L1/R1: sayfa   Onay: aç   Select: yenile'
+  CAD_LOADING: Başarımlar yükleniyor...
+  CAD_LOCKED: Kilitli
+  CAD_ONE_GAME: Hesapta %d oyun
+  CAD_PAIR: Caduceus'a giriş yapın ve SMB paylaşımınızda ART/CADUCEUS.KEY dosyasını eşleştirin.
+  CAD_PAIR_UDPFS: Caduceus'a ulaşılamıyor. PS2-Servers'ın paylaştığı klasörde ART/CADUCEUS.KEY dosyasını eşleştirin ve RA yardımcı IP'sini ayarlayın.
+  CAD_POINTS: '%d puan  |  %s'
+  CAD_PROGRESS: '%d / %d kazanıldı  |  %s'
+  CAD_UDPFS_IMG: 'Caduceus tarayıcısı SMB veya UDPFS Dosyalar''a ihtiyaç duyar: UDPFS IMG''nin anahtarı için paylaşılan bir klasörü yok.'
+  CAD_UNKNOWN_GAME: Bu oyun Caduceus kataloğunda yok. Kataloğu PC'de yenileyin.
+  CAD_USE_LIBRARY: Bu oyuna ana menüdeki Caduceus başarımları üzerinden göz atın.
+  XERA_ACHIEVEMENTS: RetroAchievements kitaplığı (xeRAbora)
+  XERA_CONNECTION_ERROR: xeRAbora'dan liste okunamıyor. Yeniden denemek için Select'e basın.
+  XERA_NOT_PLAYED: Henüz RetroAchievements kitaplığınızda değil. Başarımlarla bir kez oynayın, sonra Select'e basın.
+  XERA_OPEN_NETWORK: xeRAbora'ya ulaşılamıyor. Ayarlarında OPEN TO THE NETWORK'ü açın, RA yardımcı IP'sini ve PC güvenlik duvarını kontrol edin.
+  XERA_UNKNOWN_GAME: xeRAbora bu görüntüyü tanımıyor. Önce RA oyun desteği kontrolünü çalıştırın.
+  XERA_USE_LIBRARY: Bu oyuna ana menüdeki RetroAchievements kitaplığı üzerinden göz atın.
+  XERA_SET_CLOCK: Henüz RetroAchievements kitaplığınızda değil. Tam listesini görmek için sistem ayarlarında konsol saatini ayarlayın ya da başarımlarla bir kez oynayın.
+  RA_NEUTRINO_UNTRACKED: Neutrino RA bu başlatma için kullanılamıyor. RA çalışma zamanını, yardımcı IP'yi ve kayıtlı izleme listesini kontrol edin. Başarımlar olmadan başlatılıyor.
+  PS1_RA_USB_REQUIRED: PS1 başarımları POPStarter üzerinden bir USB VCD gerektirir
+  PS1_RA_REMOVE_PREVIOUS: Önceki PS1 başarım modülü kaldırılamıyor
+  PS1_RA_PREPARE_FAILED: PS1 başarımları hazırlanamıyor. POPS/MODULE_9.IRX dosyasını koruyun veya taşıyın ve cihazın yazma erişimini kontrol edin.
+  PS1_RA_CLEAN_DELETE: 'Kullanılmayan RiptOPL RA modülü: POPS/MODULE_9.IRX. Temiz bir başlatma için silinsin mi?'
+  PS1_RA_CLEAN_FAILED: Kullanılmayan RA modülü silinemiyor.
+  PS1_RA_CLEAN_CONTINUE: Yine de devam edilsin mi? Artakalan bir RA modülü eski telemetri çalıştırabilir. Hayır başlatmayı iptal eder.
+  HINT_COVERFLOW_COUNT: RIPFLOW'un seçili kapağın her iki yanında kaç kapak gösterdiği.
+  HINT_COVERFLOW_SCALE: RIPFLOW'un seçili kapağı diğerlerine göre ne kadar büyük çizdiği.
+  HINT_COVERFLOW_ANIM: Akış boyunca ilerlerken kapakların ne kadar hızlı kaydığı.
+  HINT_NARGS_QB: 'Quick Boot: Neutrino''nun kendi açılış ekranını atlar. Burada açıkken her oyun için gönderilir; kapalıyken RiptOPL gerektiği yerlerde, yani USB, iLink ve ağ oyunları için onu yine kendisi gönderir.'
+  HINT_NARGS_DBC: 'Hata Ayıklama Renkleri: Neutrino her yükleme adımında ekranı bir renkle doldurur, böylece bir fotoğraf oyunun nerede durduğunu gösterir.'
+  HINT_NARGS_LOGO: Oyundan önce PS2 logosunu gösterir (bazı iLink sürücülerinin ihtiyaç duyduğu ikinci bir IOP yeniden başlatması). Burada kapalıyken RiptOPL Oyun Başlatma > PS2 Logosu ayarını izler ve MMCE ya da ağ oyunları için onu asla göndermez.
+  HINT_NARGS_CWD: 'Oyunun kendi klasörü saydığı klasör. Boş: Neutrino''nun varsayılanı.'
+  HINT_NARGS_CFG: 'Size ait bir Neutrino yapılandırma dosyası (-cfg). Boş: Neutrino''nunki.'
+  HINT_NARGS_ELF: 'Diskin adlandırdığı önyükleme dosyası yerine bu ELF''i başlatır. Boş: oyunun kendisininki.'
+  HINT_NARGS_ATA0: "HDD kullanan oyunlar için bir PS2 sabit diskinin görüntü dosyası. Oyunun kendi aygıtında tutun ve oradaki yolunu girin, örneğin HDD/hdd0.img. Dahili HDD, SMB veya NFS'deki oyunlarda kullanılamaz."
+  HINT_NARGS_ATA0ID: "Sanal HDD'nin kimlik dosyası. Oyunlar buna ihtiyaç duymaz, yalnızca HDD-OSD gibi orijinal diski denetleyen yazılımlar duyar."
+  HINT_NARGS_ATA1: "İkinci bir sabit diskin görüntüsü. Neutrino bunu kabul eder ama şimdilik yalnızca ilkini çalıştırır."
+  HINT_NARGS_EXTRA: Diğer Neutrino bayrakları, boşluklarla ayrılmış, yukarıdaki her şeyden sonra gönderilir. RiptOPL her zaman oyunun sürücüsü ve ISO'su için -bsd ve -dvd, VMC'leri için -mc0 ve -mc1, video modu için -gsm ve oyunun kendi uyumluluk modlarını ekler. Yukarıda kendi satırı olan bir bayrak (-logo gibi) kaydedildiğinde o satıra taşınır ve yine gönderilir.
+  NETBOOT_RESTART_NOW: Ağ protokolü yeniden başlatmadan sonra değişir. Ayarlar kaydedilip OPL şimdi yeniden başlatılsın mı?
+  HINT_GSM_DEFAULTS_BUTTON: Kendi GSM ayarları olmadıkça her oyunun aldığı video modu düzeltmeleri.
+  HINT_MMCE_SETTINGS_BUTTON: MMCE için yuva, IGR bootcard, GameID ve zamanlama seçenekleri.
+  HINT_BDMA_BUTTON: POPSTARTER'ın USB, MX4SIO, MMCE, HDD veya iLink üzerindeki PS1 oyunları için kullandığı exFAT sürücüsü.
+  HINT_MMCE_COMM_BUTTON: MMCE bağlantısı için zamanlama seçenekleri. Yalnızca oyunlar donarsa veya yavaş yüklenirse değiştirin.
+  HINT_MMCE_PATH_BUTTON: Oyun klasörlerinin MMCE kartında nerede durduğu.
+  HINT_NEUTRINO_DEFAULTS_BUTTON: Her oyun için Neutrino'nun yolu, video modu ve argümanları.
+  HINT_OSD_DEFAULTS_BUTTON: Oyunlara verilen konsol dili, ekran boyutu ve video modu.
+  HINT_SETTINGS_SOURCE: Genel ortak ayarları kullanır; Oyuna Özel bunları yalnızca bu oyun için tutar.
+  HINT_PADMACRO_TOGGLE: Tuşa Basılıyken çubuğu yalnızca tuşu tuttuğunuz sürece yavaşlatır; Tuşla Aç/Kapat onu açar ve kapatır.
+  HINT_PADEMU_GLOBAL: Her oyun için USB veya Bluetooth üzerinden DualShock 3/4 ve multitap.
+  HINT_PADMACRO_GLOBAL: Her oyun için çubuk yavaşlatma, eksen ters çevirme ve turbo.
+  HINT_COVERFLOW_DIM: Yandaki kapakları karartır.
+  HINT_OSD_ENABLE: Aşağıdaki ayarları oyuna verir. Kapalı, konsolun kendi ayarlarını kullanır.
+  HINT_OSD_TVASPECT: Oyuna verilen TV biçimi.
+  HINT_OSD_VMODE: Oyuna verilen video modu.
+  DNAS_ID: DNAS Kimliği
+  THEME_VIEW: "Tema görünümü"
+  HINT_THEME_VIEW: "Temanın oyunlarınızı nasıl gösterdiği: List, 3 veya 5 kapaklı Coverflow, PSBBN Flow, Grid ya da sayfada 14 kapaklı Grid (7x2). Değiştirmek için ana sayfada L3'ü basılı tutun. Bu görünümü olmayan temalar kendi varsayılanını kullanır."
+  BOTH: Her ikisi
+  NET_READ_ONLY_VMC: "Bu UDPBD/UDPFS sunucusu salt okunur, bu yüzden üzerinde VMC kullanılamaz. Oyun gerçek hafıza kartına kaydeder."
+  SETNAV_DEVICES: "Cihazlar"
+  SETNAV_THEME_ART: "Tema ve Kapaklar"
+  SETNAV_PS2_GAMES: "PS2 Oyunları"
+  SETNAV_PS1_GAMES: "PS1 Oyunları"
+  SETNAV_SOUND: "Ses"
+  SETNAV_SYSTEM: "Sistem"
+  SETNAV_ABOUT_LIBRARY: "Oyun listelerinin görünümü ve neler gösterdiği, başlangıçta neler olduğu ve kayıtlı listeler."
+  SETNAV_ABOUT_DEVICES: "RiptOPL'nin hangi sürücüleri, kartları ve sayfaları başlattığı, hangi sayfada açıldığı ve sürücülerde nerede arayacağı."
+  SETNAV_ABOUT_NETWORK: "PS2'nin kendi adresi ve ağ oyunlarının geldiği sunucu."
+  SETNAV_ABOUT_DISPLAY: "Video modu, ekran konumu ve yazı boyutu."
+  SETNAV_ABOUT_THEME: "Tema, kapak resimleri ve arka planlar."
+  SETNAV_ABOUT_PS2: "PS2 oyunlarının nasıl başlatıldığı ve oyun içi sıfırlama."
+  SETNAV_ABOUT_PS1: "POPSTARTER ve Ember, PS1 oyunlarını oynamanın iki yolu."
+  SETNAV_ABOUT_CONTROLLER: "Menü tuşları, titreşim ve oyunlar için kontrolcü seçenekleri."
+  SETNAV_ABOUT_SOUND: "Menü sesleri, müzik ve ses düzeyleri."
+  SETNAV_ABOUT_SYSTEM: "Dil, Çıkış'ın nereye gittiği, ebeveyn kilidi ve ayarların nerede tutulduğu."
+  SETNAV_LISTS: "Listeler"
+  SETNAV_STARTUP: "Açılış"
+  SETNAV_SPEED: "Kayıtlı Listeler"
+  SETNAV_START_MODES: "Başlatma modları"
+  SETNAV_FOLDERS: "Klasörler"
+  SETNAV_CONNECTION: "Bağlantı"
+  SETNAV_THIS_CONSOLE: "Bu konsol"
+  SETNAV_SERVER: "Sunucu"
+  SETNAV_SCREEN: "Ekran"
+  SETNAV_TEXT: "Yazı"
+  SETNAV_ARTWORK: "Kapaklar"
+  SETNAV_BACKGROUND: "Arka plan"
+  SETNAV_STARTING: "Oyun başlatma"
+  SETNAV_IGR: "Oyun içi sıfırlama"
+  SETNAV_DRIVERS: "Sürücüler"
+  SETNAV_GENERAL: "Genel"
+  SETNAV_UNSAVED: "Kaydedilmemiş değişiklikler"
+  SETNAV_CHANGE: "Değiştir"
+  SETNAV_CATEGORIES: "Kategoriler"
+  SETNAV_NOTHING_HERE: "Şu anki seçimlerle burada ayarlanacak bir şey yok."
+  GAME_READ_BUFFER: "Oyun İçi Okuma Arabelleği"
+  CACHE_GAME_LIST: "Oyun Listesini Hatırla"
+  HINT_GAMELISTCACHE: "Açık: bu cihaz son kaydedilen oyun listesiyle açılır, böylece oyunları daha çabuk görünür. PC'de oyun ekledikten veya sildikten sonra cihazı yeniden okumak için oyun listesinde SELECT'e basın. Kapalı (varsayılan): her açılışta cihazı okur. Klasör gezinme açıkken kullanılmaz, ağ hariç."
+  GLC_HDD_APA: "      Dahili HDD (APA)"
+  ADV_HDD_CACHE: "      Dahili HDD (APA)"
+  ADV_SMB_CACHE: "      Ağ (SMB/NFS)"
+  VCD_USB_MODE_EXFAT: exFAT
+  VCD_USB_MODE_FAT32: fat32
+  BDMA_SRC_ILINK: iLink
+  BDMA_MODE_ILINK: iLink
+  RA_NA_HDD: HDLoader oyunlarının hash alınacak bir kalıp dosyası yok
+  RA_NA_HDD2: .wl dosyasını xeRAbora'da oluşturup paylaşımdaki RA/ klasörüne koyun
+  HINT_POPS_GAMEID_DIR: Her oyunun kayıt klasörünü disk kimliğiyle adlandırır, ör. POPS/SLUS_123.45/. Önce SLOT0/SLOT1.VMC dosyasını oraya kopyalayın.
+  HINT_POPS_DISCS_DIR: Bir oyunun tüm diskleri için tek kayıt klasörü, sunucudaki POPS/DISCS_DIR.TXT dosyasından. Önce SLOT0/SLOT1.VMC dosyasını oraya kopyalayın.
+  HINT_POPS_CHEATS_WS: Oyun klasöründe varsa CHEATS.TXT yerine CHEATS_WS.TXT okunur.
+  POPS_PATHMAP_ERR: mc?:/POPSTARTER/PATHMAP.INI yazılamadı (POPSTARTER klasörü gerekir, en fazla 512 bayt).
+  HINT_AUTO_CREATE_VMC: 1. yuvaya kart atanmamışsa oyunun aygıtında 8 MB kart oluşturur ve atar. Mevcut kartlar korunur. Neutrino altında HTTP veya dahili HDD oyunları için kullanılamaz.
+  AUTO_VMC_TIMEOUT: VMC oluşturma bitmedi. Başlatma iptal edildi.
+  AUTO_VMC_INVALID: Bu oyunun mevcut VMC'si bu yükleyici tarafından kullanılamaz. Korundu. Oyun Ayarları'ndan bir kart seçin.
+  AUTO_VMC_STILL_RUNNING: VMC oluşturma hâlâ sürüyor. Menüde kalın ve yeniden denemeden önce bekleyin.
+  NEUTRINO_DVR_QUICKBOOT: DVR başlatmaları PSX modunda sıfırlama gerektirir. Etkin -qb seçeneklerini kaldırın.
+  NEUTRINO_DVR_FILE_MISSING: DVR Neutrino eki eksik. Gerekli bir dosya yok ya da yol çok uzun
+  ERR_VMC_LBA_RANGE_CONTINUE: '%s VMC''si (%d. yuva) yerel çekirdeğin desteklediği disk aralığının dışında. Bu kart olmadan devam edilsin mi?'
+  ERR_VMC_LAYOUT_CONTINUE: '%s VMC''sinin (%d. yuva) disk düzeni doğrulanamadı. Bu kart olmadan devam edilsin mi?'
+  ERR_VMC_PFS_LIMIT_CONTINUE: '%s VMC''si (%d. yuva) yerel çekirdeğin PFS blok haritası sınırını aşıyor. Bu kart olmadan devam edilsin mi?'
+  VMC_PFS_LIMIT_ON_CREATE: VMC oluşturuldu, ancak HDD onu yerel çekirdeğin eşleyebileceğinden fazla parçada sakladı; bu yüzden başlatmada atlanacak ve gerçek kart kullanılacak. OPL bölümünde yer açıp yeniden oluşturun.
+  MODE8: Mod 8
+  HINT_MODE8: Yavaş okuma -- Mod 1'de sesi bozulan DVD oyunları için CD hızıyla (~900KB/s) sınırlı doğru okuma
+  BDMA_ERR_OLD: Aygıtın POPS klasöründe eski BDMA sürücüleri var -- bu sürümün POPS klasörünü oraya kopyalayın.
+  NEUTRINO_VMC_FRAG_BUDGET_CONTINUE: Oyun ve VMC dosyaları %d/%d parça kullanıyor; bu Neutrino'nun ortak sınırını aşıyor. %s VMC'si atlanıp %d. yuvadaki fiziksel hafıza kartı kullanılsın mı?
+  VMC_REBUILD: Yeniden oluştur
+  HINT_VMC_REBUILD: Bu kartı yerel çekirdeğin kullanabileceği tek parça bir dosyaya kopyalar. Çalışırken bir kopya kadar boş alan gerekir.
+  VMC_FILE_NEEDS_REBUILD: Yerel çekirdek için fazla parçalı
+  VMC_REBUILD_CONFIRM: Bu VMC yeniden oluşturulsun mu? Kayıtlar tek parça yeni bir dosyaya kopyalanır ve kartın yerini almadan önce bayt bayt kontrol edilir. Yedek dosya oluşturulmaz.
+  VMC_REBUILD_DONE: VMC tek parça olarak yeniden oluşturuldu.
+  VMC_REBUILD_NO_ROOM: Bu VMC'yi yeniden oluşturmak için yeterli kesintisiz boş alan yok. Hiçbir şey değişmedi. Aygıtta yer açıp yeniden deneyin.
+  VMC_REBUILD_FAILED: VMC yeniden oluşturulamadı. Hiçbir şey değişmedi.
+  VMC_REBUILD_ABORTED: Yeniden oluşturma iptal edildi. Hiçbir şey değişmedi.
+  VMC_REBUILD_STUCK: VMC kopyalandı ama yerine konamadı. Kayıtlarınız VMC klasöründeki .new dosyasında -- kart geri gelmezse bu dosyanın adını bilgisayarda .bin olarak değiştirin.
+  VMC_REBUILD_UNSYNCED: VMC yeniden oluşturuldu, ancak HDD değişikliğin kaydedildiğini doğrulayamadı. Karta güvenmeden önce kayıtlarını kontrol edin.
+  EMBER_SELECT_DISC: Başlangıç diskini seçin
+  EMBER_DISC_ENTRY: 'Disk %d: %s'
+  EMBER_DISCS_INVALID: discs.txt okunamadı. Her satıra bir CUE dosya adı yazın (en fazla 16) ve tüm diskleri oyun klasörüne koyun.
+  EMBER_DISC_ARGS_TOO_LONG: Seçilen diskin başlatma bağımsız değişkeni çok uzun. Oyun klasörünü veya CUE dosya adını kısaltın.
+  VMC_SAVES: Kayıtlar
+  HINT_VMC_SAVES: Bu karttaki kayıtlar. Onları sürücüdeki bir klasöre kopyalayın, kayıtları geri kopyalayın veya birini silin.
+  VMC_ON_CARD: Kartta
+  HINT_VMC_ON_CARD: Sol ve Sağ ile karttaki bir kaydı seçin, ardından Dışa kopyala veya Sil.
+  VMC_FREE: Boş
+  VMC_IN_FOLDER: Klasörde
+  HINT_VMC_IN_FOLDER: Sol ve Sağ ile bir kayıt klasörü veya .psu dosyası seçin, ardından İçe kopyala.
+  VMC_FOLDER: Klasör
+  VMC_EXPORT: Dışa kopyala
+  HINT_VMC_EXPORT: Seçilen kaydı kendi kayıt klasörü olarak klasöre kopyalar. Kart değişmez.
+  VMC_IMPORT: İçe kopyala
+  HINT_VMC_IMPORT: Seçilen kayıt klasörünü veya .psu dosyasını karta kopyalar.
+  HINT_VMC_SAVE_DELETE: Seçilen kaydı karttan siler.
+  VMC_SAVE_EXPORTED: '%s, %s konumuna kopyalandı.'
+  VMC_SAVE_IMPORTED: '%s karta kopyalandı.'
+  VMC_SAVE_DELETE_CONFIRM: '%s bu karttan silinsin mi? Bu geri alınamaz.'
+  VMC_SAVES_ERR_NOT_CARD: Bu dosya okunabilen bir PS2 hafıza kartı kalıbı değil.
+  VMC_SAVES_ERR_READ_ONLY: Bu kart kalıbında ECC verisi var (PCSX2 kartı). Kayıtları dışa kopyalanabilir ama burada değiştirilemez.
+  VMC_SAVES_ERR_NO_ROOM: Kartta bu kayıt için yeterli boş alan yok.
+  VMC_SAVES_ERR_EXISTS: Bu adla bir kayıt zaten var.
+  VMC_SAVES_ERR_TOO_BIG: Bu kayıt bir hafıza kartı için çok büyük, 64'ten fazla dosyası var veya adı 32 karakterden uzun.
+  VMC_SAVES_ERR_WRITE: Kayıt yazılamadı. Sürücü dolu ya da yazmaya karşı korumalı mı?
+  VMC_SAVES_ERR_READ: Kart kalıbı okunamadı veya tabloları hasarlı.
+  FONT_SIZE: Yazı tipi boyutu
+  HINT_FONT_SIZE: Standart menü metninin boyutu. Farklı punto boyutlarındaki tema yazı tipleri kendi boyutlarını korur.
+  GLYPH_SET: Tuş simgeleri
+  HINT_GLYPH_SET: İpuçlarındaki tuş resimleri. Tema, temanın kendi simgelerini (veya glyph_set anahtarını) kullanır; diğerleri her temada bunların yerini alır.
+  GLYPHS_BUILTIN: Yerleşik
+  GLYPHS_STANDARD: Standart
+  GLYPHS_WHITE: Beyaz
+  RA_BADGE_POS: Oyun listesinde RA işareti
+  RA_BADGE_PREFIX: Önek
+  RA_BADGE_SUFFIX: Sonek
+  HINT_RA_BADGE_SUFFIX: Önek, adın önüne "RA " koyar. Sonek, adın arkasına " [RA]" koyar. İkisi de alfabetik sırayı korur.
+  HINT_SMB_PORT: 'Bilgisayarın SMB bağlantı noktası. Windows, Samba ve NAS 445 kullanır. PS2 Servers: kartında gösterilen bağlantı noktası. Seçip numarayı yazmak için Üçgen''e basın.'
+  NEUTRINO_DVR_BACKEND_OVERRIDE: DVR başlatması kendi arka ucunu seçer. Genel ve oyuna özel Neutrino bağımsız değişkenlerinden -bsd= ve -bsdfs= kaldırın.
+  RA_NEUTRINO_HDL_UNTRACKED: Neutrino, HDD (HD Loader) oyunlarında başarımları izlemez. Başarımlar olmadan başlatılıyor. OPL çekirdeği bunları izler.
+  MMCE_GAMEID_CARD_WAIT: MMCE bu oyunun hafıza kartını hazırlıyor (%d sn). Bitince oyun başlar; START hemen başlatır.
+  POPS_FILES_MISSING: 'POPSTARTER''ın Sony POPS dosyalarına ihtiyacı var ve şunlar eksik: %s (%s%s içinde). Onlarsız oyun siyah ekran gösterir. Yine de başlatılsın mı?'
+  SORT_AZ: A'dan Z'ye
+  SORT_LAST_PLAYED: Son oynanan
+  VIEW_RECENT: Son oynananlar gösteriliyor
+  RANDOM_GAME: Rastgele oyun
+  RANDOM_GAME_NONE: Bu sayfada seçilecek oyun yok.
+  ALL_GAMES: Tüm oyunlar
+  ALL_GAMES_LIST: Tüm oyunlar listesi
+  HINT_ALL_GAMES: 'Tek bir sayfa, başlatılan tüm aygıtların PS2, PS1 ve uygulamalarını birlikte listeler. Oyunları buraya gelen aygıt sekmeleri kenara çekilir. İki aygıtta olan bir oyun her aygıtın adını gösterir. L3: Tümü, PS2, PS1, Uygulamalar, Favoriler ve Son oynananlar arasında geçer.'
+  VIEW_ALL_GAMES: Tüm oyunlar gösteriliyor
+  VIEW_FAVORITES: Favoriler gösteriliyor
+  HIDE_GAME: Oyunu gizle
+  UNHIDE_GAME: Oyunu yeniden göster
+  HIDE_GAME_CONFIRM: '%s gizlensin mi? Tüm listelerden, Tüm oyunlar ve Favoriler''den de çıkar. Ayarlar > Kitaplık > Listeler > Gizli oyunları göster onu yeniden listeler.'
+  GAME_HIDDEN: 'Gizlendi: %s'
+  GAME_UNHIDDEN: 'Yeniden gösteriliyor: %s'
+  HIDDEN_SAVE_FAILED: Gizli listesi oyunun aygıtına yazılamadı. Yazmaya karşı korumalı mı?
+  HIDDEN_NO_LIST: Bu aygıt gizli listesi tutamaz.
+  SHOW_HIDDEN_GAMES: Gizli oyunları göster
+  HINT_SHOW_HIDDEN_GAMES: Oyunu gizle ile gizlenen oyunları listeler; böylece biri kendi menüsünden yeniden gösterilebilir. Her aygıt kendi hidden.txt dosyasını tutar.
+  DELETE_GAME_PLAN: '%s silinsin mi? Silinecek: %d oyun dosyası, %d ayar dosyası, %d görsel ve %d hile dosyası. Kalacak: VMC kayıtları.'
+  DELETE_GAME_SHARED: Bu oyunun başka bir kopyası bu aygıtta, bu yüzden ayarları, görselleri ve hileleri kalır.
+  DELETE_GAME_LAST_CHECK: 'Son kontrol: %s kalıcı olarak silinir ve geri getirilemez. Silinsin mi?'
+  GAME_DELETED: 'Silindi: %s'
+  GAME_DELETED_PARTLY: '%s silindi, ancak bazı ayar, görsel veya hile dosyaları kaldırılamadı.'
+  GAME_DELETE_FAILED: '%s silinemedi. Aygıt yazmaya karşı korumalı mı?'
+  POPS_COPY_OFFER: Sony POPS dosyaları %s içinde. %s, %s%s konumuna kopyalanıp başlatılsın mı?
+  POPS_COPYING: '%s kopyalanıyor...'
+  POPS_COPY_FAILED: '%s, %s%s konumuna kopyalanamadı. Sürücü dolu ya da yazmaya karşı korumalı mı?'
+  DRIVE_STATUS: Sürücü durumu
+  DRIVE_STATUS_SCANNING: Sürücülere bakılıyor...
+  DRIVE_STATUS_SPACE: '%s boş / %s (%s, %s küme)'
+  DRIVE_STATUS_EXFAT_HDD: dahili HDD (exFAT)
+  DRIVE_STATUS_UNKNOWN: türü bilinmeyen bir sürücü
+  DRIVE_STATUS_HDD: 'Dahili HDD (APA): %s boş / %s'
+  DRIVE_STATUS_MC: 'Hafıza kartı %d: %d KB boş'
+  DRIVE_STATUS_NONE: Henüz başlatılmış sürücü yok. Birini kendi sayfasından başlatın veya Ayarlar'da Otomatik yapın.
+  DRIVE_STATUS_SETTINGS: 'Ayarlar: %s'
+  SAVE_DIAGNOSTICS: Tanılamayı kaydet
+  HINT_SAVE_DIAGNOSTICS: RiptOPL'ın denetleyiciler, sürücüler, MMCE kartları ve son başlatmalar hakkında not ettiklerini ayarlar klasöründeki DIAG.TXT dosyasına yazar. Hata raporuyla gönderin.
+  DIAG_SAVED: Tanılama %s içinde.
+  DIAG_SAVE_FAILED: Tanılama %s konumuna yazılamadı. Aygıt yazmaya karşı korumalı mı?
+  ERR_VMC_FRAGMENTS_CONTINUE: '%s VMC''si %d parçadan oluşuyor. %d. yuvadaki hafıza kartıyla devam edilsin mi?'
+  VMC_DEFRAGMENT_HINT: VMC'yi bilgisayara yedekleyin, aygıttan kaldırın, sonra geri kopyalayın. Hâlâ parçalıysa yer açıp yeniden deneyin. Tek kopyanızı asla silmeyin.
+  IGR_MENU: Oyun içi menü (Beta)
+  HINT_IGR_MENU: 'IGR tuş kombinasyonu oyunu bir menünün altında duraklatır: Devam et, Hileler, Oyundan çık, Kapat. Yalnızca gerçek PS2''de OPL çekirdeği oyunları; çizemediği yerde kombinasyon oyundan eskisi gibi çıkar.'
+  IGR_ALT_COMBO: IGR kombinasyonu
+  HINT_IGR_ALT_COMBO: 'Oyundan çıkan tuşlar (OPL çekirdeği oyunları + Neutrino RA). Kendinizinkini kaydetmek için basın: en az 3 tuşu 3 saniye basılı tutun. Kendi kombinasyonunuzla olağan kombinasyonlar oyuna kalır ve yalnızca IGR kapatma kombinasyonu (ayarlıysa) veya güç düğmesi kapatır.'
+  IGR_POWER_COMBO: IGR kapatma kombinasyonu
+  HINT_IGR_POWER_COMBO: 'Varsayılan olarak kapalı. Konsolu oyundan kapatan tuşları kaydetmek için basın (OPL çekirdeği oyunları + Neutrino RA): en az 3 tuşu 3 saniye basılı tutun. IGR kombinasyonundan farklı olmalıdır.'
+  IGR_POWER_COMBO_RECORD: Kapatma kombinasyonunuzun tuşlarını (en az 3) 3 saniye basılı tutun. Kapatmak için yalnızca Üçgen'i 5 saniye tutun. İptal için yalnızca Daire'yi 5 saniye tutun.
+  IGR_COMBO_TAKEN: IGR kombinasyonu ile IGR kapatma kombinasyonu farklı tuşlar kullanmalı. Hiçbir şey değişmedi.
+  IGR_COMBO_RECORD: IGR kombinasyonunuzun tuşlarını (en az 3) 3 saniye basılı tutun. Olağan kombinasyona (L1+L2+R1+R2+Start+Select) dönmek için yalnızca Üçgen'i 5 saniye tutun. İptal için yalnızca Daire'yi 5 saniye tutun.
+  IGR_COMBO_USE_DEFAULT: Olağan kombinasyona dön
+  IGR_COMBO_TURN_OFF: Kapat
+  GRID_LAYOUT: Izgara düzeni
+  HINT_GRID_LAYOUT: 'Izgara görünümünde sayfa başına kapak: temanın kendisi veya bir hazır ayar. 16:9 görüntüye daha çok sütun sığar ve her hazır ayar görüntüde şu anki şeklini gösterir. Izgara (7x2) kendi şeklini korur.'
+  GRID_COMPACT: Sıkışık
+  LIBRARY: Kitaplık
+  LIBRARY_PAGES: Sayfalar
+  HINT_LIBRARY: "Sayfalar her aygıta kendi sekmesini verir. Tüm oyunlar listesi, başlatılan her aygıtın oyunlarını (PS2, PS1, uygulamalar) tek sayfada toplar."
+  VMC_EXPORT_PSU: PSU olarak dışa kopyala
+  HINT_VMC_EXPORT_PSU: Seçilen kaydı klasöre tek bir .psu dosyası olarak kopyalar; uLaunchELF, EMS ve Apollo'nun kullandığı kayıt dosyası. Kart değişmez.
+  VMC_SAVES_ERR_PSU: Bu .psu dosyası eksik ya da bir PS2 kaydı değil.
+  FILE_MANAGER: Dosya yöneticisi
+  FM_DRIVES: Sürücüler
+  FM_UP: .. (bir klasör yukarı)
+  FM_PAGE: Sayfa %d / %d, %d öğe
+  FM_EMPTY: Bu klasör boş.
+  FM_CANT_OPEN: '%s açılamadı.'
+  FM_CLIP_COPY: 'Pano: kopyalanacak %d'
+  FM_CLIP_CUT: 'Pano: taşınacak %d'
+  FM_MARKED: '%d işaretli'
+  FM_PASTE: Buraya yapıştır
+  FM_NEW_FOLDER: Yeni klasör
+  FM_OPEN: Aç
+  FM_COPY: Kopyala
+  FM_CUT: Kes
+  FM_MARK: İşaretle
+  FM_UNMARK: İşareti kaldır
+  FM_PASTE_PSU: PSU olarak yapıştır
+  FM_NO_SAVES: Panodaki hiçbir şey kayıt klasörü değil (icon.sys içeren klasör).
+  FM_UNPACK_PSU: PSU'yu buraya aç
+  HINT_FM_ROW: Çarpı bir klasörü açar veya bir dosyayla ne yapılabileceğini gösterir. Kare onu işaretler. Üçgen onunla ne yapılabileceğini gösterir. L1/R1 sayfa çevirir, Daire bir klasör yukarı çıkar.
+  HINT_FM_PASTE: 'Panodakileri bu klasöre kopyalar veya taşır. Zaten var olan bir ad asla değiştirilmez: atlanır ve belirtilir. Hafıza kartına yapıştırılan kayıt klasörü kartın köküne gider, oraya yapıştırılan .psu ise kaydına açılır.'
+  HINT_FM_NEW_FOLDER: Burada, yazdığınız adla bir klasör oluşturur.
+  HINT_FM_COPY: İşaretli öğeleri, hiçbiri işaretli değilse bunu panoya koyar. Buraya yapıştır onları kopyalar.
+  HINT_FM_CUT: İşaretli öğeleri, hiçbiri işaretli değilse bunu panoya koyar. Buraya yapıştır onları taşır; her biri eski yerinden ancak yenisinde tamamlandığında ayrılır.
+  HINT_FM_RENAME: Bu öğeye klavyeyle yazılan yeni bir ad verir.
+  HINT_FM_DELETE: İşaretli öğeleri, hiçbiri işaretli değilse bunu, klasörleri içindekilerle birlikte siler. Önce size sorulur.
+  HINT_FM_PASTE_PSU: 'Panodaki her kayıt klasöründen (icon.sys içeren klasör) burada bir .psu dosyası oluşturur: uLaunchELF, EMS ve Apollo''nun kullandığı kayıt dosyası. Kayıtların kendisi değişmez.'
+  HINT_FM_UNPACK_PSU: Bu .psu dosyasını buradaki kayıt klasörüne açar. Hafıza kartında kayıt, oyunların aradığı kartın köküne gider.
+  HINT_FM_OPEN: Bu klasörü açar.
+  HINT_FM_RUN: Bu ELF'yi, Uygulamalar sayfasındaki bir uygulama gibi başlatır.
+  HINT_FM_MARK: Bu öğeyi işaretler; böylece Kopyala, Kes ve Sil tüm işaretlilere uygulanır. Satırda Kare de aynısını yapar.
+  FM_DELETE_CONFIRM: '%s silinsin mi? Bu geri alınamaz.'
+  FM_DELETE_MARKED_CONFIRM: '%d işaretli öğe silinsin mi? Bu geri alınamaz.'
+  FM_WORKING: '%s kopyalanıyor... %d%%'
+  FM_DELETING: '%s siliniyor...'
+  FM_FAILED: '%s: %s'
+  FM_ERR_EXISTS: Bu adla bir şey zaten var.
+  FM_ERR_INSIDE: Bir klasör kendi içine konamaz.
+  FM_ERR_NAME: Bu ad burada kullanılamaz.
+  FM_ERR_READ: Okunamadı.
+  FM_ERR_WRITE: Yazılamadı. Sürücü dolu ya da yazmaya karşı korumalı mı?
+  FM_ERR_DELETE: Kaldırılamadı.
+  FM_ERR_DEEP: Klasörleri çok derine iniyor.
+  FM_ERR_MEMORY: Yeterli bellek yok.
+  FM_READ_ONLY: Dosyaları değiştirmek için Ayarlar'da Yazma İşlemleri'ni açın.
+  FM_RUN_HDD: Dahili HDD'deki bir ELF, Uygulamalar sayfasından başlatılır.
+  ALT_BACKGROUND: Alternatif arka plan
+  HINT_ALT_BACKGROUND: Temanın varsayılan arka planı yerine alternatif arka planını (conf_theme.cfg içindeki alt=) gösterir. Böyle bir arka planı olmayan temalar değişmez.
+  VMC_KIND_SERIES: 'Seri kartı: bu serinin oyunları varsayılan olarak bu adı kullanır, böylece içindeki kayıtlar oyunlar arasında taşınabilir.'
+  VMC_KIND_GAME: 'Oyun kartı: bu oyunun kimliğiyle adlandırılmış.'
+  VMC_KIND_GENERIC: 'Genel kart: aynı genel karta ayarlanmış tüm oyunlarca paylaşılır.'
+  NEUTRINO_SMB_UNSUPPORTED: Bu Neutrino'nun SMB desteği yok -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_SMB_PORT: Neutrino SMB'ye yalnızca 445 numaralı bağlantı noktasından ulaşır -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_SMB_DIALECT: Bu sunucu, Neutrino'nun ihtiyaç duyduğu SMB 3.0'ı sunmuyor -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_SMB_VMC: Neutrino SMB paylaşımına VMC yazamaz -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_SMB_LIMITS: Bu SMB ayarları Neutrino'nun sınırlarının ötesinde -- OPL çekirdeğiyle başlatılıyor.
+  MENU_ROW_CHANGED: Bu açıkken oyun listesi değişti, bu yüzden hiçbir şey yapılmadı. Lütfen yeniden deneyin.
+  BOOT_THEME_WAIT: Açılışta tema bekleme
+  HINT_BOOT_THEME_WAIT: 'Başlangıç ekranının, sürücüsü açılırken kayıtlı temanızı beklediği saniye. 0 = Kapalı: menü hemen açılır ve temanız bulunur bulunmaz görünür.'
+  PS1_DUPLICATES: PS1 kopyaları
+  HINT_PS1_DUPLICATES: 'Hem POPSTARTER VCD hem de Ember kalıbı olan bir PS1 oyunu. İkisi: iki satır. Ember: yalnızca Ember. POPSTARTER: yalnızca VCD. Büyük/küçük harf ve baştaki disk kimliği göz ardı edildiğinde aynı başlık aynı oyundur. Yalnızca görüntü.'
+  PS1_DUPLICATES_BOTH: İkisi
+  LIST_CFG_TEXT: Listede başlık ve açıklama
+  HINT_LIST_CFG_TEXT: 'Bir temanın oyun listesinin yanında gösterdiği, oyunun CFG''sindeki Başlık ve Açıklama. Tema: temanın ayarladığı gibi. Açık: tema kapatsa da gösterilir. Kapalı: gizli. Bilgi sayfası her durumda gösterir.'
+  APP_HANDOFF_PATH: Uygulamaya verilen yol
+  HINT_APP_HANDOFF_PATH: 'Eski: BDM uygulamaları massN:/... alır; diğer aygıtlar normal yollarını korur. Türlü: desteklenen BDM uygulamaları tanındığında usbN:/..., ataN:/..., ilinkN:/... veya mx4sioN:/... alır, aksi hâlde massN:. Yalnızca uygulamaya verilen yol değişir; ELF yükleme değişmez. Uygulamaya özel cfg: HANDOFFPATH=LEGACY veya TYPED.'
+  APP_HANDOFF_LEGACY: Eski (mass)
+  APP_HANDOFF_TYPED: Türlü (usb0:, ata0:)
+  CONSOLE_ILINK_ID: Konsol i.LINK kimliği
+  HINT_CONSOLE_ILINK_ID: Yalnızca yerel OPL çekirdeği; Neutrino bunu yok sayar. Bayt sırasıyla 16 onaltılık rakam girin. Boş veya tümü sıfır bu konsolun kimliğini kullanır. i.LINK depolama donanımını değiştirmez.
+  INVALID_CONSOLE_ILINK_ID: Konsol i.LINK kimliği boş ya da tam 16 onaltılık rakam (0-9, A-F) olmalıdır. Ayarlar kaydedilmedi.
+  LAUNCH_CONSOLE_ILINK_ID_FALLBACK: Kayıtlı konsol i.LINK kimliği geçersiz ve yok sayıldı. Bu oyun gerçek konsol kimliğini kullanacak.
+  NETWORK_SMB2_FALLBACK: '%d: SMB2 sürücüsü yüklenmedi. Bir sonraki açılışa kadar SMBv1 ile göz atılıyor.'
+  NETCFG_PROTOCOL: Protokol
+  NETCFG_ACCESS: Erişim
+  NETCFG_SMB_VERSION: SMB sürümü
+  BDM_DEVICES_START_MODE: BDM aygıtları başlatma modu
+  SOURCE_BDM_HDD: '      Dahili HDD (exFAT)'
+  SOURCE_USB: '      USB'
+  SOURCE_MX4SIO: '      MX4SIO'
+  SOURCE_PCCF: '      PC CARD CF (deneysel)'
+  SOURCE_DVR: '      DESR DVR (deneysel)'
+  SOURCE_ILINK: '      iLink'
+  NET_CONNECTIVITY: Ağ bağlantısı
+  SOURCE_NET_PROTOCOL: '      Protokol'
+  APPS_START_MODE: Uygulamalar sayfası başlatma modu
+  FAV_START_MODE: Favoriler sayfası başlatma modu
+  VCD_LIST_SETTINGS: VCD oyun listesi ayarları
+  MMCE_SEND_GAMEID: Başlatırken GameID gönder
+  DISCART: Disk görseli
+  BGART: Arka plan görseli
+  ART_DELAY: Görsel gecikmesi
+  APPLYGAMEID_BARCODE: GameID barkodunu göster (Pixel FX)
+  NEUTRINO_ADV_ARGS: Neutrino gelişmiş bağımsız değişkenleri
+  ADV_HDD_SPINDOWN: HDD durdurma
+  ADV_BDM_CACHE: '      USB, MX4SIO, iLink, UDPBD'
+  SEL_COLORED: 'Seçim: renkli'
+  HINT_SEL_COLORED: Seçili satırı Seçim rengiyle çizer. Kapalıyken diğer satırlarla aynı renkte çizer.
+  SEL_CURSOR: 'Seçim: imleç'
+  HINT_SEL_CURSOR: Seçili satırın sol kenarındaki küçük çubuğu çizer. Satırın altını çizen temalarda imleç yoktur.
+  SEL_HIGHLIGHT: 'Seçim: vurgu'
+  HINT_SEL_HIGHLIGHT: Seçili satırın arkasındaki çubuğu veya bunu kullanan temalarda altındaki çizgiyi çizer.
+  SHOW_LEGEND: Açıklamayı göster
+  HINT_SHOW_LEGEND: Menünün ve bilgi sayfasının altında tuş açıklamasını gösterir. Kapalıyken her temada gizler; tuşlar yine çalışır.
+  WALLPAPER: Kullanıcı duvar kâğıdı
+  HINT_WALLPAPER: Ayarlarınızın kaydedildiği klasördeki wallpaper.png dosyasını her temada menü sayfalarının arkasına çizer. En fazla 512x512, 8 bit (256 renk) palet.
+  AMBIENT_EFFECTS: Ortam efektleri
+  HINT_AMBIENT_EFFECTS: Kesintisiz kristal ışık sahnesini ve başlatırken kısa bir yakınsama efektini gösterir. Kapalıyken sabit arka planlar ve özgün başlatma geçişi kalır.
+  WALLPAPER_MISSING: 'Kullanıcı duvar kâğıdı: ayarlar klasöründe wallpaper.png yok. Temanın arka planı gösteriliyor.'
+  WALLPAPER_REJECTED: 'Kullanıcı duvar kâğıdı: wallpaper.png en fazla 512x512 ve 8 bit (256 renk) paletli olmalı. Temanın arka planı gösteriliyor.'
+  POPSTARTER_SMB_V1: POPSTARTER bu oyun için SMBv1 ile bağlanır. POPSTARTER Ağ Ayarları'ndaki sunucu SMBv1 kabul etmelidir.
+  EXIT_MENU: Çıkış hedefi
+  HINT_EXIT_MENU: 'PS2 Tarayıcısı: tarayıcıyı açar, izin verdiği her durumda kartın menü programını (FMCB, OSDMenu) korur. OSDSYS (Güncellemeyi atla): kartın menü programı olmadan konsol menüsü. OSDSYS (Güncellemeyle): konsolun kendi çıkışı. BOOT seçenekleri: adı verilen ELF''yi mc0:/BOOT, gerekirse mc1:/BOOT konumundan çalıştırır.'
+  EXIT_MENU_CONSOLE: OSDSYS (Güncellemeyle)
+  EXIT_MENU_BROWSER: PS2 Tarayıcısı
+  EXIT_MENU_OSDSYS_SKIPMC: OSDSYS (Güncellemeyi atla)
+  CONFIRMATION_EXIT_APP: RiptOPL'dan çıkılsın mı?
+  UPDATE_CHECK: Güncellemeleri denetle
+  UPDATE_CHECKING: Güncellemeler denetleniyor...
+  UPDATE_NEWEST: En yeni sürüm sizde (%d).
+  UPDATE_AGAIN: Yine de yeniden indirilsin mi?
+  UPDATE_AVAILABLE: '%d sürümü mevcut (sizdeki %d). İndirip kurulsun mu?'
+  UPDATE_DOWNLOADING: Güncelleme indiriliyor... %d KB
+  UPDATE_DONE: '%d sürümüne güncellendi. RiptOPL''ı bir sonraki açışınızda başlar.'
+  UPDATE_ERR_PLACE: Güvenli güncelleme için çalışan ELF belirlenemedi. Onu hafıza kartından, MMCE'den, USB/exFAT'tan veya tam bir APA bölüm yolundan başlatın.
+  UPDATE_ERR_UNVERSIONED: Bu sürümün sürümle karşılaştırılacak bir yapı numarası yok. Sürümü bunun yerine GitHub'dan indirin.
+  UPDATE_ERR_NETBUSY: Ağ, UDPBD veya UDPFS tarafından kullanılıyor. Ağ protokolü olarak SMB, HTTP veya Kapalı seçin, RiptOPL'ı yeniden başlatın ve tekrar deneyin.
+  UPDATE_ERR_NETWORK: Ağ yok. Kabloyu ve ağ ayarlarını kontrol edin.
+  UPDATE_ERR_CLOCK: Konsolun saatini ana menüdeki Tarih ve saat'ten ayarlayın. Güvenli bağlantılar bunu gerektirir.
+  UPDATE_ERR_GITHUB: GitHub güvenli bağlantısı başarısız (hata %d).
+  UPDATE_ERR_WRITE: Güncelleme yazılamadı. Aygıt dolu mu? RiptOPL değiştirilmedi.
+  UPDATE_ERR_VERIFY: İndirme, sürümün sağlama toplamıyla eşleşmedi. RiptOPL değiştirilmedi.
+  UPDATE_ERR_SWAP: ELF değiştirilemedi. RiptOPL başlamazsa onu aygıta yeniden kopyalayın.
+  UPDATE_ERR_RESTORE: ELF değiştirilemedi ve geri konamadı. Eskisi yanında %s.BAK olarak duruyor. Bir dosya yöneticisiyle adını geri değiştirin.
+  DATE_TIME: Tarih ve saat
+  HINT_DATE_TIME: Konsolun saatini, konsolun Sistem Yapılandırması'nda seçilen saat diliminde ayarlar.
+  DATE: Tarih
+  TIME: Saat
+  DATE_TIME_ERROR: Saat ayarlanmadı. Tarihi kontrol edip yeniden deneyin.
+  DATE_TIME_SYNC: İnternetten ayarla
+  HINT_DATE_TIME_SYNC: Konsolun saatini internetten ayarlar. Nasıl gösterileceğine Saat dilimi satırı karar verir.
+  DATE_TIME_SYNCING: Saat internetten alınıyor...
+  DATE_TIME_SYNCED: Saat internetten ayarlandı.
+  DATE_TIME_SYNC_ERROR: Hiçbir zaman sunucusu yanıt vermedi. Kabloyu ve ağ ayarlarını kontrol edip yeniden deneyin.
+  CAT_NFS_SERVER: '- NFS sunucusu -'
+  NFS_EXPORT: NFS dışa aktarımı
+  HINT_NFS_EXPORT: NFS sunucusundaki dışa aktarım, örneğin /srv/ps2 veya tüm sunucu için /. RiptOPL, 2049 numaralı bağlantı noktasında NFS 4.0 sürümünü kullanır.
+  NFS_WRITES: NFS yazma
+  HINT_NFS_WRITES: 'Kapalı: RiptOPL, sunucu neye izin verirse versin dışa aktarımı yalnızca okur, oyun ayarlarını kendi ayarlarının yanında tutar ve orada VMC kullanmaz. Açık: sunucunun izin verdiği yerde dışa aktarımda yeniden adlandırma, silme, kaydetme ve VMC.'
+  NFS_ERROR_CONN: '%d: NFS sunucusuna bağlanılamıyor. 2049 numaralı bağlantı noktasında NFS 4.0 sunmalıdır.'
+  NFS_ERROR_ACCESS: '%d: NFS sunucusu bu PS2''yi reddetti.'
+  NFS_ERROR_EXPORT: '%d: NFS dışa aktarımı açılamıyor. NFS dışa aktarımını ve sunucu adresini kontrol edin.'
+  NFS_NEUTRINO_UNSUPPORTED: Bu Neutrino'nun NFS desteği yok -- OPL çekirdeğiyle başlatılıyor.
+  NEUTRINO_NFS_VMC: Neutrino NFS dışa aktarımına VMC yazamaz -- OPL çekirdeğiyle başlatılıyor.
+  NFS_LIMITS: Bu NFS ayarları Neutrino'nun sınırlarının ötesinde -- OPL çekirdeğiyle başlatılıyor.
+  NFS_READ_ONLY_VMC: NFS yazma kapalı, bu yüzden dışa aktarımda VMC kullanılamaz. Oyun gerçek hafıza kartına kaydeder.
+  NFS_NO_PS1: POPSTARTER NFS üzerinden başlatamaz. Bu oyun için Ember veya SMB kullanın.
+  NFS_EMBER_NO_SAVES: NFS yazma kapalı, bu yüzden Ember bu oyunun klasöründe hafıza kartı kayıtları tutamaz.
+  EXIT_MENU_BOOT2: mc?:/BOOT/BOOT2.ELF
+  EXIT_MENU_BOOT: mc?:/BOOT/BOOT.ELF
+  POPSTARTER_MMCE_TWO_CARDS: POPStarter, bağlıyken MMCE 1. yuvayı kullanır. Bu oyunu 2. yuvadan başlatmak için o kartı çıkarın.
+  L3_VIEW_FILTER: Görünüm/Filtre
+  L3_HOLD_FOR_THEME: Tema için basılı tut
+  L3_TAP_FOR_FILTER: Filtre için dokun
+  UPDATE_OPEN_CLOCK: Güncellemeleri denetle için PS2 saati gerekir. Tarih ve saat şimdi açılsın mı?
+  UPDATE_ERR_CONNECT: GitHub'a bağlanılamadı (hata %d). Ağın DNS ayarını ve internet erişimini kontrol edin.
+  UPDATE_ERR_CERTIFICATE: GitHub sertifikası doğrulanamadı (hata %d). Ana menüdeki Tarih ve saat'i kontrol edin.
+  UPDATE_ERR_RESPONSE: GitHub kullanılamaz bir güncelleme yanıtı döndürdü (hata %d).
+  UPDATE_ERR_TIMEOUT: GitHub güncelleme isteği zaman aşımına uğradı (hata %d).
+  THEME_SETTINGS: Tema ayarları
+  LAYOUT_SETTINGS: Düzen ayarları
+  HINT_LAYOUT_SETTINGS: Coverflow boyutunu, animasyonunu ve karartmasını ayarlayın veya bir Izgara düzeni seçin.
+  UPDATE_RELAUNCH: Şimdi başlatılsın mı?
+  UPDATE_RELAUNCH_FAILED: Güncelleme kuruldu. RiptOPL'ı başlatıcınızdan yeniden açın.
+  UPDATE_ERR_METADATA: ELF kuruldu, ancak version.txt yazılamadı (hata %d). Yalnızca o dosyayı yeniden denemek için Güncellemeleri denetle'yi kullanın.
+  UPDATE_METADATA_RETRY: version.txt yazılıyor...
+  PROJECT_HOME: 'Proje ana sayfası:'
+  TIME_ZONE: Saat dilimi
+  HINT_TIME_ZONE: Konsol, konsolun Sistem Yapılandırması'ndaki saat dilimini ve yaz saatini izler. Saati o dilimde göstermek için başka birini seçin.
+  TIME_ZONE_CONSOLE: Konsol
+  SUMMER_TIME: Yaz saati
+  HINT_SUMMER_TIME: Seçilen saat dilimine bir saat ekler.
+  RA_GAME_OFF: RetroAchievements kapalı
+  HINT_RA_GAME_OFF: Bu oyunu RetroAchievements olmadan başlatır. Oyun, RetroAchievements kapalıyken olduğu gibi başlar. Diğer oyunlarda açık kalır.
+  GLC_UDPBD: '      UDPBD'
+  GLC_MMCE: '      MMCE'
+  GLC_NETWORK: '      Ağ (SMB/NFS)'
+  GLC_UDPFS: '      UDPFS'
+  COVER_SHAPE: Kapak şekli
+  HINT_COVER_SHAPE: 'Karışık her kapağı kendi kutusunda çizer. PS2, PS1 veya APP her kapağı o kutuda, görseli kırparak çizer: PS2''de PS1 görselleri soldaki logo şeridini kaybeder; PS1''de PS2 görselleri üstteki logo bandını kaybeder.'
+  COVER_ART_SOURCE: Kapak görseli
+  HINT_COVER_ART_SOURCE: Normal, ART/<game ID>_COV kullanır. PSBBN, LUNA gibi ART/PSBBN/<game ID>.png içindeki kare PSBBN Art Database görsellerini, orada görseli olmayan oyun için de Normal kapağı kullanır. Kırp, her Normal kapaktan logo şeridini keser ve bir PS2 kutusunun alanını onunla doldurur.
+  APPS_ART_SOURCE: Uygulama görselleri kaynağı
+  HINT_APPS_ART_SOURCE: 'UYGULAMA görsellerinin nereden geldiği. Uygulama aygıtı, onları her uygulamanın bulunduğu aygıttan okur. Diğer her seçim tüm uygulamaların görsellerini o aygıtın ART klasöründen okur ve başlatma modu Elle ise gerektiği ilk anda aygıtı başlatır. Kapalı bir aygıt başlatılmaz: uygulamanın kendi aygıtı kullanılır.'
+  RA_NETPAD: RA ağ oyun kumandası (deneysel)
+  HINT_RA_NETPAD: 'xeRAbora PAD sekmesinden tuşlar: bu menüde ve izlenen oyunlarda 30 saniye sonra 1. bağlantı noktasında'
+  NETPAD_MODE: Ağ (xeRAbora)
+  UPDATE_INSTALLING: Kuruluyor... (%d / %d KB)
+  UPDATE_FINISHING_ELF: ELF yazımı tamamlanıyor...
+  UPDATE_STALLED_RESTART: Güncelleme indirmesi kurulumdan önce zaman aşımına uğradı. Konsol hâlâ meşgulse RiptOPL'ı yeniden başlatın.
+  DATE_TIME_SYNC_DNS: PS2'nin bir ağ adresi var ama zaman sunucularını bulamadı. İnternete bir yol gerekir, örneğin yönlendiriciye ya da bağlantısını paylaşan bir bilgisayara kablo. Sabit adreste Ağ Ayarları'ndaki Ağ geçidi ve DNS'i kontrol edin.
+  VCD_NAME_NOT_READABLE: POPSTARTER bu karakterleri içeren bir adı açamaz. Oyunu yeniden adlandırın.
+  COLOR_SCHEME: "Renk Şeması"
+  HINT_COLOR_SCHEME: "Aşağıdaki tüm renkleri tek seferde ayarlar. Özel kendi renklerinizi korur."
+  COLOR_CUSTOM: "Özel"
+  COLOR_RED: "Kırmızı"
+  COLOR_GREEN: "Yeşil"
+  COLOR_PURPLE: "Mor"
+  COLOR_ORANGE: "Turuncu"
+  COLOR_TEAL: "Camgöbeği"
+  COLOR_PINK: "Pembe"
+  COLOR_GRAY: "Gri"
+  UPDATE_LANGUAGES_ASK: "Dil dosyalarınız da bu sürüme göre güncellensin mi?"
+  UPDATE_LANGUAGES_FAILED: "Dil dosyaları indirilemedi. Değiştirilmediler."
+  UPDATE_LANGUAGES_PARTIAL: "%d / %d dil dosyası güncellendi. Diğerleri yazılamadı."
+  NEUTRINO_SMB_PORT_WARN: "Neutrino SMB'ye yalnızca 445 numaralı porttan ulaşır. Neutrino yine de başlatılıyor; paylaşıma ulaşamazsa oyunu OPL çekirdeğine ayarlayın."
+  NEUTRINO_NET_VMC_WARN: "Neutrino ağ paylaşımındaki bir VMC'ye yazamaz. Neutrino VMC olmadan başlatılsın mı? Kayıtlar hafıza kartına gider."
+  UPDATE_LANGUAGES_NONE: "Bu sürümde dil dosyalarınızdan hiçbiri yok. Değiştirilmediler."
+  NFS_EMBER_EXPORT: "Ember dışa aktarımı"
+  HINT_NFS_EMBER_EXPORT: "İsteğe bağlı. Ember PS1 oyunlarının EMBER klasörünü ve ART klasörünü içeren bir dışa aktarım: aynı sunucuda /export ya da başka birinde sunucu:/export (IP adresi veya NetBIOS adı). Boş: Ember oyunları NFS dışa aktarımından okunur."
+  NEUTRINO_FRAGMAP_FAILED: "Bu oyunun dosyalarının sürücüde nerede olduğu okunamadı (hata %d). Sürücüyü bilgisayarda kontrol edin; başlatma iptal edildi."
+  DIAGNOSTICS_DEVICES: "Cihazlar"
+  DIAGNOSTICS_HARDWARE: "Donanım"
+  DIAGNOSTICS_EMBER: "Ember varsayılanları"
+  HINT_DIAGNOSTICS_SECTION: "Bu satırı seçin, sonra Sol veya Sağ ile bölümü değiştirin. Diğer satırlara dönmek için yeniden seçin."
+  SMB_EMBER_SHARE: "Ember paylaşımı"
+  HINT_SMB_EMBER_SHARE: "İsteğe bağlı. Aynı sunucuda, aynı kullanıcı ve parolayla, Ember PS1 oyunlarının EMBER klasörünü ve ART klasörünü içeren ikinci bir paylaşım. Boş: Ember oyunları ana paylaşımdan okunur."
+  RA_PATCHES: "Oyun yamaları"
+  RA_PATCH_NONE: "Bilgisayar istemcisinde bu oyun sürümü için yama yok."
+  RA_PATCH_LOOKUP_FAILED: "Yamalar aranamadı. Kalıbı ve xeRAbora bağlantısını kontrol edin."
+  RA_PATCH_UNAVAILABLE: "Oyun yamaları yerel bir PS2 kalıbı ve OPL çekirdeği ister."
+  RA_PATCH_REMOVE: "Yama kataloğuna ulaşılamıyor. Kayıtlı yamalar kaldırılsın mı?"
+  RA_PATCH_SAVED: "Yamalar kaydedildi."
+  RA_PATCH_REMOVED: "Kayıtlı yamalar kaldırıldı."
+  RA_PATCH_SAVE_FAILED: "Kayıtlı yamalar güncellenemedi."
+  RA_PATCH_IMAGE_CHANGED: "Kayıtlı yamalar atlandı. Oyun yamaları bölümünde oyun sürümünü kontrol edin."
+  RA_UDPFS_NEUTRINO_BAD_FORMAT: "Neutrino bu biçimi çalıştıramaz. Başarımlar olmadan oynamak için oyunun çekirdeği olarak <OPL> seçin."
+  RA_UDPFS_NEUTRINO_NOT_FOUND: "Neutrino ELF bulunamadı. RA paketindeki neutrino klasörünü kurun ya da başarımlar olmadan oynamak için <OPL> seçin."
+  ERR_FRAGMENTED_COUNT: "OPL çekirdeği için fazla parçalanmış (%d parça, sınır %d) -- bilgisayarda birleştirin; başlatma iptal edildi."
+  ERR_GAME_FILE_EMPTY: "Oyun dosyası sürücüde boş. Yeniden kopyalayın; başlatma iptal edildi."
+  MODE9: "Mod 9"
+  HINT_MODE9: "Arama gecikmesi -- atlayan bir okumadan önce gerçek disk kadar bekler (uzaklığa göre yaklaşık 60-400 ms); hızlı aygıtlarda çöken veya sesi kesilen oyunlar içindir. Tales of the Abyss (USA) için her zaman açıktır"
+  UPDATE_ERR_ART_BUSY: "Kapaklar hâlâ yükleniyor. Bittikten sonra güncellemeyi yeniden deneyin."
+  UPDATE_ERR_IO_QUEUE: "G/Ç kuyruğu dolu olduğu için güncelleme başlayamadı. Yeniden deneyin."
+  ENABLEPNACH: "PCSX2 .pnach yamaları"
+  HINT_ENABLEPNACH: "PATCHES/ klasöründeki PCSX2 .pnach yamalarını mastercode olmadan bu ELF'e uygular."
+  NEUTRINO_SMB_PORT_CONFIRM: "Neutrino ayarlanan SMB portuna değil, 445 numaralı porta bağlanır. Sunucu orada uygun bir SMB sunmalıdır. Yine de Neutrino denensin mi?"
+  NETWORK_STARTUP_ERROR_DIALECT: "%d: SMB sunucusu, RiptOPL'nin konuştuğu SMB sürümlerinden hiçbirini kabul etmiyor (2.0.2 - 3.0.2). En düşük sürümünü SMB3 (yalnızca 3.1.1) değil, SMB2 veya SMB3_00 yapın."
+  CRT_FILTER: "CRT filtresi"
+  HINT_CRT_FILTER: "Düz ekranlarda tüplü ekran görünümü için menünün üzerine tarama çizgileri çizer. Oyunlar değişmez."
+  CLOCK_SECONDS: "Açık, saniyelerle"
+  SHOW_TEMPERATURE: "Konsol sıcaklığı"
+  HINT_SHOW_TEMPERATURE: "Konsolun sıcaklığını (CD/DVD denetleyicisinin sensörü) Start menüsünde ve temanın yerleştirdiği yerde gösterir. Bazı konsollar bunu bildirmez."
+  MODE10: "Mod 10"
+  HINT_MODE10: "Yalnızca Neutrino -- hızlı disk okuma (-gc=0). Takılan veya yavaş yüklenen oyunlara yardımcı olabilir"
+  SHOW_CLOCK_MENUS: "Saat"
+  HINT_SHOW_CLOCK_MENUS: "Start menüsünde saati, ana menüde ise temanın yerleştirdiği yerde (DateTimeText) tarih ve saati gösterir. Tarih ve saat bölümündeki saat dilimini kullanır."
+  LANG_CACHE_ASK: "Ağ olmadan kullanmak için bu dilin yerel bir kopyası tutulsun mu?"
+  LANG_CACHE_FAILED: "Dil kopyalanmadı. Boş alanı kontrol edin ya da dili ELF'in yanına kopyalayın. Seçiminiz korunur."
+  LANG_CACHE_FONT_MISSING: "Dil kaydedildi, ama yazı tipi kaydedilemedi. Ağ yokken karakterler eksik kalabilir. Yazı tipini dil dosyasının yanına kopyalayın."
+  LANG_CACHE_FONT_ASK: "Kendi yazı tipi de kopyalansın mı? Hayır yer kazandırır; ağ yokken karakterler eksik kalabilir."
+  PANELCOLOR: "Menü kutusu"
+  HINT_PANELCOLOR: "Menülerin ve listelerin arkasındaki kutuların rengi. Siz değiştirene kadar Arkaplan Rengi'ni izler. Renkleri Sıfırla bunu geri getirir."
+  PANEL_OPACITY: "Menü kutusu opaklığı"
+  HINT_PANEL_OPACITY: "Menülerin ve listelerin arkasındaki kutuların ne kadar dolu olduğu. Düşük değer arka planı gösterir."
+  POPS_UDPFS_NET_ERR_IO: "POPSTARTER'ın UDPFS ağ ayarları hafıza kartına yazılırken hata oluştu."
+  LAUNCH_NEUTRINO_DISC: "Diski Neutrino ile başlat"
+  DISC_NEUTRINO_MISSING: "Neutrino bulunamadı. Tam paketi kurun ya da Neutrino ELF Yolu'nu ayarlayın."
+  DISC_ESR_RUNTIME: "ESR dosyaları eksik. Üç ESR modülünü de içeren tam ve güncel Neutrino paketini kurun."
+  DISC_NEUTRINO_ARGS: "Disk başlatma argümanları optik modla çakışıyor ya da çok uzun. Ayarlar > PS2 Oyunları > Neutrino bölümünü kontrol edin."
+  PS1_ART_NAMING: "PS1 resim adları"
+  HINT_PS1_ART_NAMING: "Both (varsayılan) dosya adına göre resimleri hemen gösterir ve seçili oyunun disk kimliğini okur. GameID yalnızca disk kimliklerini kullanır. File/Folder Name dosya veya klasör adını kullanır."
+  PS1_ART_BOTH_CONFIRM: "İki adlandırma yöntemi birlikte ek aramalar gerektirebilir. Both açılsın mı?"
+  RETROPLORE_SETTINGS: "retrOPLore ayarları"
+  HINT_RETROPLORE_SETTINGS: "Bu oyun için eski uyumluluk modlarını ve ek argümanları ayarlayın."
+  RETROPLORE_SETTING_ARGS: "-gsm= veya -mc0=/-mc1= değerlerini ek retrOPLore argümanlarına yazın."
+  RETROPLORE_SETTING_UNAVAILABLE: "Bu ayar OPL ve Neutrino çekirdekleri içindir."
+  RA_FLUSH: "RA: kesin bellek okuma"
+  HINT_RA_FLUSH: "Her RA okumasından önce veri önbelleğini RAM'e yazar; hızı düşürebilir"
+  RA_PATCH_HARDCORE: "Hardcore modunda yamalar kapalıdır. Hardcore'u bilgisayar istemcisinde kapatın."
+  NET_UDPBD_OFF_HINT: "Ağ blok aygıtı kapalı -- önce Cihazlar > Başlatma modları altında Ağ bağlantısı'nı Otomatik veya El ile yapın."
+  MANAGE_HIDDEN_GAMES: "Gizli oyunları yönet"
+  HIDDEN_MANAGER_EMPTY: "Bu kaynakta gizlenecek oyun yok."
+  HIDDEN_MANAGER_SAVED: "Gizli oyunlar güncellendi (%d gizli)"
+  HIDDEN_MANAGER_SAVE_PROMPT: "Gizli oyunlardaki değişiklikler kaydedilsin mi?"
+  HIDDEN_MANAGER_TOGGLE: "Değiştir"
+  HIDDEN_MANAGER_SAVE: "Kaydet"
+  HIDDEN_MANAGER_COUNT: "%d / %d gizli"
+  HIDDEN_LIST_READ_FAILED: "Bir aygıtın gizli oyun listesi okunamadığı için oyunları burada yok. Aygıt yanıt verince yeniden deneyin."
+  HIDDEN_DEVICE_CHANGED: "Liste açıkken aygıt değiştiği için üzerine hiçbir şey kaydedilmedi."
+  HIDDEN_LIST_TOO_LONG: "Bir aygıttaki hidden.txt çok büyük: en çok %d ad, her biri en çok %d karakter, toplam %d KB. Oyunları burada yok. Dosyayı bilgisayarda küçültün, sonra Gizli oyunları yönet'i yeniden açın."
+  HIDDEN_LIST_UNREADABLE: "Oyunun aygıtındaki gizli oyun listesi okunamadığı için hiçbir şey değiştirilmedi. Aygıt yanıt verince yeniden deneyin."
+  HIDDEN_LIST_NO_MEMORY: "Bellek tüm oyunlara yetmediği için bazıları listede yok. Kaydetmek yalnızca gösterilen oyunları değiştirir."
+  DATE_TIME_AUTO: "Açılışta ayarla"
+  HINT_DATE_TIME_AUTO: "RiptOPL her açıldığında konsolun saatini arka planda internetten ayarlar. UDPBD veya UDPFS ile çalışmaz."
+  POPS_UDPFS_NET_MISMATCH: "POPSTARTER'ın hafıza kartındaki UDPFS ayarları bu ağa uymuyor, bu yüzden oyun sunucuyu bulamaz. Kartta PS2 %d.%d.%d.%d yazıyor, RiptOPL %d.%d.%d.%d kullanıyor. POPSTARTER için de RiptOPL'nin adresi kullanılsın mı? Hayır, oyunu kartın ayarlarıyla başlatır."
+  POPS_UDPFS_SERVER_MISMATCH: "POPSTARTER'ın hafıza kartındaki UDPFS ayarları başka bir sunucuyu gösteriyor, bu yüzden oyun bulunamayabilir. Kartta sunucu %d.%d.%d.%d yazıyor, RiptOPL %d.%d.%d.%d adresine bağlı. POPSTARTER için de RiptOPL'nin sunucusu kullanılsın mı? Hayır, oyunu kartın ayarlarıyla başlatır."
+  RA_PCGAMES: "Bilgisayardan oyunlar (deneysel)"
+  HINT_RA_PCGAMES: "xeRAbora bilgisayar istemcisinden ağ üzerinden bir oyun başlatır (UDPFS)"
+  RA_PC_STARTING: "Bilgisayardan bir oyun başlatılıyor"
+  RA_PC_START_FAILED: "Oyun başlatılamadı"
+  MMCE_GAMEID_NEUTRINO_CARD_WARNING: "GameID, bu hafıza kartındaki Neutrino dosyalarına erişimi kesebilir. Başlatma başarısız olursa Neutrino'yu başka bir aygıta taşıyın ya da GameID'yi kapatın."
+  IGR_HDD_PATH_INVALID: "Dahili HDD için IGR yolu geçerli bir biçimde değil. APA için hdd0:<bölüm>:pfs:/yol.elf, exFAT HDD için ata0:/yol.elf kullanın. IGR, PS2 tarayıcısına dönecek."
+  IGR_HDD_DRIVERS_MISSING: "Bu sürümde o IGR yolu için gereken dahili HDD sürücüleri yok. Tam RiptOPL, HDD destekli RiptOPLite ya da mc0:/ veya mass:/ yolu kullanın. IGR, PS2 tarayıcısına dönecek."
+  UDPFS_SERVER: "UDPFS sunucusu"
+  HINT_UDPFS_SERVER: "UDPFS sunucusunun isteğe bağlı IP adresi. Otomatik bulması için 0.0.0.0 bırakın. Neutrino oyunları her zaman ilk yanıt veren sunucuyu kullanır."
+  UDPFS_SERVER_CHANGED: "Oyun başlatılmadı: hazırlanırken başka bir UDPFS sunucusu yanıt verdi. Ayarlar > Ağ altında UDPFS sunucusu olarak kendi sunucunuzun adresini girin ve yeniden deneyin."
+  MMCE_BOOTCARD: "MMCE BootCard yükle"
+  MMCE_BOOTCARD_LOADED: "BootCard yüklendi"
+  MMCE_BOOTCARD_NO_CARD: "Hiçbir MMCE kartı yanıt vermedi"
+  NEUTRINO_DRIVE_LEFT_OUT: "Oyun bu sanal HDD dosyası olmadan başlar. Dosya oyunla aynı aygıtta olmalı ve bu aygıt dahili HDD, SMB veya NFS olamaz."
+  NEUTRINO_HDD: "Sanal HDD"
+  HINT_NEUTRINO_HDD: "HDD kullanan az sayıda oyun için bu oyuna bir PS2 sabit diski verir: oyunun kendi aygıtındaki HDD/hdd0.img dosyası. Yoksa RiptOPL oluşturmayı önerir (MMCE'de değil). Dahili HDD, SMB veya NFS'de kullanılamaz."
+  NEUTRINO_DRIVE_CREATE: "Bu oyunun sanal HDD dosyası henüz yok. 40 GB'lık boş bir disk oluşturulsun mu? Olmazsa oyun sabit disksiz başlar."
+  NEUTRINO_DRIVE_CREATING: "Sanal HDD oluşturuluyor..."
+  NEUTRINO_DRIVE_NOT_CREATED: "Sanal HDD oluşturulmadı, bu yüzden oyun onsuz başlar. 40 GB boş alan gerekir. USB, SD veya iLink sürücüde bu alan tek parça, sürücü de exFAT olmalıdır."
+  PADEMU_DS4_CLONE: "Sahte DS4 Geçici Çözümü"
+  HINT_PADEMU_DS4_CLONE: "Sahte DS4'leri bir PC'nin yaptığı gibi başlatır. Genel ayarda RiptOPL menülerinde de geçerlidir."
+  EMBER_MMCE_GAMEID: "Ember GameID'sini MMCE'ye gönder"
+  HINT_EMBER_MMCE_GAMEID: "Ember oyunları da GameID'lerini Başlatırken GameID gönder altında seçilen MMCE kartlarına gönderir, kartlar da o oyunun hafıza kartına geçer. Ember kendi kart dosyalarına kaydettiği sürece gerekmez."

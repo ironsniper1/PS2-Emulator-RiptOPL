@@ -1,0 +1,66 @@
+name: ps2build-configurations
+
+on:
+  push:
+    branches: [rebuild/main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: configurations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.target.edition }} / ${{ matrix.target.configuration }} / ${{ matrix.toolchain }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        # Only the builds no other workflow makes. Every other RiptOPL and RA configuration is built
+        # in Rolling Release on every pull request and push, so building it here too only spent runner time.
+        include:
+          - {toolchain: gcc, target: {edition: ra, configuration: ingame_debug}}
+          - {toolchain: llvm, target: {edition: ra, configuration: ingame_debug}}
+    env:
+      PS2BUILD_HOME: ${{ github.workspace }}/.ps2dev
+      PS2BUILD_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Set up the SDK
+        uses: ./.github/actions/ps2build-sdk
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          token: ${{ secrets.PS2BUILD_MIRROR_TOKEN }}
+      - name: Prepare assets
+        run: |
+          python tools/assets.py fetch
+          python tools/assets.py lang
+      - name: Build configuration candidate
+        shell: bash
+        run: |
+          mkdir -p build
+          python tools/build_edition.py '${{ matrix.target.edition }}' --configuration '${{ matrix.target.configuration }}' --toolchain '${{ matrix.toolchain }}' 2>&1 | tee build/configuration.log
+      - name: Retain configuration candidate and provenance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: configuration-${{ matrix.target.edition }}-${{ matrix.target.configuration }}-${{ matrix.toolchain }}
+          path: dist/configurations/${{ matrix.target.edition }}-${{ matrix.target.configuration }}-${{ matrix.toolchain }}/
+          if-no-files-found: error
+      - name: Retain compiler log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: configuration-log-${{ matrix.target.edition }}-${{ matrix.target.configuration }}-${{ matrix.toolchain }}
+          path: build/configuration.log

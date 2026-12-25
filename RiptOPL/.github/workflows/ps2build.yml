@@ -1,0 +1,71 @@
+name: ps2build
+
+# Compiler validation with the single ps2build SDK. Releases are Korium, RA and IncebtIon.
+on:
+  push:
+    branches: [ps2build, rebuild/main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [gcc, llvm]
+    env:
+      PS2BUILD_HOME: ${{ github.workspace }}/.ps2dev
+      PS2BUILD_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - name: Set up the SDK
+        uses: ./.github/actions/ps2build-sdk
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          token: ${{ secrets.PS2BUILD_MIRROR_TOKEN }}
+      - name: Assets (translations, lwNBD, embedded blobs, version)
+        run: tools/assets.py all
+      - name: Host tests (source checks, HTTP parsers, ASan/UBSan unit tests)
+        run: tools/run_tests.sh -k
+      - name: Build
+        shell: bash   # -o pipefail, so a failed build is not masked by tee
+        env:
+          LINK_IOP_REPORT: 1   # one line per IOP module: address halves checked and corrected (tools/link_iop.py)
+        run: python3 tools/build.py 2>&1 | tee build.log
+      - name: IOP module addresses
+        # ld.lld -r can write the address of something static 64 KiB off. tools/build.py links the modules
+        # built here through tools/link_iop.py, which corrects every such address, and corrects the SDK's
+        # ready-made modules (ps2ip had one) with tools/check_irx_addresses.py --repair. This step fails
+        # when a module in the build still holds an address outside itself.
+        run: python3 tools/check_irx_addresses.py build
+      - name: Warning baseline (no new warnings)
+        # The existing baseline was measured with GCC. LLVM has distinct
+        # diagnostics; keep its build mandatory without inventing a baseline.
+        if: matrix.toolchain == 'gcc'
+        run: tools/warning_gate.py build.log --check
+      - name: Coupling gate (no new upward dependencies between layers)
+        run: tools/analyze_coupling.py --check
+      - name: Put the usmb2 licence and the credits beside the loader
+        # The loader embeds smb2man over usmb2 (MIT), so its licence travels with the artifact, with
+        # CREDITS, which says the loader uses usmb2 under that licence (MIT asks for its notice in every copy).
+        run: |
+          cp -f modules/network/smb2man/usmb2/LICENSE build/bin/LICENSE-USMB2.txt
+          cp -f CREDITS build/bin/CREDITS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: riptopl-ps2build-${{ matrix.toolchain }}
+          path: |
+            build/bin/riptopl-packed.elf
+            build/bin/LICENSE-USMB2.txt
+            build/bin/CREDITS
+      - name: Upload the SMB2 hardware probe (tools/hwtest/smb2probe, not part of any release)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smb2probe-${{ matrix.toolchain }}
+          path: |
+            build/bin/smb2probe*.elf
+            build/bin/LICENSE-USMB2.txt
+          if-no-files-found: error

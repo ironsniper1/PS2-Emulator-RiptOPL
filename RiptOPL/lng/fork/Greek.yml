@@ -1,0 +1,1153 @@
+translations:
+  AUTOSORT: Ταξινόμηση παιχνιδιών αλφαβητικά
+  RUMBLE: Δόνηση χειριστηρίου στα μενού
+  HINT_RUMBLE: Σύντομη δόνηση κατά τη μετακίνηση του δρομέα, την επιβεβαίωση ή την επιστροφή -- απαιτεί DualShock σε αναλογική λειτουργία
+  FOLDER_NAV: Περιήγηση φακέλων στη λίστα παιχνιδιών
+  HINT_FOLDER_NAV: Εμφάνιση υποφακέλων του CD/DVD ως στοιχεία περιήγησης· επιλέξτε για άνοιγμα, ακυρώστε για επιστροφή
+  SETTINGS_NO_HOME: Δεν βρέθηκε κάρτα μνήμης -- οι ρυθμίσεις δεν μπορούν να αποθηκευτούν. Το OPL εκκίνησε από συσκευή δικτύου, της οποίας οι ρυθμίσεις πρέπει να βρίσκονται σε τοπική κάρτα.
+  ERROR_SAVING_SETTINGS_TO: Δεν ήταν δυνατή η εγγραφή ρυθμίσεων στο %s (σφάλμα %d)
+  GENERAL_SETTINGS: Γενικές Ρυθμίσεις
+  DEVICE_SETTINGS: Ρυθμίσεις Συσκευής
+  LAUNCH_PS2_DISC: Εκκίνηση Δίσκου PS2
+  DISC_LAUNCH_ERR: Δεν υπάρχει δίσκος PS2 στη μονάδα.
+  DEFAULT: Προεπιλογή
+  HINT_MODE7: Μόνο για Neutrino -- διορθώνει παιχνίδια που υπερχειλίζουν buffer IOP (-gc=7)
+  MODE7: Mode 7
+  ENABLEIMAGE: PS2RD Cheat Image
+  HINT_ENABLEIMAGE: Εφαρμογή έτοιμου patch PS2RD .img στο παιχνίδι σας.
+  UDPBD_GAMES: UDPBD Games
+  MMCE: MMCE
+  MMCE_GAMES: MMCE Games
+  MMCEMODE: Λειτουργία Εκκίνησης MMCE
+  MMCE_PREFIX: Διαδρομή Προθέματος MMCE
+  MMCE_SLOT: Υποδοχή MMCE
+  MMCEIGR_SLOT: Υποδοχή(ές) Bootcard IGR
+  HINT_MMCEIGR_SLOT: Η εντολή εναλλαγής σε bootcard θα αποσταλεί στις επιλεγμένες υποδοχές κατά το IGR
+  MMCE_ADVANCED: Για Προχωρημένους
+  MMCE_SETTINGS: Ρυθμίσεις MMCE
+  SOURCE_MMCE_SETTINGS: "      Ρυθμίσεις MMCE"
+  MMCE_SEMA: Μέθοδος Ουράς Κλειδώματος Sema
+  HINT_MMCE_SEMA: Το THFIFO μπορεί να βοηθήσει τη συμβατότητα αλλά να μειώσει την απόδοση
+  MMCE_WAIT_CYCLES: Κύκλοι αναμονής μετά το /ACK low
+  HINT_MMCE_WAIT_CYCLES: Χαμηλότερες τιμές μπορεί να βελτιώσουν την απόδοση αλλά να προκαλέσουν αστάθειες
+  MMCE_USE_ALARMS: Χρήση χρονοορίων
+  HINT_MMCE_USE_ALARMS: Το OFF μπορεί να βελτιώσει την απόδοση αλλά τα χρονόρια MMCE μπορεί να προκαλέσουν παγώματα
+  CORE_LOADER: Loader Core
+  NEUTRINO_BAD_FORMAT: Το Neutrino δεν υποστηρίζει αυτή τη μορφή αρχείου, εκκίνηση με πυρήνα <OPL>
+  NEUTRINO_NOT_FOUND: Δεν βρέθηκε το Neutrino ELF, εκκίνηση με πυρήνα <OPL>
+  UDPBD_NEEDS_STATIC_IP: "Τα UDPFS/UDPBD χρησιμοποιούν την αποθηκευμένη στατική IP του PS2, που τους είναι υποχρεωτική· η επιλογή σας για DHCP μένει για SMB/HTTP."
+  NEUTRINO_SETTING_NA: Αυτή η ρύθμιση δεν χρησιμοποιείται με τον πυρήνα Neutrino.
+  POPSTARTER_NOT_FOUND: Λείπει το POPSTARTER.ELF
+  POPSTARTER_SMB_MISSING: Λείπουν οι απαιτήσεις SMB για το POPSTARTER
+  WRITE_POPSTARTER_NET: Εγγραφή Ρύθμισης Δικτύου POPSTARTER
+  HINT_WRITE_POPSTARTER_NET: Αποθήκευση τιμών IP + SMB και στα IPCONFIG.DAT / SMBCONFIG.DAT του POPSTARTER στην κάρτα μνήμης (για VCD μέσω SMB).
+  POPSTARTER_NET_ERR: Αποτυχία εγγραφής ρύθμισης δικτύου POPSTARTER στην κάρτα μνήμης.
+  VCD: PS1
+  VCD_ON: Εμφάνιση PS1 παιχνιδιών
+  VCD_OFF: "Εμφανίζονται παιχνίδια PS2"
+  NEUTRINO_ARGS: Ορίσματα Εκκίνησης Neutrino
+  HINT_NEUTRINO_ARGS: "Προχωρημένες επιλογές Neutrino. Οι γενικές ισχύουν για όλα τα παιχνίδια· του παιχνιδιού προστίθενται. Το Extra δέχεται άλλες υποστηριζόμενες επιλογές. Ένα $ μπροστά από μια επιλογή την κλείνει χωρίς να τη σβήνει."
+  NEUTRINO_VIDEO: Βίντεο Neutrino
+  HINT_NEUTRINO_VIDEO: Εξαναγκασμός λειτουργίας βίντεο GS εξόδου Neutrino (-gsm). Ανενεργό διατηρεί την προεπιλογή του παιχνιδιού.
+  NEUTRINO_PATH: Διαδρομή Neutrino ELF
+  POPSTARTER_PATH: Διαδρομή POPSTARTER.ELF
+  BDMA_SOURCE: Πηγή BDMA
+  HINT_BDMA_SOURCE: Συσκευή της οποίας ο φάκελος POPS περιέχει τα αρχεία οδηγού BDMAssault (usbd.irx.* / usbhdfsd.irx.*).
+  BDMA_MODE: Λειτουργία BDMA
+  HINT_BDMA_MODE: Οδηγός μπλοκ συσκευής exFAT που φορτώνει το POPSTARTER. Η αλλαγή αντιγράφει τα modules στην κάρτα· FAT32 = κανένας (ενσωματωμένος οδηγός).
+  BDMA_SRC_USB: USB
+  BDMA_SRC_MX4SIO: MX4SIO
+  BDMA_SRC_MMCE: MMCE
+  BDMA_SRC_HDD: Εσωτερικός HDD
+  BDMA_MODE_FAT32: USB (FAT32)
+  BDMA_MODE_USBEXFAT: USB (exFAT)
+  BDMA_MODE_MX4SIO: MX4SIO (exFAT)
+  BDMA_MODE_MMCE: MMCE (exFAT)
+  BDMA_MODE_ATA: HDD (exFAT)
+  BDMA_ERR_SRC: Τα αρχεία module BDMA δεν βρέθηκαν στη συσκευή πηγής.
+  BDMA_ERR_SPACE: Δεν υπάρχει αρκετός χώρος στην κάρτα μνήμης για τα modules BDMA.
+  BDMA_ERR_IO: Σφάλμα εγγραφής modules BDMA στην κάρτα μνήμης.
+  COVERFLOW_SETTINGS: Ρυθμίσεις Coverflow
+  COVERFLOW_COUNT: Πλήθος Εξωφύλλων
+  COVERFLOW_SCALE: Κλίμακα Κέντρου
+  COVERFLOW_ANIM: Ταχύτητα Κινούμενης Εικόνας
+  COVERFLOW_DIM: Σκίαση Πλευρικών Εξωφύλλων
+  NONE: Κανένα
+  SMALL: Μικρό
+  LARGE: Μεγάλο
+  NORMAL: Κανονικό
+  FAV: Αγαπημένα
+  FAVMODE: Λειτουργία Εκκίνησης Αγαπημένων
+  FAV_HINT: Αγαπημένο
+  FAV_MSG: '%s δεν επιτρέπεται μέσω Μενού Αγαπημένων.'
+  FAV_PERSISTENCE_MSG: '%s δεν επιτρέπεται ενώ το στοιχείο είναι σημειωμένο ως αγαπημένο.'
+  NEUTRINO_DEVICE: Συσκευή Neutrino
+  HINT_NEUTRINO_DEVICE: Συσκευή που περιέχει το neutrino.elf (στον φάκελο NEUTRINO/ ή neutrino/). Αυτόματη σάρωση σε mc0 και μετά mc1.
+  NARGS_QB: Γρήγορη Εκκίνηση (-qb)
+  NARGS_CWD: Φάκελος Εργασίας (-cwd)
+  NARGS_CFG: Ρύθμιση (-cfg)
+  NARGS_ELF: ELF Εκκίνησης (-elf)
+  NARGS_ATA0: "Εικόνα εικονικού HDD (-ata0)"
+  NARGS_ATA0ID: "ID εικονικού HDD (-ata0id)"
+  NARGS_ATA1: "Εικόνα εικονικού HDD 2 (-ata1)"
+  NARGS_EXTRA: Επιπλέον Ορίσματα
+  NARGS_AUTO_NOTE: "Auto: συσκευή και ISO του παιχνιδιού, συμβατότητα και VMC του παιχνιδιού, επιλεγμένη λειτουργία βίντεο"
+  ENABLE_ART_TAR: Αρχείο .tar εξωφύλλων
+  DISABLE_ALL: Απενεργοποίηση όλων
+  BOOT_LOADING_CONFIG: Φόρτωση ρυθμίσεων...
+  BOOT_SCANNING_BDM: Σάρωση μονάδων USB / κάρτας / δικτύου...
+  BOOT_SCANNING_NET: Εκκίνηση δικτύου...
+  BOOT_SCANNING_HDD: Σάρωση HDD...
+  BOOT_READY: Έτοιμο.
+  UDPFS_GAMES: "Παιχνίδια UDPFS"
+  UDPFSBD_GAMES: "Παιχνίδια UDPFSBD"
+  NET_PROTOCOL: "Πρωτόκολλο δικτύου"
+  NET_NEEDS_NEUTRINO: "Τα παιχνίδια δικτύου (UDP) εκκινούν μόνο μέσω του πυρήνα Neutrino. Βεβαιωθείτε ότι το neutrino.elf υπάρχει και ότι η μορφή υποστηρίζεται."
+  VCD_NOT_ON_NET: "Τα παιχνίδια PS1 (.VCD) δεν εκκινούν μέσω της συσκευής δικτύου."
+  MX4SIO_PADEMU_WARN: "Το MX4SIO και η προσομοίωση χειριστηρίου μοιράζονται τον δίαυλο SIO2 και το παιχνίδι ίσως δεν εκκινήσει."
+  HINT_OSD_SETTINGS_LNG: "Επιβολή προσαρμοσμένης ρύθμισης γλώσσας"
+  OSD_SETTINGS_TVASPECT: "Μέγεθος οθόνης"
+  FULL_SCREEN: "Πλήρης οθόνη"
+  OSD_SETTINGS_VMODE: "Λειτουργία βίντεο"
+  SYSTEM_DEFAULT: "Προεπιλογή συστήματος"
+  HIGH: "Υψηλή"
+  LOW: "Χαμηλή"
+  XSENSITIVITY: "Ευαισθησία αναλογικού άξονα X"
+  YSENSITIVITY: "Ευαισθησία αναλογικού άξονα Y"
+  FILE_COUNT: "Αρχεία που βρέθηκαν: %i"
+  CHEAT_SELECTION: "Επιλογή cheat"
+  HDD_HINT: "Επιτρέπεται μόνο ένας HDD· η ενεργοποίηση κλειδώνει APA ή GPT."
+  MMCE_GAMEID_NEUTRINO_SKIP: "Το MMCE GameID δεν εφαρμόστηκε -- το neutrino.elf βρίσκεται σε αυτήν την κάρτα (η αλλαγή της θα αφαιρούσε το Neutrino)."
+  POPSTARTER_DEVICE: "Συσκευή POPSTARTER.ELF"
+  HINT_POPSTARTER_DEVICE: "Συσκευή με POPS/POPSTARTER.ELF για εκκινήσεις PS1 VCD. Προεπιλογή = συσκευή εκκίνησης (cwd) και μετά η ίδια η συσκευή του VCD. Η προσαρμοσμένη εμφανίζει διαδρομή ελεύθερου κειμένου."
+  BDMA_APPLY: "Εφαρμογή VCD BDMA κατά την εκκίνηση"
+  HINT_BDMA_APPLY: "Ενεργό: αυτόματη τοποθέτηση του αντίστοιχου οδηγού exFAT του VCD στην κάρτα μνήμης πριν την εκκίνηση (συνιστάται). Ανενεργό: διαχειριστείτε το μόνοι σας με τους επιλογείς Source/Mode του BDMA παρακάτω."
+  NETBOOT_RESTART: "Επανεκκινήστε το OPL για να εφαρμοστεί η αλλαγή του πρωτοκόλλου εκκίνησης δικτύου."
+  UDPFS_MODE: "Πρόσβαση UDPFS"
+  "MENU": "Μενού"
+  "APPS": "Εφαρμογές"
+  "DEBUG": "Χρώματα Debug"
+  "COVERART": "Εξώφυλλο"
+  "IP_ADDRESS_TYPE_DHCP": "DHCP"
+  "PORT": "Port"
+  "ADDR_TYPE_IP": "IP"
+  "ADDR_TYPE_NETBIOS": "NetBIOS"
+  "ENABLE_WRITE": "Λειτουργίες Εγγραφής"
+  "MODE1": "Λειτουργία 1"
+  "MODE2": "Λειτουργία 2"
+  "MODE3": "Λειτουργία 3"
+  "MODE4": "Λειτουργία 4"
+  "MODE5": "Λειτουργία 5"
+  "MODE6": "Λειτουργία 6"
+  "ENABLEGSM": "Επιλογέας GSM"
+  "OVERSCAN": "Overscan"
+  "ENABLECHEAT": "Μηχανή Cheat PS2RD"
+  "PADEMU_ENABLE": "Εξομοιωτής Χειριστηρίου"
+  "DS34USB_MODE": "DualShock3/4 USB"
+  "PADEMU_PORT": "Εξομοίωση"
+  "PADEMU_VIB": "Δόνηση"
+  "PADEMU_WORKAROUND": "Λύση Ψεύτικου DS3"
+  "SFX": "Ηχητικά Εφέ"
+  "BOOT_SND": "Ήχος Εκκίνησης"
+  "ENABLE_NOTIFICATIONS": "Ειδοποιήσεις"
+  "OPTIONS": "Επιλογές"
+  "GLOBAL_SETTINGS": "Γενικά"
+  "INFO_GENRE": "Είδος"
+  "INFO_RELEASE": "Κυκλοφορία"
+  "INFO_DESCRIPTION": "Περιγραφή"
+  "BLOCKDEVICE_SETTINGS": "Συσκευές Μπλοκ"
+  "CONTROLLER_SETTINGS": "Ρυθμίσεις Χειριστηρίου"
+  "HINT_BDM_START": "Ενεργοποίηση/απενεργοποίηση του Block Device Manager."
+  "HINT_BLOCK_DEVICES": "Ενεργοποίηση/απενεργοποίηση συσκευών μπλοκ (π.χ. USB)."
+  "USB_GAMES": "Παιχνίδια USB"
+  "ILINK_GAMES": "Παιχνίδια iLink"
+  "MX4SIO_GAMES": "Παιχνίδια MX4SIO"
+  "PADMACROCONFIG": "Ρύθμιση PADMACRO"
+  "PADMACRO_SETTINGS": "Ρυθμίσεις Pad macro"
+  "PADMACRO_ENABLE": "Pad macros"
+  "PADMACRO_SLOWDOWN": "Επιβράδυνση αναλογικού:"
+  "HINT_PADMACRO_SLOWDOWN_AXIS": "Μείωση εύρους του αναλογικού μοχλού όταν πατιέται το κουμπί"
+  "LEFT_ANALOG": "Αριστερός μοχλός"
+  "RIGHT_ANALOG": "Δεξιός μοχλός"
+  "PADMACRO_INVERT_AXIS": "Αντιστροφή άξονα αναλογικού:"
+  "HINT_PADMACRO_INVERT_AXIS": "Αντιστροφή άξονα αναλογικού μοχλού"
+  "TURBO_SPEED": "Ταχύτητα κουμπιού turbo"
+  "HINT_TURBO_SPEED": "Πόσο γρήγορα πατιέται το κουμπί όταν το turbo είναι ενεργό"
+  "ACT_WHILE_PRESSED": "Όσο πατιέται το κουμπί"
+  "ACT_TOGGLED": "Εναλλαγή με το κουμπί"
+  "LANGUAGE_JAPANESE": "ΙΑΠΩΝΙΚΑ"
+  "LANGUAGE_ENGLISH": "ΑΓΓΛΙΚΑ"
+  "LANGUAGE_FRENCH": "ΓΑΛΛΙΚΑ"
+  "LANGUAGE_SPANISH": "ΙΣΠΑΝΙΚΑ"
+  "LANGUAGE_GERMAN": "ΓΕΡΜΑΝΙΚΑ"
+  "LANGUAGE_ITALIAN": "ΙΤΑΛΙΚΑ"
+  "LANGUAGE_DUTCH": "ΟΛΛΑΝΔΙΚΑ"
+  "LANGUAGE_PORTUGUESE": "ΠΟΡΤΟΓΑΛΙΚΑ"
+  "LANGUAGE_RUSSIAN": "ΡΩΣΙΚΑ"
+  "LANGUAGE_KOREAN": "ΚΟΡΕΑΤΙΚΑ"
+  "LANGUAGE_TRAD_CHINESE": "ΠΑΡΑΔΟΣΙΑΚΑ ΚΙΝΕΖΙΚΑ"
+  "LANGUAGE_SIMPL_CHINESE": "ΑΠΛΟΠΟΙΗΜΕΝΑ ΚΙΝΕΖΙΚΑ"
+  "OSD_SETTINGS": "Ρυθμίσεις OSD"
+  "OSD_SETTINGS_LNG": "Γλώσσα OSD"
+  "ENABLE_LNG": "Αλλαγή γλώσσας"
+  "BGM": "Μουσική Υπόβαθρου"
+  "BGM_VOLUME": "Ένταση Μουσικής Υπόβαθρου"
+  "DEF_BGM_PATH": "Προεπιλεγμένη Μουσική Θέματος"
+  "DEF_BGM_PATH_HINT": "Ορισμός διαδρομής για ροή μουσικής του εσωτερικού θέματος."
+  "BOOT_SCANNING_MC": "Σάρωση καρτών μνήμης..."
+  "BOOT_LOADING_DRIVERS": "Φόρτωση οδηγών αποθήκευσης..."
+  "BOOT_LOADING_USB": "Φόρτωση οδηγού αποθήκευσης USB..."
+  "BOOT_ARMING_MMCE": "Ενεργοποίηση game-ID MMCE..."
+  "BOOT_LOADING_SOUNDS": "Φόρτωση ήχων θέματος..."
+  "BOOT_BUILDING_MENU": "Δημιουργία μενού..."
+  "NET_UDPFS_TAB_HINT": "UDPFS ενεργό -- ανοίξτε τη νέα καρτέλα UDPFS και πατήστε Confirm για σύνδεση. Η πλευρά PC εκτελεί udpfsd -fsroot <games folder>."
+  "NET_UDPBD_TAB_HINT": "Συσκευή μπλοκ δικτύου ενεργή -- η καρτέλα της εμφανίζεται μόλις απαντήσει ο διακομιστής PC (udpfsd -bdpath για UDPFS Image, udpbd-server για UDPBD)."
+  "NEUTRINO_VMC_MISSING": "Το ανά παιχνίδι αρχείο VMC δεν βρέθηκε -- εκκίνηση χωρίς αυτό (το παιχνίδι χρησιμοποιεί την πραγματική του κάρτα)."
+  "NEUTRINO_DEV_UNSUPPORTED": "Το Neutrino δεν μπορεί να εκκινήσει από αυτή τη συσκευή -- η εκκίνηση ματαιώθηκε."
+  "NEUTRINO_TOML_SYNC_FAILED": "Η διαμόρφωση δικτύου του Neutrino (bsd toml) λείπει ή δεν είναι εγγράψιμη -- η εκκίνηση ματαιώθηκε, ελέγξτε τον φάκελο neutrino."
+  "NEUTRINO_TOO_FRAGMENTED": "Πολύ κατακερματισμένο για το Neutrino (%d θραύσματα, όριο %d συμπ. VMC) -- δοκιμή του πυρήνα OPL αντ' αυτού."
+  "NEUTRINO_TOO_FRAGMENTED_NET": "Πολύ κατακερματισμένο για το Neutrino (%d θραύσματα, όριο %d συμπ. VMC) -- κάντε ανασυγκρότηση στο PC· η εκκίνηση ματαιώθηκε."
+  "NEUTRINO_GSM_COMP": "Συμβατότητα GSM Neutrino"
+  "HINT_NEUTRINO_GSM_COMP": "Διόρθωση αναστροφής πεδίων για παιχνίδια που τρέμουν ή σκίζονται υπό μια επιβεβλημένη λειτουργία Neutrino Video. Απαιτείται ορισμένη λειτουργία Neutrino Video."
+  "NARGS_DBC": "Χρώματα Debug (-dbc)"
+  "NARGS_LOGO": "Λογότυπο PS2 (-logo)"
+  "VMC_SLOT1_DISABLE": "Απενεργοποίηση VMC 1 (διατήρηση κάρτας)"
+  "VMC_SLOT2_DISABLE": "Απενεργοποίηση VMC 2 (διατήρηση κάρτας)"
+  "HINT_VMC_SLOT_DISABLE": "Εκκίνηση χωρίς το VMC αυτής της υποδοχής διατηρώντας παράλληλα ρυθμισμένη την κάρτα της. Μόνο για εκκινήσεις Neutrino· το παιχνίδι στη συνέχεια χρησιμοποιεί την πραγματική κάρτα σε εκείνη την υποδοχή."
+  "NEUTRINO_BSDFS": "Σύστημα Αρχείων Neutrino"
+  "HINT_NEUTRINO_BSDFS": "Επιβολή του συστήματος αρχείων συσκευής μπλοκ του Neutrino (-bsdfs). Auto = προεπιλογή ανά συσκευή. Τα hdl/bd είναι επιλογές για ειδικούς· συνδυάστε τα με ένα αντίστοιχο -dvd= στα ορίσματα εκκίνησης αν η αυτόματη μορφή διαδρομής δεν ταιριάζει."
+  "PLASCOLOR": "Χρώμα Ανάμειξης Plasma"
+  "VCD_HIDE_GAMEID": "Απόκρυψη Game ID PS1 (λίστα VCD)"
+  "HINT_VCD_HIDE_GAMEID": "Μόνο αισθητικό -- απόκρυψη ενός αρχικού προθέματος game-ID (π.χ. SLUS_005.51.) από τα ονόματα λιστών PS1/VCD. Τα ονόματα χωρίς ID εμφανίζονται ως έχουν. Δεν αλλάζει την εκκίνηση, το εξώφυλλο ή τα αγαπημένα."
+  "VCD_FIRST_DISC": "Μόνο ο πρώτος δίσκος (πολυδισκικό PS1)"
+  "HINT_VCD_FIRST_DISC": "Εμφάνιση μόνο του Disc 1 ενός PS1 παιχνιδιού πολλαπλών δίσκων στις λίστες συσκευών (στυλ POPSLoader). Αποκρύπτει αρχεία με ονόματα (Disc 2), (CD 2), κ.λπ. Όλοι οι δίσκοι παραμένουν στην κάρτα για εναλλαγή εντός παιχνιδιού· τα Αγαπημένα δεν φιλτράρονται."
+  "GAMES_DEVICE": "Συσκευή Παιχνιδιού"
+  "DEFAULT_CORE": "Προεπιλεγμένος Πυρήνας Loader"
+  "HINT_DEFAULT_CORE": "Καθολικός προεπιλεγμένος πυρήνας για παιχνίδια των οποίων ο ανά παιχνίδι Loader Core έχει οριστεί σε Default. Το <OPL> είναι ο εγγενής πυρήνας· το Neutrino αλυσιδώνει το εξωτερικό neutrino.elf. Μια ανά παιχνίδι επιλογή υπερισχύει πάντα αυτού."
+  "VCD_SETTINGS": "Ρυθμίσεις VCD"
+  "FINANCIAL_SUPPORT": "Οικονομική Υποστήριξη"
+  ADVANCED_ARGUMENTS: Προηγμένα ορίσματα
+  ADVANCED_SETTINGS: Για προχωρημένους
+  ARTWORK_SETTINGS: Ρυθμίσεις εξωφύλλων
+  BDMA_SETTINGS: Ρυθμίσεις BDMA
+  COLORS_SETTINGS: Χρώματα
+  COMM_SETTINGS: Ρυθμίσεις επικοινωνίας
+  CONTROLLER_EMULATION: Εξομοίωση χειριστηρίου
+  CONTROLLER_MACROS: Μακροεντολές χειριστηρίου
+  DISPLAY_SETTINGS: Οθόνη
+  GAME_LAUNCHING: Εκκίνηση παιχνιδιών
+  GAME_LIST_SETTINGS: Ρυθμίσεις λίστας παιχνιδιών
+  GAME_SOURCES: Πηγές παιχνιδιών
+  HINT_POPSTARTER_RETROGEM_GAMEID: Εμφανίζει οπτικό γραμμωτό κώδικα για Pixel FX / RetroGEM / PS2Digital κατά την εκκίνηση VCD του PS1
+  HINT_POPS_IMPORT: Διαβάζει τα IPCONFIG.DAT και SMBCONFIG.DAT του POPSTARTER από τον φάκελο POPS του συνδεδεμένου κοινόχρηστου SMB. Δεν γράφεται τίποτα μέχρι να επιβεβαιώσετε με OK.
+  HINT_POPS_PORT: Θύρα SMB στον διακομιστή -- η προεπιλογή είναι 445. Αφήστε 0 (ή 445) για κανονικό κοινόχρηστο· χρησιμοποιήστε 139 για παλαιότερους διακομιστές SMB1.
+  HINT_VCD_SHOW_PP_POPS: Μόνο HDD -- εμφανίζει ως παιχνίδια PS1 τα διαμερίσματα ενός παιχνιδιού με όνομα PP.<ID>.POPS.<name> (π.χ. PP.SCES-01492.POPS.MEDIEVIL). Μόνο η καταχώριση· η εκκίνηση παραμένει ίδια. Τα υπόλοιπα διαμερίσματα PP.* (εφαρμογές, παιχνίδια PS2) παραμένουν κρυφά.
+  INTERFACE_SETTINGS: Διεπαφή
+  MENU_NETWORK: Δίκτυο
+  NEUTRINO_DEFAULTS: Προεπιλογές Neutrino
+  OSD_DEFAULTS: Προεπιλογές OSD
+  PATH_PREFIXES: Προθέματα διαδρομών
+  PATH_SETTINGS: Ρυθμίσεις διαδρομών
+  POPSTARTER: Ρυθμίσεις εξομοίωσης PS
+  POPSTARTER_RETROGEM_GAMEID: Game ID RetroGEM
+  POPSTARTER_NETWORK_SETTINGS: Ρυθμίσεις δικτύου POPSTARTER
+  GAMEID_MODE_ALL: Ενεργό (όλα)
+  GAMEID_MODE_POPSTARTER: Ενεργό (μόνο POPSTARTER)
+  GAMEID_MODE_PS2: Ενεργό (μόνο PS2)
+  GAMEID_MODE_OFF: Ανενεργό
+  POPS_IMPORT: Εισαγωγή από τον φάκελο POPS μέσω SMB
+  POPS_NONE_DETECTED: Δεν εντοπίστηκε υπάρχουσα διαμόρφωση SMB του POPStarter. Εισαγάγετε τις σωστές ρυθμίσεις δικτύου πριν δημιουργήσετε μία.
+  POPS_SMB_SECTION: Δίκτυο SMB POPStarter
+  SECURITY_SETTINGS: Ασφάλεια
+  STORAGE_CACHE: Αποθήκευση και προσωρινή μνήμη
+  TOOLS: Εργαλεία
+  VCD_SHOW_PP_POPS: Εμφάνιση παιχνιδιών από διαμερίσματα PP.<ID>.POPS (HDD)
+  VCD_USB_MODE_HINT: Το fat32 συνιστάται για στικάκια USB που δεν είναι exFAT.
+  VCD_USB_MODE_QUESTION: Λειτουργία USB fat32 ή exFAT;
+  VCD_USB_MODE_TITLE: Λειτουργία VCD μέσω USB
+  MENU_CONTROLLER: Χειριστήριο
+  MENU_AUDIO: Ήχος
+  MMCE_GAMEID_UNSETTLED: Η εναλλαγή κάρτας MMCE δεν επιβεβαιώθηκε -- γίνεται εκκίνηση ούτως ή άλλως
+  NEUTRINO_SMB_FALLBACK: Τα παιχνίδια μέσω SMB δεν υποστηρίζονται από το Neutrino -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_VMC_HDD_UNSUPPORTED: Το Neutrino δεν μπορεί να χρησιμοποιήσει VMC σε δίσκο APA (χωρίς υποστήριξη pfs) -- εκκίνηση χωρίς αυτό.
+  POPS_LOADED_FROM: Φορτώθηκε από %s
+  POPSTARTER_NET_INVALID: Η διαμόρφωση δικτύου του POPSTARTER δεν είναι έγκυρη. Διορθώστε την στις ρυθμίσεις δικτύου POPSTARTER.
+  POPSTARTER_SMB_NEEDS_STATIC: Το SMB του POPSTARTER απαιτεί στατική διαμόρφωση δικτύου. Ρυθμίστε πρώτα τις ρυθμίσεις δικτύου POPSTARTER.
+  POPS_OVERWRITE_TITLE: Αντικατάσταση διαμόρφωσης POPSTARTER;
+  POPS_OVERWRITE_MSG: Υπάρχει ήδη διαμόρφωση δικτύου POPSTARTER. Να αντικατασταθεί με αυτές τις ρυθμίσεις;
+  POPS_KEEP_EXISTING: Διατήρηση υπάρχουσας
+  POPS_REPLACE: Αντικατάσταση
+  GSM_1080P_WARNING: "ΠΡΟΕΙΔΟΠΟΙΗΣΗ -- το εξαναγκασμένο προοδευτικό 1080p χρησιμοποιεί μη τυπικό ράστερ GSM. Δούλεψε σε πραγματικό υλικό, αλλά η οθόνη σας ίσως δεν δείξει εικόνα. Με δική σας ευθύνη."
+  GSM_1080P_PROCEED: Να επιβληθεί 1080p σε αυτό το παιχνίδι;
+  GSM_1080P_SURE: "Σίγουρα; Αυτό το παιχνίδι θα τρέχει σε εξαναγκασμένο προοδευτικό 1080p."
+  CUSTOM_SETTINGS_PATH: Προσαρμοσμένη διαδρομή ρυθμίσεων
+  HINT_CUSTOM_SETTINGS_PATH: "Αποθηκεύει τις ρυθμίσεις σε φάκελο της επιλογής σας, π.χ. mass0:/OPL. Αφήστε το κενό για να χρησιμοποιηθεί ο φάκελος από τον οποίο ξεκίνησε το OPL. Η συσκευή φορτώνεται κατ' απαίτηση, οπότε δεν χρειάζεται να είναι προσαρτημένη την ώρα της πληκτρολόγησης."
+  PERGAME_MIXED_SETTINGS: Ανά παιχνίδι + καθολικές
+  GSM_DEFAULTS: Προεπιλογές GSM (όλα τα παιχνίδια)
+  ERR_DEVICE_BUSY_TIMEOUT: 'Η συσκευή είναι απασχολημένη: η εγγραφή των ρυθμίσεων δεν ξεκίνησε ποτέ. Δοκιμάστε ξανά μόλις ολοκληρωθεί η φόρτωση.'
+  BDMA_EQUIPPING: Προετοιμασία του οδηγού PS1 στην κάρτα μνήμης...
+  VCD_USB_BDMA: Οδηγός BDMA για USB
+  HINT_VCD_USB_BDMA: Αφορά μόνο εκκινήσεις PS1 (VCD) από στικάκι USB. Το PS2 δεν μπορεί να εντοπίσει αν ένα στικάκι είναι fat32 ή exFAT, οπότε ο οδηγός του POPSTARTER πρέπει να επιλεγεί. Με την επιλογή Ερώτηση το ερώτημα εμφανίζεται σε κάθε εκκίνηση, ενώ τα exFAT ή fat32 καθηλώνουν την απάντηση και το παρακάμπτουν.
+  VCD_USB_BDMA_ASK: Ερώτηση
+  SETTINGS_HDD_FALLBACK: 'Οι ρυθμίσεις HDD χρησιμοποίησαν την ασφαλή εφεδρική τοποθεσία: %s'
+  HDD_BACKEND_RECONCILED: Ο εσωτερικός δίσκος APA και ο exFAT ήταν και οι δύο ενεργοί -- ο ένας απενεργοποιήθηκε αυτόματα (δείτε τις Ρυθμίσεις συσκευών).
+  SETTINGS_SAVE_PROMPT: ΑΠΟΘΗΚΕΥΣΗ ΡΥΘΜΙΣΕΩΝ;
+  SETTINGS_SAVE_PROMPT_LINE1: Οι αλλαγές σας είναι ενεργές αυτή τη στιγμή.
+  SETTINGS_SAVE_PROMPT_LINE2: Θέλετε να αποθηκευτούν για μελλοντικές εκκινήσεις;
+  SETTINGS_SAVE: Αποθήκευση ρυθμίσεων
+  SETTINGS_EXIT_WITHOUT_SAVING: Έξοδος χωρίς αποθήκευση
+  SETTINGS_CONTINUE_EDITING: Συνέχεια επεξεργασίας
+  CONFIGURE: Διαμόρφωση
+  HDD_UNAVAILABLE_ERROR: '%d: Ο σκληρός δίσκος δεν είναι διαθέσιμος.'
+  HDD_PFS_UNAVAILABLE_ERROR: '%d: Η υποστήριξη PFS του σκληρού δίσκου δεν είναι διαθέσιμη.'
+  POPS_LOADING_SETTINGS: Φόρτωση ρυθμίσεων POPSTARTER...
+  POPS_SMB_NOT_CONNECTED: Το SMB δεν είναι συνδεδεμένο.
+  POPS_SMB_SETTINGS_NOT_FOUND: Δεν βρέθηκαν ρυθμίσεις POPSTARTER στον φάκελο POPS μέσω SMB.
+  HDD_OPL_PLUS_NOT_FOUND: Δεν βρέθηκε το διαμέρισμα +OPL.
+  HDD_OPL_COMMON_NOT_FOUND: Δεν βρέθηκε το διαμέρισμα __common.
+  HDD_OPL_PARTITION_RESTART: Επανεκκινήστε το RiptOPL για να εφαρμοστεί το επιλεγμένο διαμέρισμα OPL.
+  HDD_OPL_PARTITION_CHECKING: Έλεγχος του διαμερίσματος OPL στον δίσκο...
+  HDD_OPL_PARTITION_BUSY: Ο δίσκος είναι απασχολημένος. Δοκιμάστε ξανά μόλις ολοκληρωθεί η φόρτωση.
+  GENERAL_SYSTEM: Γενικά και σύστημα
+  EMBER_NOT_FOUND: Λείπει το ember.elf
+  EMBER_BIOS_MISSING: Λείπει το bios.bin δίπλα στο ember.elf
+  EMBER_BAD_NAME: Το Ember δεν μπορεί να χρησιμοποιήσει αυτό το όνομα φακέλου (χωρίς κάθετο, άνω-κάτω τελεία ή ανάποδη κάθετο, και χωρίς τελείες στην αρχή).
+  EMBER_NO_DISC: Δεν υπάρχει είδωλο δίσκου PS1 σε αυτόν τον φάκελο παιχνιδιού του Ember.
+  VIEW_APPS: Εμφάνιση εφαρμογών
+  EMBER_DISPLAY: Λειτουργία εικόνας Ember
+  HINT_EMBER_DISPLAY: "Η λειτουργία εικόνας του Ember για παιχνίδια PS1, γραμμένη στο settings.txt στον φάκελο EMBER της συσκευής του παιχνιδιού. Το 480p θέλει component ή HDMI. Η Προεπιλογή δεν πειράζει μια χειρόγραφη ρύθμιση· αν την επιλέξετε μετά από αλλαγή, την αφαιρεί."
+  LOGOART: "Λογότυπα παιχνιδιών"
+  HINT_LOGOART: "Εμφανίζει το λογότυπο παιχνιδιού (<ID>_LGO) όταν το χρησιμοποιεί το θέμα. Η απενεργοποίηση κρύβει και την προεπιλεγμένη εικόνα, χωρίς να αλλάζει εξώφυλλα, εικόνες δίσκων ή φόντα."
+  OK: OK
+  WIDE_SCREEN: Ευρεία οθόνη
+  CAT_SMB_SERVER: '- Διακομιστής SMB -'
+  GATEWAY: Πύλη
+  VSYNC: Κάθετος συγχρονισμός
+  ETH_100MFDX: 100Mbit πλήρης αμφίδρομη
+  ETH_100MHDX: 100Mbit ημιαμφίδρομη
+  ETH_10MFDX: 10Mbit πλήρης αμφίδρομη
+  ETH_10MHDX: 10Mbit ημιαμφίδρομη
+  XOFFSET: Ο-ΘΕΣΗ
+  YOFFSET: Κ-ΘΕΣΗ
+  DS34BT_MODE: DualShock3/4 BT
+  MTAP_ENABLE: Εξομοίωση Multitap
+  HINT_NEUTRINO_AUTO_ELF: Δίνει το ELF εκκίνησης του παιχνιδιού στο Neutrino για αναζήτηση ρυθμίσεων ανά τίτλο. Ενεργό από προεπιλογή· μια επιλογή Boot ELF που ορίστηκε με το χέρι έχει προτεραιότητα.
+  HINT_POPSTARTER_PATH: Πού είναι το POPSTARTER.ELF. Αν μείνει κενό, το RiptOPL συμπληρώνει ένα που βρίσκει σε δίσκο· γράψτε από πάνω για να χρησιμοποιήσετε άλλο, π.χ. usb:/POPS/POPSTARTER.ELF
+  NEUTRINO_ARGS_TOO_LONG: Τα ορίσματα Neutrino ξεπερνούν το μήκος που μπορεί να αποθηκευτεί. Συντομεύστε ένα πεδίο πριν την αποθήκευση.
+  NEUTRINO_LAUNCH_ARGS_OVERFLOW: Τα ορίσματα εκκίνησης Neutrino ξεπερνούν το ασφαλές όριο. Συντομεύστε τα γενικά ή τα ορίσματα του παιχνιδιού.
+  NEUTRINO_AUTO_ELF: Αυτόματο Boot ELF (-elf)
+  HINT_NEUTRINO_PATH: 'Πού βρίσκεται το neutrino.elf; <δεν ορίστηκε> = Συσκευή του παιχνιδιού -> mc0/mc1. Μια δική σας πλήρης διαδρομή δοκιμάζεται πρώτη. Παραδείγματα: mass0:/neutrino/neutrino.elf | ata:/neutrino/neutrino.elf | mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutrino.elf'
+  GAME_VIEW_MODE: Εμφάνιση παιχνιδιών PS2/PS1
+  HINT_GAME_VIEW_MODE: "Το Both έχει ξεχωριστές σελίδες PS2 και PS1 και το L3 αλλάζει μεταξύ τους. Το Mixed τις ενώνει και το L3 εναλλάσσει Mixed, PS2 και PS1. Το PS2 ή PS1 κλειδώνει το φίλτρο. Το παρατεταμένο L3 αλλάζει ακόμα προβολή αν το θέμα έχει πολλές. Εφαρμογές και Αγαπημένα έχουν δικά τους φίλτρα."
+  VIEW_MIXED: Εμφάνιση παιχνιδιών PS2 + PS1
+  VIEW_PS1_ELF: Εμφάνιση εφαρμογών PS1 ELF
+  APPS_DISPLAY: Εμφάνιση εφαρμογών
+  HINT_APPS_DISPLAY: Το Όλα δείχνει κάθε ELF σε μία λίστα APPS με το L3 ανενεργό. Το Εφαρμογές / PS1ELF χωρίζει τους τίτλους με [PS1] σε δεύτερη σελίδα L3· η εκκίνηση δεν αλλάζει.
+  VIEW: Προβολή
+  VIEW_PS2: Εμφάνιση αγαπημένων παιχνιδιών PS2
+  VIEW_PS1: Εμφάνιση αγαπημένων παιχνιδιών PS1
+  VIEW_ELF: Εμφάνιση αγαπημένων ELF
+  VIEW_ALL: Εμφάνιση όλων των αγαπημένων παιχνιδιών
+  VMC_FRAGMENTED_ON_CREATE: Το VMC δημιουργήθηκε, αλλά είναι κατακερματισμένο. Η εξομοίωση κάρτας μνήμης χρειάζεται ένα συνεχές αρχείο, οπότε αυτό το VMC θα παρακαμφθεί στην εκκίνηση και θα χρησιμοποιηθεί η πραγματική κάρτα. Ελευθερώστε χώρο και φτιάξτε το ξανά, ή αντιγράψτε ένα από άλλη συσκευή.
+  KEYB_MOVE_CURSOR: Μετακίνηση δρομέα
+  TITLECOLOR: Χρώμα τίτλων παιχνιδιών
+  RA_CHECK_GAME: Έλεγχος υποστήριξης RetroAchievements
+  RA_TEST_LINK: Δοκιμή σύνδεσης RetroAchievements με υπολογιστή
+  RA_CHECKING_IMAGE: Έλεγχος της εικόνας, χρειάζεται λίγα δευτερόλεπτα...
+  RA_CHECK_RUNNING: Ένας έλεγχος εικόνας τρέχει ήδη
+  RA_LOOKING_FOR_PC: Αναζήτηση του πελάτη στον υπολογιστή...
+  RA_UL_UNSUPPORTED: Τα παιχνίδια UL/USBExtreme δεν ελέγχονται ακόμα
+  RA_UL_UNSUPPORTED2: Υποστηρίζονται μόνο απλές εικόνες .iso στο DVD/ ή CD/
+  RA_UNKNOWN_IMAGE: Το RetroAchievements δεν ξέρει αυτή την εικόνα
+  RA_STILL_IDENTIFYING: Ο υπολογιστής αναγνωρίζει ακόμα την εικόνα
+  RA_TRY_AGAIN: Δοκιμάστε ξανά σε λίγα δευτερόλεπτα
+  RA_NO_SOCKET: Η κονσόλα δεν μπόρεσε να ανοίξει υποδοχή δικτύου
+  RA_NO_SOCKET2: Επανεκκινήστε την κονσόλα, ή ελέγξτε τη συσκευή ETH στις ρυθμίσεις
+  RA_TEST_NO_SOCKET2: Ελέγξτε το καλώδιο και το ETH στις ρυθμίσεις· αν το δίκτυο λειτουργεί, επανεκκινήστε την κονσόλα
+  RA_PC_NO_ANSWER: Ο πελάτης στον υπολογιστή δεν απάντησε
+  RA_PC_NO_ANSWER2: Ελέγξτε ότι το xeRAbora τρέχει, ή δοκιμάστε τη δοκιμή σύνδεσης με υπολογιστή
+  RA_SUPPORTED: Υποστηρίζεται από το RetroAchievements
+  RA_START_TO_TRACK: Ξεκινήστε το παιχνίδι για παρακολούθηση επιτευγμάτων
+  RA_ACHIEVEMENTS: '%d επιτεύγματα'
+  RA_ACHIEVEMENTS_FULL: '%d επιτεύγματα -- %d ξεκλειδωμένα, %d χωρίς υποστήριξη'
+  RA_HASH_FAILED: Δεν υπολογίστηκε ο κατακερματισμός της εικόνας
+  RA_HASH_FAILED2: Δείτε το RA/hashes.txt δίπλα στα παιχνίδια για τον λόγο
+  RA_NET_BUSY: Το δίκτυο χρησιμοποιείται από μεταφορά UDP
+  RA_NET_BUSY2: Το RA χρειάζεται τη στοίβα SMB -- αλλάξτε πρωτόκολλο, ή φτιάξτε το .wl στον υπολογιστή
+  RA_NET_BUSY_HASH: Ο κατακερματισμός είναι στο RA/hashes.txt -- το xeRAbora μπορεί να φτιάξει το .wl από αυτόν
+  RA_NO_IP: Η κονσόλα δεν έχει διεύθυνση IP
+  RA_NO_IP2: Ελέγξτε το DHCP ή τη στατική διεύθυνση στις ρυθμίσεις Δικτύου
+  RA_TEST_NO_ANSWER: Κανένας πελάτης υπολογιστή δεν απάντησε μέσα σε 3 δευτερόλεπτα
+  RA_TEST_NO_ANSWER2: Κονσόλα%s. Ελέγξτε ότι το xeRAbora τρέχει και ότι η UDP 18194 είναι ανοιχτή
+  RA_TEST_FOUND: Βρέθηκε πελάτης υπολογιστή%s%s %s
+  RA_TEST_FOUND2: Απάντηση σε %u ms, κονσόλα%s
+  RA_NA_NEUTRINO: Η παρακολούθηση RA χρειάζεται τον πυρήνα <OPL> -- οι εκκινήσεις Neutrino δεν φορτώνουν ποτέ το ee_core
+  RA_NA_UDPFS: Η παρακολούθηση RA δεν είναι διαθέσιμη στο UDPFS -- τα παιχνίδια ξεκινούν μέσω Neutrino
+  RA_NA_PS1: Η παρακολούθηση RA δεν είναι διαθέσιμη για παιχνίδια PS1
+  RA_TELEMETRY: Τηλεμετρία RetroAchievements
+  RA_BADGES: Σήματα RetroAchievements
+  HTTP_GAMES: Παιχνίδια HTTP
+  HTTP_SERVER: Διακομιστής HTTP
+  HTTP_PORT: Θύρα HTTP
+  HTTP_BASE_PATH: Βασική διαδρομή HTTP
+  HTTP_TEST: Δοκιμή διακομιστή HTTP
+  HTTP_TEST_OK: Διακομιστής OK -- τα παιχνίδια εμφανίστηκαν
+  HTTP_TEST_EMPTY: Ο κατάλογος είναι κενός -- έγκυρος, αλλά δεν αποδεικνύει τίποτα για εύρη byte
+  HTTP_TEST_NO_ISO: Ο κατάλογος δεν έχει υποστηριζόμενη εικόνα για δοκιμή εύρους byte
+  HTTP_ERR_CONNECT: Δεν υπάρχει πρόσβαση στον διακομιστή HTTP
+  HTTP_ERR_CATALOG: Το games.csv λείπει, δεν διαβάζεται ή είναι πολύ μεγάλο
+  HTTP_ERR_RANGE: Ο διακομιστής δεν επέστρεψε ακριβώς τα byte που ζητήθηκαν
+  HTTP_LAUNCH_UNAVAILABLE: Η εκκίνηση μέσω HTTP δεν έχει υλοποιηθεί ακόμα -- ο κατάλογος μόνο περιηγείται
+  HTTP_ERR_COMPRESSED: Οι συμπιεσμένες εικόνες (.zso) δεν υποστηρίζονται ακόμα μέσω HTTP
+  HTTP_NO_VMC: Οι εικονικές κάρτες μνήμης δεν είναι διαθέσιμες μέσω HTTP -- χρησιμοποιήστε πραγματική κάρτα
+  HTTP_TAB_HINT: Το HTTP διαβάζει το games.csv από τον διακομιστή σας. Ορίστε διεύθυνση, θύρα και βασική διαδρομή στις ρυθμίσεις Δικτύου, και μετά χρησιμοποιήστε τη Δοκιμή.
+  RA_DISC_CHECK: 'RA: έλεγχος υποστήριξης δίσκου'
+  RA_DISC_LAUNCH: 'RA: εκκίνηση δίσκου'
+  RA_DISC_CHECKING: Έλεγχος του δίσκου για RetroAchievements
+  RA_DISC_HASH_FAILED: Δεν υπολογίστηκε ο κατακερματισμός του δίσκου -- ελέγξτε το RA/hashes.txt στον φάκελο ρυθμίσεων
+  RA_DISC_HOME_ERROR: Η διαδρομή ρυθμίσεων δεν μπορεί να χρησιμοποιηθεί για λίστες παρακολούθησης δίσκων
+  RA_DISC_ENABLE: Ενεργοποιήστε πρώτα την τηλεμετρία RetroAchievements στις ρυθμίσεις RetroAchievements
+  RA_DISC_CHECK_FIRST: 'Καμία λίστα παρακολούθησης για αυτόν τον δίσκο -- χρησιμοποιήστε πρώτα RA: έλεγχος υποστήριξης δίσκου'
+  HDD_APA_TABLE_UNREADABLE_ERROR: '%d: Βρέθηκε HDD, αλλά ο πίνακας διαμερισμάτων APA του δεν διαβάζεται. Μην τον διαμορφώσετε -- τα παιχνίδια σας ίσως σώζονται.'
+  BDM_UNSUPPORTED_SECTOR_SIZE_ERROR: '%d: Ένας δίσκος δεν προσαρτήθηκε επειδή οι τομείς του δεν είναι 512 byte (π.χ. δίσκος με τομείς 4K). Το OPL διαβάζει μόνο τομείς 512 byte.'
+  HDD_PARTITION_RENAME_UNSUPPORTED: Αυτός ο τίτλος είναι δικό του διαμέρισμα APA, και το OPL δεν επεξεργάζεται ποτέ τον πίνακα διαμερισμάτων. Μετονομάστε τον σε υπολογιστή.
+  POPS_SETTINGS_UNREADABLE: Οι ρυθμίσεις του POPSTARTER δεν διαβάστηκαν -- η κάρτα μνήμης είναι απασχολημένη ή δεν διαβάζεται. Δοκιμάστε ξανά όταν τελειώσει η φόρτωση.
+  GLOBAL_PS_EMULATION_SETTINGS: Γενικές ρυθμίσεις εξομοίωσης PS
+  RA_NO_LINK_UNTRACKED: Το δίκτυο δεν είναι διαθέσιμο -- αυτή τη φορά εκκίνηση χωρίς RetroAchievements.
+  IGR_USB_DRIVERS_PROMPT: Η διαδρομή IGR είναι σε USB, αλλά στο %s λείπουν τα USBD.IRX και USBHDFSD.IRX, που χρειάζεται η κονσόλα για να φτάσει στο USB μετά από In-Game Reset. Χωρίς αυτά το IGR πέφτει στον περιηγητή του PS2. Αντιγραφή των οδηγών του RiptOPL εκεί τώρα; Το FMCB, το OpenTuna και άλλα exploit φορτώνουν επίσης αυτά τα αρχεία και ίσως συμπεριφέρονται διαφορετικά με αυτά. Υπάρχοντα αρχεία δεν αντικαθίστανται ποτέ. Μόνο USB FAT32.
+  IGR_USB_DRIVERS_FAILED: Οι οδηγοί USB δεν αντιγράφηκαν στο %s (γεμάτη κάρτα ή χωρίς εγγραφή). Το IGR θα πέφτει στον περιηγητή του PS2.
+  OFFICIAL_CFG_NOTIFICATION: Οι επίσημες ρυθμίσεις OPL φορτώθηκαν από %s
+  CFM_VMODE_HOLD_KEEP: Κρατήστε για διατήρηση
+  BDM_PS2_FOLDERS_UNREADABLE: Ο φάκελος CD ή DVD στο %s δεν άνοιξε (σφάλμα %d), οπότε αυτή η συσκευή δεν δείχνει παιχνίδια PS2. Πατήστε SELECT στη σελίδα της για νέα δοκιμή.
+  NEUTRINO_BD_NO_DEVICE_NUMBER: Το σύστημα αρχείων Neutrino είναι ορισμένο σε bd, αλλά αυτή η συσκευή δεν ανέφερε ποτέ τον αριθμό της, οπότε το Neutrino δεν μπορεί να στραφεί σε αυτή. Ορίστε το σύστημα αρχείων Neutrino αυτού του παιχνιδιού σε Auto ή exfat.
+  CFM_VMODE_REVERT_IN: Επαναφορά σε %d δ
+  EMBER_DITHER: Διάχυση χρωμάτων Ember
+  HINT_EMBER_DITHER: Διάχυση χρωμάτων του Ember (Ενεργό ή Ανενεργό), γράφεται στο EMBER/settings.txt της συσκευής εκκίνησης. Μια τιμή ανά παιχνίδι έχει προτεραιότητα.
+  EMBER_SHADING: Σκίαση Ember
+  HINT_EMBER_SHADING: 'Βάθος χρώματος Ember: 15-bit, ή 24-bit (πειραματικό). Γράφεται στο EMBER/settings.txt της συσκευής εκκίνησης. Μια τιμή ανά παιχνίδι έχει προτεραιότητα.'
+  EMBER_CONTROLLER: Χειριστήριο Ember
+  HINT_EMBER_CONTROLLER: 'Λειτουργία χειριστηρίου Ember: Αυτόματο, Αναλογικό ή D2A. Συνήθως είναι καλύτερα να ορίζεται ανά παιχνίδι (Τρίγωνο > Ρυθμίσεις παιχνιδιού Ember), που έχει προτεραιότητα.'
+  EMBER_480P_CONFIRM: Το Ember σε 480p δεν δίνει εικόνα μέσω composite. Χρήση 480p;
+  EMBER_SHADING_24: 24-bit (πειραματικό)
+  EMBER_GAME_SETTINGS: Ρυθμίσεις παιχνιδιού Ember
+  HINT_EMBER_GAME_SETTING: Μόνο αυτό το παιχνίδι. Πατήστε OK για να γραφτεί το EMBER/games/<όνομα>/settings.txt πριν την εκκίνηση. Μια Προεπιλογή που δεν την αγγίξατε κρατά την υπάρχουσα τιμή του αρχείου· αν μια τιμή γυρίσει σε Προεπιλογή, αφαιρείται η παράκαμψή της.
+  EMBER_TIMING: Χρονισμός Ember
+  HINT_EMBER_TIMING: 'Χρονισμός βίντεο Ember: το Αυτόματο ακολουθεί την περιοχή του δίσκου, το NTSC επιβάλλει 60 Hz, το PAL επιβάλλει 50 Hz. Γράφεται στο EMBER/settings.txt της συσκευής εκκίνησης.'
+  EMBER_GLOBAL_WARNING: Αυτές οι ρυθμίσεις Ember ισχύουν για κάθε παιχνίδι PS1, και κάποια παιχνίδια κολλάνε με αυτές. Για να αλλάξετε μόνο ένα παιχνίδι, χρησιμοποιήστε Τρίγωνο > Ρυθμίσεις παιχνιδιού Ember σε εκείνο το παιχνίδι.
+  PS1_SAVE_GUIDANCE: Οι αποθηκεύσεις PS1 εξαρτώνται από το Ember ή το POPSTARTER· οι ρυθμίσεις VMC του PS2 δεν ισχύουν.
+  GAME_TYPE_LABELS: Εμφάνιση ετικετών [PS1]/[PS2]
+  AUTO_CREATE_VMC: Δημιουργία VMC στην πρώτη εκκίνηση
+  AUTO_VMC_CREATING: Δημιουργία του VMC αυτού του παιχνιδιού...
+  AUTO_VMC_FAILED: Το VMC αυτού του παιχνιδιού δεν δημιουργήθηκε. Το παιχνίδι ξεκινά χωρίς.
+  FAV_SAVING: Αποθήκευση στα Αγαπημένα παιχνίδια...
+  FAV_SAVED: Αποθηκεύτηκε στα Αγαπημένα παιχνίδια
+  FAV_SAVE_FAILED: Δεν αποθηκεύτηκε στα Αγαπημένα παιχνίδια
+  FAV_REMOVED: Αφαιρέθηκε από τα Αγαπημένα παιχνίδια
+  FAV_REMOVE_FAILED: Δεν αφαιρέθηκε από τα Αγαπημένα παιχνίδια
+  POPS_UDPFS_SETTINGS: Ρυθμίσεις δικτύου POPS UDPFS
+  POPS_UDPFS_DISCOVERY: "mc?:/SYS-CONF/ | 0.0.0.0 = εντοπισμός"
+  POPS_UDPFS_NOT_READY: "Οι ρυθμίσεις δικτύου POPS UDPFS δεν διαβάστηκαν από την κάρτα μνήμης."
+  HINT_POPS_UDPFS_IP: Στατική IP του PS2 που χρησιμοποιεί ο οδηγός POPS UDPFS μετά την επαναφορά του IOP.
+  POPS_UDPFS_INVALID_SUFFIX: ' (μη έγκυρο)'
+  POPS_UDPFS_INCOMPLETE_SUFFIX: ' (ελλιπές)'
+  POPS_UDPFS_DRIVER_NOT_READY: Το POPS UDPFS χρειάζεται το ζεύγος οδηγών .udpfs εγκατεστημένο στην κάρτα μνήμης. Εγκαταστήστε το χειροκίνητα ή ενεργοποιήστε το BDMA Εφαρμογή στην εκκίνηση.
+  VMC_REPLACE_REQUIRES_DELETE: Η αλλαγή μεγέθους του VMC θα έσβηνε τις αποθηκεύσεις του. Κρατήστε αντίγραφο του υπάρχοντος VMC και χρησιμοποιήστε τη Διαγραφή πριν φτιάξετε νέο μέγεθος.
+  VMC_CREATE_FAILED: Το VMC δεν δημιουργήθηκε. Ελέγξτε τη συσκευή, τη σύνδεση και την πρόσβαση εγγραφής. Οι υπάρχουσες αποθηκεύσεις δεν αντικαταστάθηκαν.
+  UDPFS_IP_CONFLICT: Μια άλλη συσκευή στο δίκτυό σας χρησιμοποιεί τη διεύθυνση IP αυτού του PS2, οπότε οι απαντήσεις του διακομιστή UDPFS πάνε σε εκείνη. Ορίστε διαφορετική IP στο PS2 στις Ρυθμίσεις δικτύου.
+  CFG_TITLES: Εμφάνιση τίτλων CFG στις λίστες παιχνιδιών
+  HINT_CFG_TITLES: Δείχνει τον Τίτλο από το CFG κάθε παιχνιδιού αντί για το όνομα αρχείου, και ταξινομεί με αυτόν. Διαβάζει κάθε CFG όταν ανανεώνεται μια λίστα, οπότε οι λίστες φορτώνουν πιο αργά. Μόνο εμφάνιση.
+  PARENLOCK_GAME: Γονικό κλείδωμα
+  PARENLOCK_GAME_HINT: Ζητά τον κωδικό γονικού κλειδώματος για να ξεκινήσει αυτό το παιχνίδι.
+  PARENLOCK_GAME_NO_PASSWORD: Ορίστε κωδικό γονικού κλειδώματος, αλλιώς αυτό το παιχνίδι δεν θα κλειδωθεί.
+  SAVE_ICONS: Τρισδιάστατα εικονίδια αποθηκεύσεων
+  HINT_SAVE_ICONS: Δείχνει το εικονίδιο αποθήκευσης του επιλεγμένου παιχνιδιού, να γυρίζει, όπου το θέμα έχει θέση γι' αυτό. Διαβάζει πρώτα το VMC του παιχνιδιού, μετά τις κάρτες μνήμης.
+  HINT_NET_PROTOCOL: "Ποια υπηρεσία δικτύου χρησιμοποιεί το RiptOPL: φάκελο SMB, UDPFS, UDPBD, HTTP ή εξαγωγή NFS. Η αλλαγή από μία που ήδη τρέχει θέλει επανεκκίνηση."
+  HINT_UDPFS_ACCESS: Μόνο UDPFS. Τα Αρχεία διαβάζουν μεμονωμένα ISO από τον φάκελο παιχνιδιών του διακομιστή· το IMG διαβάζει εικόνα δίσκου ως δίσκο. Τα SMB και HTTP χρησιμοποιούν πάντα Αρχεία, το UDPBD πάντα IMG.
+  HINT_SMB_VERSION: "SMB2 για Windows, Samba, NAS ή τις κάρτες SMBv2/SMBv3 του PS2 Servers (ανεβαίνει σε SMB 3 όταν το ζητά ο διακομιστής). SMBv1 για την κάρτα SMBv1 του PS2 Servers ή παλιό διακομιστή."
+  HINT_NET_ADVANCED: Ξεκλειδώνει για επεξεργασία τη Λειτουργία σύνδεσης Ethernet και τη Θύρα SMB.
+  HINT_ETH_LINK_MODE: Επιβάλλει την ταχύτητα και την αμφιδρομία της σύνδεσης δικτύου. Αφήστε το στο Αυτόματο εκτός αν η σύνδεση πέφτει συνέχεια.
+  HINT_IP_ADDR_TYPE: Το Στατικό χρησιμοποιεί την παρακάτω διεύθυνση· το DHCP ρωτά τον δρομολογητή σας. Τα UDPFS και UDPBD χρησιμοποιούν πάντα Στατικό.
+  HINT_PS2_IP: Η δική του διεύθυνση IP του PS2. Διαλέξτε μία που δεν χρησιμοποιεί άλλη συσκευή, στο ίδιο εύρος με τον υπολογιστή σας.
+  HINT_NETMASK: Μάσκα υποδικτύου, συνήθως 255.255.255.0.
+  HINT_GATEWAY: Η διεύθυνση του δρομολογητή σας, συνήθως με τους ίδιους τρεις πρώτους αριθμούς και τέλος .1.
+  HINT_DNS: Διεύθυνση διακομιστή DNS. Συνήθως ίδια με την πύλη.
+  HINT_SMB_ADDR_TYPE: Πρόσβαση στον υπολογιστή με τη διεύθυνση IP του ή με το όνομα NetBIOS (υπολογιστή) του.
+  HINT_SMB_ADDRESS: 'Ο υπολογιστής που μοιράζεται τα παιχνίδια σας: η διεύθυνση IP του, ή το όνομα υπολογιστή όταν ο Τύπος διεύθυνσης είναι NetBIOS.'
+  HINT_SMB_USER: Όνομα χρήστη SMB. Το guest δουλεύει στα περισσότερα κοινόχρηστα.
+  HINT_HTTP_SERVER: Διεύθυνση IP του διακομιστή παιχνιδιών HTTP.
+  HINT_HTTP_PORT: Θύρα στην οποία ακούει ο διακομιστής παιχνιδιών HTTP.
+  HINT_HTTP_BASE: Φάκελος στον διακομιστή HTTP που έχει το games.csv. Το / είναι η ρίζα του διακομιστή.
+  HINT_HTTP_TEST: Δοκιμάζει τον διακομιστή HTTP με τις παραπάνω τιμές και αναφέρει τι βρήκε.
+  HINT_RA_TELEMETRY: Κύριος διακόπτης του RetroAchievements. Το Ανενεργό ξεκινά τα παιχνίδια χωρίς στοίβα δικτύου ή στιγμιότυπα, όπως μια κανονική έκδοση.
+  HINT_RA_BADGES: Σημαδεύει στη λίστα τα παιχνίδια που έχουν επιτεύγματα. Μένει σκοτεινό όσο η τηλεμετρία είναι ανενεργή.
+  HINT_POPS_NET_BUTTON: Επεξεργάζεται τα δικά του αρχεία δικτύου του POPSTARTER (IPCONFIG.DAT, SMBCONFIG.DAT), που χρειάζονται τα παιχνίδια PS1 μέσω SMB.
+  HINT_POPS_IP_TYPE: 'Πώς παίρνει διεύθυνση το PS2 όσο ένα παιχνίδι PS1 τρέχει μέσω SMB: Στατικό ή DHCP.'
+  HINT_POPS_IP: Η διεύθυνση IP του PS2 όσο ένα παιχνίδι PS1 τρέχει μέσω SMB.
+  HINT_POPS_SMB_IP: Διεύθυνση IP του υπολογιστή που μοιράζεται τα παιχνίδια σας PS1.
+  HINT_POPS_SMB_SHARE: Όνομα του κοινόχρηστου σε εκείνον τον υπολογιστή που έχει τον φάκελο POPS.
+  HINT_LASTPLAYED: Ξεκινά από το παιχνίδι που ξεκινήσατε την τελευταία φορά.
+  HINT_LANGUAGE: Γλώσσα μενού. Προσθέστε κι άλλες βάζοντας αρχεία lang_*.lng σε φάκελο LNG.
+  HINT_DEFDEVICE: Η σελίδα που ανοίγει το RiptOPL στην εκκίνηση.
+  HINT_MMCE_MODE: Παιχνίδια σε SD2PSX ή MemCard PRO2. Το Αυτόματο ξεκινά στην εκκίνηση, το Χειροκίνητο όταν ανοίγετε τη σελίδα, το Ανενεργό την κρύβει.
+  HINT_ENABLE_USB: Φορτώνει τον οδηγό αποθήκευσης USB.
+  HINT_ENABLE_MX4SIO: Φορτώνει τον οδηγό του προσαρμογέα κάρτας SD MX4SIO.
+  HINT_ENABLE_ILINK: Φορτώνει τον οδηγό αποθήκευσης iLink (FireWire).
+  HINT_NETSTART: 'Ξεκινά το δίκτυο: Αυτόματο στην εκκίνηση, Χειροκίνητο όταν ανοίγετε τη σελίδα του. Το Ανενεργό αφήνει ήσυχο τον προσαρμογέα δικτύου.'
+  HINT_APPMODE: Η σελίδα Εφαρμογών. Το Αυτόματο ξεκινά στην εκκίνηση, το Χειροκίνητο όταν την ανοίγετε, το Ανενεργό την κρύβει.
+  HINT_FAVMODE: Η σελίδα Αγαπημένων παιχνιδιών. Το Αυτόματο ξεκινά στην εκκίνηση, το Χειροκίνητο όταν την ανοίγετε, το Ανενεργό την κρύβει.
+  HINT_VCD_LIST_BUTTON: 'Πώς εμφανίζονται τα παιχνίδια PS1: απόκρυψη ID παιχνιδιών, εμφάνιση μόνο του δίσκου 1, εμφάνιση διαμερισμάτων PP του HDD.'
+  HINT_MMCE_SLOT: Σε ποια υποδοχή κάρτας μνήμης είναι η συσκευή MMCE. Το Αυτόματο τη βρίσκει.
+  HINT_MMCE_GAMEID: Λέει στη συσκευή MMCE ποιο παιχνίδι ξεκινά, ώστε να αλλάξει στην κάρτα μνήμης εκείνου του παιχνιδιού.
+  HINT_MMCE_PREFIX: Υποφάκελος στην κάρτα MMCE που έχει τα CD, DVD και τους άλλους φακέλους OPL. Κενό χρησιμοποιεί τη ρίζα της κάρτας.
+  HINT_GAME_TYPE_LABELS: Βάζει [PS1] ή [PS2] μπροστά από κάθε όνομα παιχνιδιού. Μόνο εμφάνιση.
+  HINT_MENU_VMODE: Έξοδος βίντεο για το μενού. Τα παιχνίδια χρησιμοποιούν GSM αντί γι' αυτό. Κρατήστε την Επιβεβαίωση για να μείνει μια νέα λειτουργία.
+  HINT_THEME: Η εμφάνιση του μενού. Τα θέματα διαβάζονται από τον φάκελο THM σε κάθε συσκευή.
+  HINT_COVERFLOW_BUTTON: Πλήθος εξωφύλλων, μέγεθος, κίνηση και σκίαση για το θέμα Coverflow.
+  HINT_ARTWORK_BUTTON: 'Ποιες εικόνες φορτώνονται: εξώφυλλα, εικόνες δίσκου, φόντα και εικονίδια αποθηκεύσεων.'
+  HINT_COLORS_BUTTON: Χρώματα κειμένου, επισήμανσης, διαλόγων και φόντου.
+  HINT_NOTIFICATIONS: Σύντομες ειδοποιήσεις όταν φορτώνεται αρχείο ρυθμίσεων, θέματος ή γλώσσας.
+  HINT_AUTOSORT: "Το Α έως Ω ταξινομεί τις λίστες κατά τίτλο. Το Παίχτηκε τελευταία βάζει πρώτα τα 10 τελευταία παιχνίδια, το νεότερο πάνω, και από κάτω τα υπόλοιπα από το Α έως το Ω. Το Όχι κρατά τη σειρά που βρέθηκαν."
+  HINT_AUTOREFRESH: Προσθέτει παιχνίδια από νέες συνδεδεμένες συσκευές χωρίς χειροκίνητη ανανέωση.
+  HINT_COVERART: Φορτώνει εξώφυλλα από τον φάκελο ART.
+  HINT_DISCART: Δείχνει εικόνες δίσκου (<ID>_ICO). Το Ανενεργό κρύβει τον δίσκο αλλά κρατά εξώφυλλα και φόντα.
+  HINT_BGART: Δείχνει το φόντο ενός παιχνιδιού (<ID>_BG) όταν το θέμα χρησιμοποιεί φόντο.
+  HINT_ART_TAR: Διαβάζει επίσης εικόνες πακεταρισμένες στο ART/art.tar.
+  HINT_ART_DELAY: Πόσο μένει ο δρομέας σε ένα παιχνίδι πριν φορτωθούν οι εικόνες του. Μεγαλύτερη τιμή παραλείπει εικόνες όταν κυλάτε γρήγορα.
+  HINT_TXTCOLOR: Χρώμα του κανονικού κειμένου μενού.
+  HINT_SELCOLOR: Χρώμα του επισημασμένου στοιχείου.
+  HINT_UICOLOR: Απόχρωση φόντου των πλαισίων διαλόγου.
+  HINT_TITLECOLOR: Χρώμα των τίτλων παιχνιδιών στη λίστα.
+  HINT_BGCOLOR: Χρώμα φόντου του μενού.
+  HINT_PLASCOLOR: Χρώμα που αναμειγνύεται στο κινούμενο φόντο.
+  HINT_RESETCOLOR: Επαναφέρει τα ενσωματωμένα χρώματα του RiptOPL, όχι αυτά του θέματος.
+  HINT_WIDESCREEN: Σχεδιάζει το μενού για τηλεόραση 16:9.
+  HINT_XOFF: "Μετακινεί το μενού αριστερά ή δεξιά στην οθόνη. Αποθηκεύεται για κάθε λειτουργία βίντεο."
+  HINT_YOFF: "Μετακινεί το μενού πάνω ή κάτω στην οθόνη. Αποθηκεύεται για κάθε λειτουργία βίντεο."
+  HINT_MENU_OVERSCAN: "Μικραίνει το μενού προς τα μέσα αν η τηλεόραση κόβει τις άκρες του. Αποθηκεύεται για κάθε λειτουργία βίντεο."
+  HINT_APPLYGAMEID: Δείχνει ένα barcode όταν ξεκινά ένα παιχνίδι, ώστε οι συσκευές Pixel FX, RetroGEM και PS2Digital να αλλάξουν προφίλ.
+  HINT_ENWRITEOP: Επιτρέπει μετονομασία και διαγραφή παιχνιδιών και δημιουργία VMC. Δεν αγγίζει ποτέ τον πίνακα διαμερισμάτων του HDD.
+  HINT_DEBUG: 'Βοήθεια για προγραμματιστές: χρωματιστές οθόνες όσο ξεκινά ένα παιχνίδι, και μετρητές φόρτωσης εικόνων στο μενού.'
+  HINT_BDMPREFIX: Υποφάκελος σε δίσκους USB, MX4SIO, iLink και exFAT που έχει τους φακέλους παιχνιδιών. Κενό χρησιμοποιεί τη ρίζα του δίσκου.
+  HINT_ETHPREFIX: Υποφάκελος στο κοινόχρηστο SMB που έχει τους φακέλους παιχνιδιών. Κενό χρησιμοποιεί τη ρίζα του κοινόχρηστου.
+  HINT_HDDGAMELISTCACHE: "Ναι: ο εσωτερικός HDD ανοίγει με τη λίστα παιχνιδιών που αποθηκεύτηκε την τελευταία φορά, ώστε τα παιχνίδια να εμφανίζονται πιο γρήγορα. Αφού προσθέσετε ή αφαιρέσετε παιχνίδια σε PC, πατήστε SELECT στη λίστα παιχνιδιών για να διαβαστεί ξανά ο δίσκος. Όχι (προεπιλογή): διαβάζει τον δίσκο σε κάθε εκκίνηση."
+  HINT_BDMCACHE: "Μετράει μόνο όσο τρέχει ένα παιχνίδι και δεν έχει σχέση με τις λίστες παιχνιδιών. Οι μικρές αναγνώσεις δίσκου του παιχνιδιού προέρχονται από buffer με τόσα μπλοκ των 2 KB (16 = 32 KB). Χρησιμοποιείται επίσης για εσωτερικό HDD (exFAT), PC CARD CF και UDPFS. Το 0 τον απενεργοποιεί. Αφήστε το 16 εκτός αν κάποιο παιχνίδι δυσλειτουργεί."
+  HINT_HDDCACHE: "Μετράει μόνο όσο τρέχει ένα παιχνίδι και δεν έχει σχέση με τις λίστες παιχνιδιών. Οι μικρές αναγνώσεις δίσκου του παιχνιδιού προέρχονται από buffer με τόσα μπλοκ των 2 KB (8 = 16 KB). Το 0 τον απενεργοποιεί. Αφήστε το 8 εκτός αν κάποιο παιχνίδι δυσλειτουργεί."
+  HINT_SMBCACHE: "Μετράει μόνο όσο τρέχει ένα παιχνίδι και δεν έχει σχέση με τις λίστες παιχνιδιών. Οι μικρές αναγνώσεις δίσκου του παιχνιδιού προέρχονται από buffer με τόσα μπλοκ των 2 KB (16 = 32 KB). Το 0 τον απενεργοποιεί. Αφήστε το 16 εκτός αν κάποιο παιχνίδι δυσλειτουργεί."
+  HINT_CORE_LOADER: "Ο πυρήνας για αυτό το παιχνίδι όπου γίνονται και οι δύο. Το HTTP είναι μόνο για <OPL>. Η Προεπιλογή ακολουθεί τον Προεπιλεγμένο Πυρήνα Loader στα Παιχνίδια PS2. Με το πακέτο RA, η Προεπιλογή στο UDPFS είναι το Neutrino."
+  HINT_DMA_MODE: Λειτουργία μεταφοράς του εσωτερικού HDD για αυτό το παιχνίδι. Χαμηλώστε την αν το παιχνίδι κολλάει ή παγώνει.
+  HINT_DNAS_GAMEID: ID δίσκου για online παιχνίδια DNAS. Το Φόρτωση από δίσκο το διαβάζει από τον αυθεντικό δίσκο.
+  HINT_LOAD_FROM_DISC: Διαβάζει το ID DNAS από τον αυθεντικό δίσκο στη μονάδα.
+  HINT_ALTSTARTUP: Ξεκινά αυτό το ELF από την εικόνα δίσκου αντί για αυτό που ορίζει το SYSTEM.CNF.
+  HINT_VMC_DEFINE: Επιλογή, δημιουργία ή αλλαγή μεγέθους της εικονικής κάρτας μνήμης αυτής της υποδοχής.
+  HINT_VMC_ACTION: Το Χρήση γενικής δίνει σε αυτή την υποδοχή κοινή κάρτα· η Επαναφορά καθαρίζει την επιλογή.
+  HINT_VMC_NAME: Όνομα του αρχείου κάρτας, που φυλάγεται στον φάκελο VMC.
+  HINT_VMC_CREATE: Δημιουργεί την κάρτα, ή εφαρμόζει νέο μέγεθος σε αυτή.
+  HINT_VMC_DELETE: Διαγράφει αυτό το αρχείο κάρτας.
+  HINT_SFX: Ηχητικά εφέ του μενού.
+  HINT_BOOT_SND: Παίζει έναν ήχο όταν ξεκινά το RiptOPL.
+  HINT_BGM: Παίζει τη μουσική του θέματος, ή το αρχείο σας Προεπιλεγμένη μουσική θέματος.
+  HINT_SFX_VOLUME: Ένταση των ηχητικών εφέ του μενού.
+  HINT_BOOT_SND_VOLUME: Ένταση του ήχου εκκίνησης.
+  HINT_BGM_VOLUME: Ένταση της μουσικής υπόκρουσης.
+  HINT_SCROLL: Πόσο γρήγορα κυλούν οι λίστες όταν κρατάτε μια κατεύθυνση.
+  HINT_SELECTBUTTON: 'Ποιο κουμπί επιβεβαιώνει: Χι ή Κύκλος.'
+  HINT_XSENSITIVITY: Πόσο εύκολα ο αριστερός μοχλός κινεί τον δρομέα αριστερά και δεξιά. Το Ανενεργό τον αγνοεί.
+  HINT_YSENSITIVITY: Πόσο εύκολα ο αριστερός μοχλός κινεί τον δρομέα πάνω και κάτω. Το Ανενεργό τον αγνοεί.
+  NEUTRINO_SHOW_ARGS: Εμφάνιση ορισμάτων εκκίνησης
+  HINT_NEUTRINO_SHOW_ARGS: Πριν από κάθε εκκίνηση Neutrino, δείχνει κάθε όρισμα που θα πάρει το Neutrino και ρωτά αν θα συνεχίσει. Το Πίσω γυρίζει στο μενού χωρίς εκκίνηση.
+  NEUTRINO_ARGS_CONFIRM: Το Neutrino θα ξεκινήσει με αυτά τα ορίσματα. Εκκίνηση;
+  NEUTRINO_CHEATS_WRITE_FAILED: Η λίστα κωδικών δεν αποθηκεύτηκε στον φάκελο Neutrino, οπότε το Neutrino δεν μπορεί να τη χρησιμοποιήσει. Εκκίνηση χωρίς κωδικούς;
+  HINT_ENABLE_DVR: Πειραματικός εντοπισμός ISO DESR DVR. Χρειάζεται ενεργή πηγή HDD· η εκκίνηση παιχνιδιών χρειάζεται εξωτερικό Neutrino με υποστήριξη DVR.
+  HINT_ENABLE_PCCF: CompactFlash σε PC CARD πρώιμων ιαπωνικών PS2. Μόνο εγγενή παιχνίδια PS2· το CF χρειάζεται αποκλειστική πρόσβαση στο PC CARD. Επανεκκινήστε για να απελευθερωθεί.
+  PCCF_GAMES: Παιχνίδια PC CARD CF
+  PCCF_UNAVAILABLE: 'Το CF δεν είναι διαθέσιμο: χρειάζεται πρώιμο ιαπωνικό PS2 με PC CARD, συμβατή κάρτα, και κανέναν ενεργό οδηγό DEV9/HDD/δικτύου.'
+  PCCF_UNSUPPORTED_GAME: Το CF υποστηρίζει προς το παρόν μόνο εγγενή παιχνίδια PS2. Το VMC σε CF, η φόρτωση PS1 και τα επιτεύγματα δικτύου δεν είναι διαθέσιμα.
+  NEUTRINO_PADEMU_WARN: Η εξομοίωση χειριστηρίου δεν είναι διαθέσιμη με το Neutrino. Χρησιμοποιήστε χειριστήριο PS2 ή πηγή που υποστηρίζει τον πυρήνα <OPL>.
+  RA_MODE: Λειτουργία RA
+  HINT_RA_MODE: Διαλέξτε τον πελάτη υπολογιστή. Το Xerabora είναι η προεπιλογή· το Caduceus ελέγχει πρώτα τη συνδεδεμένη συνεδρία του.
+  RA_HOST_IP: IP βοηθού RA (0.0.0.0 = αυτόματο)
+  HINT_RA_HOST_IP: Προαιρετική IPv4 ενός υπολογιστή αφιερωμένου στο RetroAchievements. Χρησιμοποιήστε 0.0.0.0 για την παλιά εφεδρική λύση SMB/HTTP ή για εντοπισμό Xerabora. Δεν αλλάζει τις ρυθμίσεις διακομιστή παιχνιδιών.
+  RA_UDPFS_LOAD_FIRST: Ανοίξτε μία φορά τη σελίδα UDPFS για να φορτωθεί η μονάδα δικτύου της, και δοκιμάστε ξανά.
+  RA_WL_NOT_SAVED: Η λίστα παρακολούθησης δεν αποθηκεύτηκε. Βεβαιωθείτε ότι η συσκευή ή το κοινόχρηστο του παιχνιδιού δέχεται εγγραφή, και ελέγξτε ξανά.
+  CAD_UNTRACKED: Το Caduceus δεν είναι έτοιμο. Αυτή τη φορά εκκίνηση χωρίς επιτεύγματα.
+  RA_CADUCEUS_OFFLINE: Η συνεδρία RA του Caduceus είναι εκτός σύνδεσης.
+  RA_CADUCEUS_SIGN_IN: Συνδεθείτε στο RetroAchievements μέσα στο Caduceus και δοκιμάστε ξανά.
+  RA_EXPERIMENTAL_CARDS: Πειραματικές κάρτες
+  HINT_RA_EXPERIMENTAL_CARDS: Πειραματικές κάρτες επιτευγμάτων μέσα σε παιχνίδια PS2. Μπορεί να τρεμοπαίζουν ή να παγώνουν παιχνίδια. Το Ανενεργό χρησιμοποιεί τον χρυσό παλμό. Ισχύει από την επόμενη εκκίνηση παιχνιδιού.
+  CAD_ACHIEVEMENTS: Επιτεύγματα Caduceus
+  CAD_VIEW_ACHIEVEMENTS: Προβολή επιτευγμάτων
+  CAD_BACK: Πίσω
+  CAD_BACK_REFRESH: Το Πίσω επιστρέφει στο OPL. Το Select ανανεώνει αυτή τη σελίδα.
+  CAD_CONNECTION_ERROR: Δεν γίνεται ερώτημα στο Caduceus. Ελέγξτε τη σύνδεση και πατήστε Select για νέα δοκιμή.
+  CAD_EARNED: Κερδισμένα
+  CAD_EMPTY_FILTER: Κανένα επίτευγμα δεν ταιριάζει με αυτό το φίλτρο.
+  CAD_EMPTY_LIBRARY: Κανένα παιχνίδι με πρόοδο σε αυτόν τον λογαριασμό.
+  CAD_FILTER_ALL: Όλα
+  CAD_GAMES: '%d παιχνίδια στον λογαριασμό'
+  CAD_GAME_CONTROLS: 'L1/R1: σελίδα   Τετράγωνο: φίλτρο   Select: ανανέωση'
+  CAD_GAME_PROGRESS: '%d / %d επιτεύγματα  |  %d hardcore'
+  CAD_HARDCORE: Hardcore
+  CAD_HASH_UNSUPPORTED: Αυτή η μορφή δεν κατακερματίζεται. Περιηγηθείτε στη βιβλιοθήκη του λογαριασμού αντί γι' αυτό.
+  CAD_HEADING: ΕΠΙΤΕΥΓΜΑΤΑ
+  CAD_LIBRARY: Βιβλιοθήκη λογαριασμού RetroAchievements
+  CAD_LIBRARY_CONTROLS: 'L1/R1: σελίδα   Επιβεβαίωση: άνοιγμα   Select: ανανέωση'
+  CAD_LOADING: Φόρτωση επιτευγμάτων...
+  CAD_LOCKED: Κλειδωμένα
+  CAD_ONE_GAME: '%d παιχνίδι στον λογαριασμό'
+  CAD_PAIR: Συνδεθείτε στο Caduceus και κάντε σύζευξη του ART/CADUCEUS.KEY στο κοινόχρηστο SMB σας.
+  CAD_PAIR_UDPFS: Δεν υπάρχει πρόσβαση στο Caduceus. Κάντε σύζευξη του ART/CADUCEUS.KEY στον φάκελο που μοιράζεται το PS2-Servers, και ορίστε την IP βοηθού RA.
+  CAD_POINTS: '%d πόντοι  |  %s'
+  CAD_PROGRESS: '%d / %d κερδισμένα  |  %s'
+  CAD_UDPFS_IMG: 'Ο περιηγητής Caduceus χρειάζεται SMB ή UDPFS Αρχεία: το UDPFS IMG δεν έχει κοινόχρηστο φάκελο για το κλειδί του.'
+  CAD_UNKNOWN_GAME: Αυτό το παιχνίδι δεν είναι στον κατάλογο του Caduceus. Ανανεώστε τον κατάλογο στον υπολογιστή.
+  CAD_USE_LIBRARY: Περιηγηθείτε σε αυτό το παιχνίδι μέσω των επιτευγμάτων Caduceus στο κύριο μενού.
+  XERA_ACHIEVEMENTS: Βιβλιοθήκη RetroAchievements (xeRAbora)
+  XERA_CONNECTION_ERROR: Δεν διαβάζεται η λίστα από το xeRAbora. Πατήστε Select για νέα δοκιμή.
+  XERA_NOT_PLAYED: Δεν είναι ακόμα στη βιβλιοθήκη σας RetroAchievements. Παίξτε το μία φορά με επιτεύγματα και πατήστε Select.
+  XERA_OPEN_NETWORK: Δεν υπάρχει πρόσβαση στο xeRAbora. Ενεργοποιήστε το OPEN TO THE NETWORK στις ρυθμίσεις του, ελέγξτε την IP βοηθού RA και το τείχος προστασίας του υπολογιστή.
+  XERA_UNKNOWN_GAME: Το xeRAbora δεν ξέρει αυτή την εικόνα. Τρέξτε πρώτα τον έλεγχο υποστήριξης παιχνιδιού RA.
+  XERA_USE_LIBRARY: Περιηγηθείτε σε αυτό το παιχνίδι μέσω της βιβλιοθήκης RetroAchievements στο κύριο μενού.
+  XERA_SET_CLOCK: Δεν είναι ακόμα στη βιβλιοθήκη σας RetroAchievements. Ρυθμίστε το ρολόι της κονσόλας στις ρυθμίσεις συστήματος για να δείτε την πλήρη λίστα του, ή παίξτε το μία φορά με επιτεύγματα.
+  RA_NEUTRINO_UNTRACKED: Το Neutrino RA δεν είναι διαθέσιμο σε αυτή την εκκίνηση. Ελέγξτε το RA runtime, την IP βοηθού και την αποθηκευμένη λίστα παρακολούθησης. Εκκίνηση χωρίς επιτεύγματα.
+  PS1_RA_USB_REQUIRED: Τα επιτεύγματα PS1 χρειάζονται VCD σε USB μέσω POPStarter
+  PS1_RA_REMOVE_PREVIOUS: Δεν αφαιρείται η προηγούμενη μονάδα επιτευγμάτων PS1
+  PS1_RA_PREPARE_FAILED: Δεν προετοιμάζονται τα επιτεύγματα PS1. Κρατήστε ή μετακινήστε το POPS/MODULE_9.IRX και ελέγξτε την πρόσβαση εγγραφής της συσκευής.
+  PS1_RA_CLEAN_DELETE: 'Αχρησιμοποίητη μονάδα RA του RiptOPL: POPS/MODULE_9.IRX. Διαγραφή για καθαρή εκκίνηση;'
+  PS1_RA_CLEAN_FAILED: Δεν διαγράφεται η αχρησιμοποίητη μονάδα RA.
+  PS1_RA_CLEAN_CONTINUE: Συνέχεια παρ' όλα αυτά; Μια μονάδα RA που έμεινε μπορεί να τρέξει παλιά τηλεμετρία. Το Όχι ακυρώνει την εκκίνηση.
+  HINT_COVERFLOW_COUNT: Πόσα εξώφυλλα δείχνει το RIPFLOW σε κάθε πλευρά του επιλεγμένου.
+  HINT_COVERFLOW_SCALE: Πόσο μεγάλο σχεδιάζει το RIPFLOW το επιλεγμένο εξώφυλλο σε σχέση με τα άλλα.
+  HINT_COVERFLOW_ANIM: Πόσο γρήγορα γλιστρούν τα εξώφυλλα όταν κινείστε στη ροή.
+  HINT_NARGS_QB: 'Quick Boot: παραλείπει την οθόνη εκκίνησης του Neutrino. Ενεργό εδώ, στέλνεται για κάθε παιχνίδι· ανενεργό, το RiptOPL το στέλνει πάλι μόνο του για παιχνίδια USB, iLink και δικτύου, όπου χρειάζεται.'
+  HINT_NARGS_DBC: 'Χρώματα αποσφαλμάτωσης: το Neutrino γεμίζει την οθόνη με ένα χρώμα σε κάθε βήμα φόρτωσης, οπότε μια φωτογραφία δείχνει πού σταματά ένα παιχνίδι.'
+  HINT_NARGS_LOGO: Δείχνει το λογότυπο PS2 πριν το παιχνίδι (μια δεύτερη επανεκκίνηση IOP, που χρειάζονται κάποιοι δίσκοι iLink). Ανενεργό εδώ, το RiptOPL ακολουθεί το Εκκίνηση παιχνιδιών > Λογότυπο PS2, και δεν το στέλνει ποτέ για παιχνίδια MMCE ή δικτύου.
+  HINT_NARGS_CWD: 'Ο φάκελος που το παιχνίδι θεωρεί δικό του. Κενό: η προεπιλογή του Neutrino.'
+  HINT_NARGS_CFG: 'Ένα δικό σας αρχείο ρυθμίσεων Neutrino (-cfg). Κενό: αυτό του Neutrino.'
+  HINT_NARGS_ELF: 'Ξεκινά αυτό το ELF αντί για το αρχείο εκκίνησης που ορίζει ο δίσκος. Κενό: αυτό του παιχνιδιού.'
+  HINT_NARGS_ATA0: "Αρχείο εικόνας ενός σκληρού δίσκου PS2, για παιχνίδια που τον χρησιμοποιούν. Κράτησέ το στη συσκευή του ίδιου του παιχνιδιού και γράψε εκεί τη διαδρομή του, π.χ. HDD/hdd0.img. Δεν γίνεται για παιχνίδια στον εσωτερικό HDD, SMB ή NFS."
+  HINT_NARGS_ATA0ID: "Αρχείο ID του εικονικού HDD. Τα παιχνίδια δεν το χρειάζονται, μόνο προγράμματα που ελέγχουν αν ο δίσκος είναι αυθεντικός, όπως το HDD-OSD."
+  HINT_NARGS_ATA1: "Εικόνα δεύτερου σκληρού δίσκου. Το Neutrino τη δέχεται, αλλά προς το παρόν χρησιμοποιεί μόνο τον πρώτο."
+  HINT_NARGS_EXTRA: Άλλες σημαίες Neutrino, χωρισμένες με κενά, που στέλνονται μετά από όλα τα παραπάνω. Το RiptOPL προσθέτει πάντα -bsd και -dvd για τον δίσκο και το ISO του παιχνιδιού, -mc0 και -mc1 για τα VMC του, -gsm για τη λειτουργία βίντεο, και τις δικές του λειτουργίες συμβατότητας του παιχνιδιού. Μια σημαία με δική της γραμμή παραπάνω (όπως -logo) μετακινείται σε εκείνη τη γραμμή στην αποθήκευση, και στέλνεται κανονικά.
+  NETBOOT_RESTART_NOW: Το πρωτόκολλο δικτύου αλλάζει μετά από επανεκκίνηση. Αποθήκευση ρυθμίσεων και επανεκκίνηση του OPL τώρα;
+  HINT_GSM_DEFAULTS_BUTTON: Διορθώσεις λειτουργίας βίντεο που παίρνει κάθε παιχνίδι, εκτός αν έχει δικές του ρυθμίσεις GSM.
+  HINT_MMCE_SETTINGS_BUTTON: Υποδοχή, IGR bootcard, GameID και επιλογές χρονισμού για το MMCE.
+  HINT_BDMA_BUTTON: Ποιον οδηγό exFAT χρησιμοποιεί το POPSTARTER για παιχνίδια PS1 σε USB, MX4SIO, MMCE, HDD ή iLink.
+  HINT_MMCE_COMM_BUTTON: Επιλογές χρονισμού για τη σύνδεση MMCE. Αλλάξτε τες μόνο αν τα παιχνίδια παγώνουν ή φορτώνουν αργά.
+  HINT_MMCE_PATH_BUTTON: Πού βρίσκονται οι φάκελοι παιχνιδιών στην κάρτα MMCE.
+  HINT_NEUTRINO_DEFAULTS_BUTTON: Διαδρομή, λειτουργία βίντεο και ορίσματα του Neutrino για κάθε παιχνίδι.
+  HINT_OSD_DEFAULTS_BUTTON: Γλώσσα κονσόλας, μέγεθος οθόνης και λειτουργία βίντεο που δίνονται στα παιχνίδια.
+  HINT_SETTINGS_SOURCE: Το Γενικό χρησιμοποιεί τις κοινές ρυθμίσεις· το Ανά παιχνίδι τις κρατά μόνο για αυτό το παιχνίδι.
+  HINT_PADMACRO_TOGGLE: Το Όσο πατιέται το κουμπί επιβραδύνει τον μοχλό μόνο όσο κρατάτε το κουμπί· το Εναλλαγή με κουμπί το ανάβει και το σβήνει.
+  HINT_PADEMU_GLOBAL: DualShock 3/4 μέσω USB ή Bluetooth, και multitap, για κάθε παιχνίδι.
+  HINT_PADMACRO_GLOBAL: Επιβράδυνση μοχλού, αντιστροφή άξονα και turbo για κάθε παιχνίδι.
+  HINT_COVERFLOW_DIM: Σκουραίνει τα πλαϊνά εξώφυλλα.
+  HINT_OSD_ENABLE: Δίνει τις παρακάτω ρυθμίσεις στο παιχνίδι. Το Ανενεργό χρησιμοποιεί αυτές της κονσόλας.
+  HINT_OSD_TVASPECT: Σχήμα τηλεόρασης που δίνεται στο παιχνίδι.
+  HINT_OSD_VMODE: Λειτουργία βίντεο που δίνεται στο παιχνίδι.
+  DNAS_ID: ID DNAS
+  THEME_VIEW: "Προβολή θέματος"
+  HINT_THEME_VIEW: "Πώς δείχνει το θέμα τα παιχνίδια σας: List, Coverflow με 3 ή 5 εξώφυλλα, PSBBN Flow, Grid ή Grid (7x2) με 14 εξώφυλλα ανά σελίδα. Κρατήστε το L3 στην κύρια σελίδα για αλλαγή. Θέματα χωρίς αυτή την προβολή χρησιμοποιούν τη δική τους προεπιλογή."
+  BOTH: Και τα δύο
+  NET_READ_ONLY_VMC: "Αυτός ο διακομιστής UDPBD/UDPFS είναι μόνο για ανάγνωση, οπότε δεν μπορεί να χρησιμοποιηθεί VMC σε αυτόν. Το παιχνίδι αποθηκεύει στην πραγματική κάρτα μνήμης."
+  SETNAV_DEVICES: "Συσκευές"
+  SETNAV_THEME_ART: "Θέμα & Εξώφυλλα"
+  SETNAV_PS2_GAMES: "Παιχνίδια PS2"
+  SETNAV_PS1_GAMES: "Παιχνίδια PS1"
+  SETNAV_SOUND: "Ήχος"
+  SETNAV_SYSTEM: "Σύστημα"
+  SETNAV_ABOUT_LIBRARY: "Πώς φαίνονται οι λίστες παιχνιδιών και τι εμφανίζουν, τι γίνεται κατά την εκκίνηση και οι αποθηκευμένες λίστες."
+  SETNAV_ABOUT_DEVICES: "Ποιες μονάδες, κάρτες και σελίδες ξεκινά το RiptOPL, ποια σελίδα ανοίγει και πού να ψάχνει στις μονάδες."
+  SETNAV_ABOUT_NETWORK: "Η διεύθυνση του PS2 και ο διακομιστής από τον οποίο έρχονται τα παιχνίδια δικτύου."
+  SETNAV_ABOUT_DISPLAY: "Λειτουργία βίντεο, θέση οθόνης και μέγεθος κειμένου."
+  SETNAV_ABOUT_THEME: "Το θέμα, τα εξώφυλλα και τα φόντα."
+  SETNAV_ABOUT_PS2: "Πώς ξεκινούν τα παιχνίδια PS2 και η επαναφορά μέσα στο παιχνίδι."
+  SETNAV_ABOUT_PS1: "POPSTARTER και Ember, οι δύο τρόποι για να παίξετε παιχνίδια PS1."
+  SETNAV_ABOUT_CONTROLLER: "Κουμπιά μενού, δόνηση και επιλογές χειριστηρίου για τα παιχνίδια."
+  SETNAV_ABOUT_SOUND: "Ήχοι μενού, μουσική και η έντασή τους."
+  SETNAV_ABOUT_SYSTEM: "Γλώσσα, πού οδηγεί η Έξοδος, ο γονικός έλεγχος και πού φυλάσσονται οι ρυθμίσεις."
+  SETNAV_LISTS: "Λίστες"
+  SETNAV_STARTUP: "Εκκίνηση"
+  SETNAV_SPEED: "Αποθηκευμένες λίστες"
+  SETNAV_START_MODES: "Τρόποι εκκίνησης"
+  SETNAV_FOLDERS: "Φάκελοι"
+  SETNAV_CONNECTION: "Σύνδεση"
+  SETNAV_THIS_CONSOLE: "Αυτή η κονσόλα"
+  SETNAV_SERVER: "Διακομιστής"
+  SETNAV_SCREEN: "Οθόνη"
+  SETNAV_TEXT: "Κείμενο"
+  SETNAV_ARTWORK: "Εξώφυλλα"
+  SETNAV_BACKGROUND: "Φόντο"
+  SETNAV_STARTING: "Έναρξη παιχνιδιών"
+  SETNAV_IGR: "Επαναφορά στο παιχνίδι"
+  SETNAV_DRIVERS: "Οδηγοί"
+  SETNAV_GENERAL: "Γενικά"
+  SETNAV_UNSAVED: "Μη αποθηκευμένες αλλαγές"
+  SETNAV_CHANGE: "Αλλαγή"
+  SETNAV_CATEGORIES: "Κατηγορίες"
+  SETNAV_NOTHING_HERE: "Δεν υπάρχει κάτι να ρυθμίσετε εδώ με τις τρέχουσες επιλογές."
+  GAME_READ_BUFFER: "Buffer ανάγνωσης στο παιχνίδι"
+  CACHE_GAME_LIST: "Απομνημόνευση λίστας παιχνιδιών"
+  HINT_GAMELISTCACHE: "Ναι: αυτή η συσκευή ανοίγει με τη λίστα παιχνιδιών που αποθηκεύτηκε την τελευταία φορά, ώστε τα παιχνίδια να εμφανίζονται πιο γρήγορα. Αφού προσθέσετε ή αφαιρέσετε παιχνίδια σε PC, πατήστε SELECT στη λίστα παιχνιδιών για να διαβαστεί ξανά η συσκευή. Όχι (προεπιλογή): διαβάζει τη συσκευή σε κάθε εκκίνηση. Δεν χρησιμοποιείται όταν είναι ενεργή η περιήγηση φακέλων, εκτός από το δίκτυο."
+  GLC_HDD_APA: "      Εσωτερικός HDD (APA)"
+  ADV_HDD_CACHE: "      Εσωτερικός HDD (APA)"
+  ADV_SMB_CACHE: "      Δίκτυο (SMB/NFS)"
+  VCD_USB_MODE_EXFAT: exFAT
+  VCD_USB_MODE_FAT32: fat32
+  BDMA_SRC_ILINK: iLink
+  BDMA_MODE_ILINK: iLink
+  RA_NA_HDD: Τα παιχνίδια HDLoader δεν έχουν αρχείο εικόνας για υπολογισμό hash
+  RA_NA_HDD2: Φτιάξτε το .wl στο xeRAbora και βάλτε το στο RA/ του κοινόχρηστου φακέλου
+  HINT_POPS_GAMEID_DIR: Ο φάκελος αποθηκεύσεων κάθε παιχνιδιού παίρνει το ID του δίσκου, π.χ. POPS/SLUS_123.45/. Αντιγράψτε πρώτα εκεί τα SLOT0/SLOT1.VMC του.
+  HINT_POPS_DISCS_DIR: Ένας φάκελος αποθηκεύσεων για όλους τους δίσκους ενός παιχνιδιού, από το POPS/DISCS_DIR.TXT στον διακομιστή. Αντιγράψτε πρώτα εκεί τα SLOT0/SLOT1.VMC του.
+  HINT_POPS_CHEATS_WS: Διαβάζει το CHEATS_WS.TXT αντί για το CHEATS.TXT όταν υπάρχει στον φάκελο του παιχνιδιού.
+  POPS_PATHMAP_ERR: Δεν ήταν δυνατή η εγγραφή του mc?:/POPSTARTER/PATHMAP.INI (χρειάζεται φάκελο POPSTARTER, έως 512 byte).
+  HINT_AUTO_CREATE_VMC: Αν δεν έχει οριστεί κάρτα στην υποδοχή 1, δημιουργεί κάρτα 8 MB στη συσκευή του παιχνιδιού και την ορίζει. Οι υπάρχουσες κάρτες διατηρούνται. Δεν είναι διαθέσιμο για παιχνίδια HTTP ή εσωτερικού HDD με Neutrino.
+  AUTO_VMC_TIMEOUT: Η δημιουργία VMC δεν ολοκληρώθηκε. Η εκκίνηση ακυρώθηκε.
+  AUTO_VMC_INVALID: Η υπάρχουσα VMC αυτού του παιχνιδιού δεν μπορεί να χρησιμοποιηθεί από αυτόν τον φορτωτή. Διατηρήθηκε. Επιλέξτε κάρτα στις Ρυθμίσεις παιχνιδιού.
+  AUTO_VMC_STILL_RUNNING: Η δημιουργία VMC είναι ακόμα σε εξέλιξη. Μείνετε στο μενού και περιμένετε πριν ξαναδοκιμάσετε.
+  NEUTRINO_DVR_QUICKBOOT: Οι εκκινήσεις από DVR απαιτούν επανεκκίνηση σε λειτουργία PSX. Αφαιρέστε τις ενεργές επιλογές -qb.
+  NEUTRINO_DVR_FILE_MISSING: Το συνοδευτικό Neutrino για DVR είναι ελλιπές. Λείπει απαραίτητο αρχείο ή η διαδρομή είναι πολύ μεγάλη
+  ERR_VMC_LBA_RANGE_CONTINUE: Η VMC %s στην υποδοχή %d είναι εκτός του εύρους δίσκου που υποστηρίζει ο εγγενής πυρήνας. Συνέχεια χωρίς αυτή την κάρτα;
+  ERR_VMC_LAYOUT_CONTINUE: Η διάταξη στον δίσκο της VMC %s στην υποδοχή %d δεν επαληθεύτηκε. Συνέχεια χωρίς αυτή την κάρτα;
+  ERR_VMC_PFS_LIMIT_CONTINUE: Η VMC %s στην υποδοχή %d ξεπερνά το όριο χάρτη μπλοκ PFS του εγγενούς πυρήνα. Συνέχεια χωρίς αυτή την κάρτα;
+  VMC_PFS_LIMIT_ON_CREATE: Η VMC δημιουργήθηκε, αλλά ο HDD την αποθήκευσε σε περισσότερα κομμάτια από όσα μπορεί να χαρτογραφήσει ο εγγενής πυρήνας, οπότε θα παραλειφθεί στην εκκίνηση και θα χρησιμοποιηθεί η πραγματική κάρτα. Ελευθερώστε χώρο στο διαμέρισμα OPL και φτιάξτε την ξανά.
+  MODE8: Λειτουργία 8
+  HINT_MODE8: Αργή ανάγνωση -- ακριβής ανάγνωση με ταχύτητα CD (~900KB/s) για παιχνίδια DVD των οποίων ο ήχος χαλάει με τη λειτουργία 1
+  BDMA_ERR_OLD: Ο φάκελος POPS της συσκευής έχει παλιούς οδηγούς BDMA -- αντιγράψτε εκεί τον φάκελο POPS αυτής της έκδοσης.
+  NEUTRINO_VMC_FRAG_BUDGET_CONTINUE: Παιχνίδι και VMC χρησιμοποιούν %d/%d τμήματα, πάνω από το όριο του Neutrino. Χωρίς VMC %s, με την κανονική κάρτα στην υποδοχή %d;
+  VMC_REBUILD: Ανακατασκευή
+  HINT_VMC_REBUILD: Αντιγράφει αυτή την κάρτα σε ένα συνεχές αρχείο που μπορεί να χρησιμοποιήσει ο εγγενής πυρήνας. Όσο τρέχει, χρειάζεται χώρο για ένα αντίγραφο.
+  VMC_FILE_NEEDS_REBUILD: Πολύ κατακερματισμένη για τον εγγενή πυρήνα
+  VMC_REBUILD_CONFIRM: Ανακατασκευή αυτής της VMC; Οι αποθηκεύσεις αντιγράφονται σε νέο ενιαίο αρχείο και ελέγχονται byte προς byte πριν αντικαταστήσει την κάρτα. Δεν δημιουργείται αντίγραφο ασφαλείας.
+  VMC_REBUILD_DONE: Η VMC ανακατασκευάστηκε σε ένα κομμάτι.
+  VMC_REBUILD_NO_ROOM: Δεν υπάρχει αρκετός συνεχής ελεύθερος χώρος για την ανακατασκευή αυτής της VMC. Τίποτα δεν άλλαξε. Ελευθερώστε χώρο στη συσκευή και δοκιμάστε ξανά.
+  VMC_REBUILD_FAILED: Η VMC δεν ανακατασκευάστηκε. Τίποτα δεν άλλαξε.
+  VMC_REBUILD_ABORTED: Η ανακατασκευή ακυρώθηκε. Τίποτα δεν άλλαξε.
+  VMC_REBUILD_STUCK: Η VMC αντιγράφηκε αλλά δεν μπήκε στη θέση της. Οι αποθηκεύσεις σας είναι στο αρχείο .new στον φάκελο VMC -- αν η κάρτα δεν επανέλθει, μετονομάστε το σε .bin σε υπολογιστή.
+  VMC_REBUILD_UNSYNCED: Η VMC ανακατασκευάστηκε, αλλά ο HDD δεν επιβεβαίωσε ότι η αλλαγή αποθηκεύτηκε. Ελέγξτε τις αποθηκεύσεις της κάρτας πριν βασιστείτε σε αυτή.
+  EMBER_SELECT_DISC: Επιλέξτε δίσκο εκκίνησης
+  EMBER_DISC_ENTRY: 'Δίσκος %d: %s'
+  EMBER_DISCS_INVALID: Δεν ήταν δυνατή η ανάγνωση του discs.txt. Ένα όνομα αρχείου CUE ανά γραμμή (έως 16), με όλους τους δίσκους στον φάκελο του παιχνιδιού.
+  EMBER_DISC_ARGS_TOO_LONG: Το όρισμα εκκίνησης του επιλεγμένου δίσκου είναι πολύ μεγάλο. Συντομεύστε τον φάκελο του παιχνιδιού ή το όνομα του CUE.
+  VMC_SAVES: Αποθηκεύσεις
+  HINT_VMC_SAVES: Οι αποθηκεύσεις αυτής της κάρτας. Αντιγράψτε τις σε φάκελο του δίσκου, αντιγράψτε αποθηκεύσεις πίσω ή διαγράψτε μία.
+  VMC_ON_CARD: Στην κάρτα
+  HINT_VMC_ON_CARD: Επιλέξτε αποθήκευση στην κάρτα με Αριστερά και Δεξιά, μετά Αντιγραφή έξω ή Διαγραφή.
+  VMC_FREE: Ελεύθερα
+  VMC_IN_FOLDER: Στον φάκελο
+  HINT_VMC_IN_FOLDER: Επιλέξτε φάκελο αποθήκευσης ή αρχείο .psu με Αριστερά και Δεξιά, μετά Αντιγραφή μέσα.
+  VMC_FOLDER: Φάκελος
+  VMC_EXPORT: Αντιγραφή έξω
+  HINT_VMC_EXPORT: Αντιγράφει την επιλεγμένη αποθήκευση στον φάκελο, ως δικό της φάκελο αποθήκευσης. Η κάρτα δεν αλλάζει.
+  VMC_IMPORT: Αντιγραφή μέσα
+  HINT_VMC_IMPORT: Αντιγράφει τον επιλεγμένο φάκελο αποθήκευσης ή αρχείο .psu στην κάρτα.
+  HINT_VMC_SAVE_DELETE: Διαγράφει την επιλεγμένη αποθήκευση από την κάρτα.
+  VMC_SAVE_EXPORTED: Το %s αντιγράφηκε στο %s.
+  VMC_SAVE_IMPORTED: Το %s αντιγράφηκε στην κάρτα.
+  VMC_SAVE_DELETE_CONFIRM: Διαγραφή του %s από αυτή την κάρτα; Δεν αναιρείται.
+  VMC_SAVES_ERR_NOT_CARD: Αυτό το αρχείο δεν είναι εικόνα κάρτας μνήμης PS2 που μπορεί να διαβαστεί.
+  VMC_SAVES_ERR_READ_ONLY: Αυτή η εικόνα κάρτας έχει δεδομένα ECC (κάρτα PCSX2). Οι αποθηκεύσεις της αντιγράφονται έξω, αλλά δεν αλλάζει εδώ.
+  VMC_SAVES_ERR_NO_ROOM: Δεν υπάρχει αρκετός ελεύθερος χώρος στην κάρτα για αυτή την αποθήκευση.
+  VMC_SAVES_ERR_EXISTS: Υπάρχει ήδη αποθήκευση με αυτό το όνομα.
+  VMC_SAVES_ERR_TOO_BIG: Αυτή η αποθήκευση είναι πολύ μεγάλη για κάρτα μνήμης, έχει πάνω από 64 αρχεία ή όνομα πάνω από 32 χαρακτήρες.
+  VMC_SAVES_ERR_WRITE: Η αποθήκευση δεν γράφτηκε. Είναι ο δίσκος γεμάτος ή προστατευμένος από εγγραφή;
+  VMC_SAVES_ERR_READ: Η εικόνα της κάρτας δεν διαβάστηκε ή οι πίνακές της είναι κατεστραμμένοι.
+  FONT_SIZE: Μέγεθος γραμματοσειράς
+  HINT_FONT_SIZE: Μέγεθος του κανονικού κειμένου του μενού. Γραμματοσειρές θέματος με άλλο μέγεθος κρατούν το αρχικό τους.
+  GLYPH_SET: Σύμβολα κουμπιών
+  HINT_GLYPH_SET: Οι εικόνες κουμπιών στις υποδείξεις. Θέμα χρησιμοποιεί του θέματος (ή το κλειδί glyph_set του)· τα άλλα τις αντικαθιστούν σε κάθε θέμα.
+  GLYPHS_BUILTIN: Ενσωματωμένα
+  GLYPHS_STANDARD: Τυπικά
+  GLYPHS_WHITE: Λευκά
+  RA_BADGE_POS: Σήμα RA στη λίστα παιχνιδιών
+  RA_BADGE_PREFIX: Πρόθεμα
+  RA_BADGE_SUFFIX: Επίθεμα
+  HINT_RA_BADGE_SUFFIX: Το Πρόθεμα βάζει "RA " πριν από το όνομα. Το Επίθεμα βάζει " [RA]" μετά. Και τα δύο κρατούν την αλφαβητική σειρά.
+  HINT_SMB_PORT: 'Η θύρα SMB του υπολογιστή. Windows, Samba και NAS χρησιμοποιούν 445. PS2 Servers: η θύρα που δείχνει η κάρτα του. Επιλέξτε τη και πατήστε Τρίγωνο για να πληκτρολογήσετε τον αριθμό.'
+  NEUTRINO_DVR_BACKEND_OVERRIDE: Η εκκίνηση από DVR επιλέγει μόνη της backend. Αφαιρέστε τα -bsd= και -bsdfs= από τα γενικά και ανά παιχνίδι ορίσματα του Neutrino.
+  RA_NEUTRINO_HDL_UNTRACKED: Το Neutrino δεν καταγράφει επιτεύγματα για παιχνίδια HDD (HD Loader). Εκκίνηση χωρίς επιτεύγματα. Ο πυρήνας OPL τα καταγράφει.
+  MMCE_GAMEID_CARD_WAIT: Το MMCE ετοιμάζει την κάρτα μνήμης αυτού του παιχνιδιού (%d s). Το παιχνίδι ξεκινά όταν τελειώσει· το START το ξεκινά τώρα.
+  POPS_FILES_MISSING: 'Το POPSTARTER χρειάζεται τα αρχεία POPS της Sony και λείπουν αυτά: %s (στο %s%s). Χωρίς αυτά το παιχνίδι δείχνει μαύρη οθόνη. Εκκίνηση παρ'' όλα αυτά;'
+  SORT_AZ: Α έως Ω
+  SORT_LAST_PLAYED: Παίχτηκε τελευταία
+  VIEW_RECENT: Εμφάνιση πρόσφατων
+  RANDOM_GAME: Τυχαίο παιχνίδι
+  RANDOM_GAME_NONE: Δεν υπάρχουν παιχνίδια σε αυτή τη σελίδα για επιλογή.
+  ALL_GAMES: Όλα τα παιχνίδια
+  ALL_GAMES_LIST: Λίστα όλων των παιχνιδιών
+  HINT_ALL_GAMES: Μία σελίδα δείχνει τα παιχνίδια κάθε ενεργής συσκευής, PS2, PS1 και εφαρμογές μαζί. Οι καρτέλες συσκευών αποσύρονται όταν τα παιχνίδια τους είναι εκεί. Παιχνίδι σε δύο συσκευές δείχνει το όνομα της καθεμιάς. Το L3 εναλλάσσει Όλα, PS2, PS1, Εφαρμογές, Αγαπημένα και Πρόσφατα.
+  VIEW_ALL_GAMES: Εμφάνιση όλων των παιχνιδιών
+  VIEW_FAVORITES: Εμφάνιση αγαπημένων
+  HIDE_GAME: Απόκρυψη παιχνιδιού
+  UNHIDE_GAME: Εμφάνιση παιχνιδιού ξανά
+  HIDE_GAME_CONFIRM: Απόκρυψη του %s; Φεύγει από κάθε λίστα, και από Όλα τα παιχνίδια και Αγαπημένα. Ρυθμίσεις > Βιβλιοθήκη > Λίστες > Εμφάνιση κρυφών παιχνιδιών το ξαναδείχνει.
+  GAME_HIDDEN: 'Κρυφό: %s'
+  GAME_UNHIDDEN: 'Εμφανίζεται ξανά: %s'
+  HIDDEN_SAVE_FAILED: Η λίστα κρυφών δεν γράφτηκε στη συσκευή του παιχνιδιού. Είναι προστατευμένη από εγγραφή;
+  HIDDEN_NO_LIST: Αυτή η συσκευή δεν μπορεί να κρατήσει λίστα κρυφών.
+  SHOW_HIDDEN_GAMES: Εμφάνιση κρυφών παιχνιδιών
+  HINT_SHOW_HIDDEN_GAMES: Δείχνει τα παιχνίδια που κρύφτηκαν με Απόκρυψη παιχνιδιού, ώστε να εμφανιστεί ξανά κάποιο από το μενού του. Κάθε συσκευή κρατά το δικό της hidden.txt.
+  DELETE_GAME_PLAN: 'Διαγραφή του %s; Φεύγουν: %d αρχεία παιχνιδιού, %d αρχεία ρυθμίσεων, %d εικόνες και %d αρχεία cheat. Μένουν: οι αποθηκεύσεις VMC του.'
+  DELETE_GAME_SHARED: Υπάρχει άλλο αντίγραφο αυτού του παιχνιδιού στη συσκευή, οπότε οι ρυθμίσεις, οι εικόνες και τα cheat του μένουν.
+  DELETE_GAME_LAST_CHECK: 'Τελευταίος έλεγχος: το %s διαγράφεται οριστικά και δεν επανέρχεται. Διαγραφή;'
+  GAME_DELETED: 'Διαγράφηκε: %s'
+  GAME_DELETED_PARTLY: 'Το %s διαγράφηκε, αλλά κάποια αρχεία του δεν αφαιρέθηκαν.'
+  GAME_DELETE_FAILED: Το %s δεν διαγράφηκε. Είναι η συσκευή προστατευμένη από εγγραφή;
+  POPS_COPY_OFFER: Τα αρχεία POPS της Sony είναι στο %s. Αντιγραφή του %s στο %s%s και εκκίνηση;
+  POPS_COPYING: Αντιγραφή %s...
+  POPS_COPY_FAILED: Το %s δεν αντιγράφηκε στο %s%s. Είναι ο δίσκος γεμάτος ή προστατευμένος από εγγραφή;
+  DRIVE_STATUS: Κατάσταση δίσκων
+  DRIVE_STATUS_SCANNING: Έλεγχος των δίσκων...
+  DRIVE_STATUS_SPACE: '%s ελεύθερα από %s (%s, %s συμπλέγματα)'
+  DRIVE_STATUS_EXFAT_HDD: εσωτερικός HDD (exFAT)
+  DRIVE_STATUS_UNKNOWN: δίσκος άγνωστου τύπου
+  DRIVE_STATUS_HDD: 'Εσωτερικός HDD (APA): %s ελεύθερα από %s'
+  DRIVE_STATUS_MC: 'Κάρτα μνήμης %d: %d KB ελεύθερα'
+  DRIVE_STATUS_NONE: Δεν έχει ξεκινήσει ακόμα κανένας δίσκος. Ξεκινήστε έναν από τη σελίδα του ή ορίστε τον σε Αυτόματο στις Ρυθμίσεις.
+  DRIVE_STATUS_SETTINGS: 'Ρυθμίσεις: %s'
+  SAVE_DIAGNOSTICS: Αποθήκευση διαγνωστικών
+  HINT_SAVE_DIAGNOSTICS: Γράφει στο DIAG.TXT στον φάκελο ρυθμίσεων ό,τι κατέγραψε το RiptOPL για χειριστήρια, δίσκους, κάρτες MMCE και τις τελευταίες εκκινήσεις. Στείλτε το με την αναφορά σφάλματος.
+  DIAG_SAVED: Τα διαγνωστικά είναι στο %s.
+  DIAG_SAVE_FAILED: Τα διαγνωστικά δεν γράφτηκαν στο %s. Είναι η συσκευή προστατευμένη από εγγραφή;
+  ERR_VMC_FRAGMENTS_CONTINUE: Η VMC %s είναι σε %d τμήματα. Συνέχεια με την κάρτα μνήμης στην υποδοχή %d;
+  VMC_DEFRAGMENT_HINT: Κρατήστε αντίγραφο της VMC σε υπολογιστή, αφαιρέστε τη από τη συσκευή και αντιγράψτε τη πίσω. Αν είναι ακόμα κατακερματισμένη, ελευθερώστε χώρο και ξαναδοκιμάστε. Μη διαγράφετε ποτέ το μόνο σας αντίγραφο.
+  IGR_MENU: Μενού μέσα στο παιχνίδι (Beta)
+  HINT_IGR_MENU: 'Ο συνδυασμός IGR παγώνει το παιχνίδι κάτω από μενού: Συνέχεια, Cheat, Έξοδος από το παιχνίδι, Απενεργοποίηση. Μόνο παιχνίδια πυρήνα OPL σε πραγματικό PS2· όπου δεν μπορεί να σχεδιάσει, ο συνδυασμός βγαίνει από το παιχνίδι όπως πριν.'
+  IGR_ALT_COMBO: Συνδυασμός IGR
+  HINT_IGR_ALT_COMBO: 'Τα κουμπιά για έξοδο από παιχνίδι (παιχνίδια πυρήνα OPL + Neutrino RA). Πατήστε για να καταγράψετε δικό σας: κρατήστε τουλάχιστον 3 κουμπιά για 3 δευτερόλεπτα. Με δικό σας συνδυασμό οι συνηθισμένοι μένουν στο παιχνίδι, και μόνο ο Συνδυασμός απενεργοποίησης IGR (αν οριστεί) ή το κουμπί τροφοδοσίας σβήνει την κονσόλα.'
+  IGR_POWER_COMBO: Συνδυασμός απενεργοποίησης IGR
+  HINT_IGR_POWER_COMBO: 'Ανενεργό από προεπιλογή. Πατήστε για να καταγράψετε κουμπιά που σβήνουν την κονσόλα μέσα από παιχνίδι (παιχνίδια πυρήνα OPL + Neutrino RA): κρατήστε τουλάχιστον 3 κουμπιά για 3 δευτερόλεπτα. Πρέπει να διαφέρει από τον Συνδυασμό IGR.'
+  IGR_POWER_COMBO_RECORD: Κρατήστε τα κουμπιά του συνδυασμού απενεργοποίησης (τουλάχιστον 3) για 3 δευτερόλεπτα. Κρατήστε μόνο Τρίγωνο 5 δευτερόλεπτα για να τον απενεργοποιήσετε. Κρατήστε μόνο Κύκλο 5 δευτερόλεπτα για ακύρωση.
+  IGR_COMBO_TAKEN: Ο Συνδυασμός IGR και ο Συνδυασμός απενεργοποίησης IGR πρέπει να χρησιμοποιούν διαφορετικά κουμπιά. Τίποτα δεν άλλαξε.
+  IGR_COMBO_RECORD: Κρατήστε τα κουμπιά του συνδυασμού IGR (τουλάχιστον 3) για 3 δευτερόλεπτα. Κρατήστε μόνο Τρίγωνο 5 δευτερόλεπτα για επιστροφή στον συνηθισμένο (L1+L2+R1+R2+Start+Select). Κρατήστε μόνο Κύκλο 5 δευτερόλεπτα για ακύρωση.
+  IGR_COMBO_USE_DEFAULT: Επιστροφή στον συνηθισμένο
+  IGR_COMBO_TURN_OFF: Απενεργοποίηση
+  GRID_LAYOUT: Διάταξη πλέγματος
+  HINT_GRID_LAYOUT: 'Εξώφυλλα ανά σελίδα στην προβολή Πλέγμα: του θέματος ή προκαθορισμένη. Εικόνα 16:9 χωράει περισσότερες στήλες, και κάθε προκαθορισμένη δείχνει το σχήμα της στην τρέχουσα εικόνα. Το Πλέγμα (7x2) κρατά το δικό του σχήμα.'
+  GRID_COMPACT: Συμπαγής
+  LIBRARY: Βιβλιοθήκη
+  LIBRARY_PAGES: Σελίδες
+  HINT_LIBRARY: "Οι Σελίδες δίνουν σε κάθε συσκευή δική της καρτέλα. Η Λίστα όλων των παιχνιδιών βάζει τα παιχνίδια κάθε ενεργής συσκευής, PS2, PS1 και εφαρμογές, σε μία σελίδα."
+  VMC_EXPORT_PSU: Αντιγραφή έξω ως PSU
+  HINT_VMC_EXPORT_PSU: Αντιγράφει την επιλεγμένη αποθήκευση στον φάκελο ως ένα αρχείο .psu, το αρχείο αποθήκευσης που χρησιμοποιούν τα uLaunchELF, EMS και Apollo. Η κάρτα δεν αλλάζει.
+  VMC_SAVES_ERR_PSU: Αυτό το αρχείο .psu είναι κομμένο ή δεν είναι αποθήκευση PS2.
+  FILE_MANAGER: Διαχείριση αρχείων
+  FM_DRIVES: Δίσκοι
+  FM_UP: .. (έναν φάκελο πάνω)
+  FM_PAGE: Σελίδα %d από %d, %d στοιχεία
+  FM_EMPTY: Αυτός ο φάκελος είναι κενός.
+  FM_CANT_OPEN: Το %s δεν άνοιξε.
+  FM_CLIP_COPY: 'Πρόχειρο: %d για αντιγραφή'
+  FM_CLIP_CUT: 'Πρόχειρο: %d για μετακίνηση'
+  FM_MARKED: '%d σημειωμένα'
+  FM_PASTE: Επικόλληση εδώ
+  FM_NEW_FOLDER: Νέος φάκελος
+  FM_OPEN: Άνοιγμα
+  FM_COPY: Αντιγραφή
+  FM_CUT: Αποκοπή
+  FM_MARK: Σημείωση
+  FM_UNMARK: Αποσημείωση
+  FM_PASTE_PSU: Επικόλληση ως PSU
+  FM_NO_SAVES: Τίποτα στο πρόχειρο δεν είναι φάκελος αποθήκευσης (φάκελος με icon.sys).
+  FM_UNPACK_PSU: Αποσυμπίεση PSU εδώ
+  HINT_FM_ROW: Το Χ ανοίγει φάκελο ή δείχνει τι γίνεται με ένα αρχείο. Το Τετράγωνο το σημειώνει. Το Τρίγωνο δείχνει τι γίνεται με αυτό. L1/R1 αλλάζουν σελίδα, ο Κύκλος ανεβαίνει έναν φάκελο.
+  HINT_FM_PASTE: 'Αντιγράφει ή μετακινεί ό,τι είναι στο πρόχειρο σε αυτόν τον φάκελο. Όνομα που υπάρχει ήδη δεν αντικαθίσταται ποτέ: παραλείπεται και αναφέρεται. Φάκελος αποθήκευσης που επικολλάται σε κάρτα μνήμης μπαίνει στη ρίζα της κάρτας, και ένα .psu αποσυμπιέζεται στην αποθήκευσή του.'
+  HINT_FM_NEW_FOLDER: Φτιάχνει εδώ φάκελο με όνομα που πληκτρολογείτε.
+  HINT_FM_COPY: Βάζει στο πρόχειρο τα σημειωμένα στοιχεία, ή αυτό αν δεν υπάρχουν σημειωμένα. Η Επικόλληση εδώ τα αντιγράφει.
+  HINT_FM_CUT: Βάζει στο πρόχειρο τα σημειωμένα στοιχεία, ή αυτό αν δεν υπάρχουν σημειωμένα. Η Επικόλληση εδώ τα μετακινεί· καθένα φεύγει από την παλιά θέση μόνο όταν είναι ολόκληρο στη νέα.
+  HINT_FM_RENAME: Δίνει νέο όνομα σε αυτό το στοιχείο, πληκτρολογημένο στο πληκτρολόγιο.
+  HINT_FM_DELETE: Διαγράφει τα σημειωμένα στοιχεία, ή αυτό αν δεν υπάρχουν σημειωμένα, τους φακέλους με όλο το περιεχόμενο. Ερωτάστε πρώτα.
+  HINT_FM_PASTE_PSU: 'Φτιάχνει εδώ ένα αρχείο .psu από κάθε φάκελο αποθήκευσης στο πρόχειρο (φάκελο με icon.sys): το αρχείο αποθήκευσης των uLaunchELF, EMS και Apollo. Οι ίδιες οι αποθηκεύσεις δεν αλλάζουν.'
+  HINT_FM_UNPACK_PSU: Αποσυμπιέζει αυτό το .psu στον φάκελο αποθήκευσής του εδώ. Σε κάρτα μνήμης η αποθήκευση μπαίνει στη ρίζα της κάρτας, όπου την ψάχνουν τα παιχνίδια.
+  HINT_FM_OPEN: Ανοίγει αυτόν τον φάκελο.
+  HINT_FM_RUN: Ξεκινά αυτό το ELF, όπως ξεκινά μια εφαρμογή από τη σελίδα Εφαρμογές.
+  HINT_FM_MARK: Σημειώνει αυτό το στοιχείο, ώστε Αντιγραφή, Αποκοπή και Διαγραφή να ενεργούν σε κάθε σημειωμένο. Το Τετράγωνο σε μια γραμμή κάνει το ίδιο.
+  FM_DELETE_CONFIRM: Διαγραφή του %s; Δεν αναιρείται.
+  FM_DELETE_MARKED_CONFIRM: Διαγραφή των %d σημειωμένων στοιχείων; Δεν αναιρείται.
+  FM_WORKING: Αντιγραφή %s... %d%%
+  FM_DELETING: Διαγραφή %s...
+  FM_FAILED: '%s: %s'
+  FM_ERR_EXISTS: Υπάρχει ήδη κάτι με αυτό το όνομα.
+  FM_ERR_INSIDE: Ένας φάκελος δεν μπορεί να μπει μέσα στον εαυτό του.
+  FM_ERR_NAME: Αυτό το όνομα δεν μπορεί να χρησιμοποιηθεί εδώ.
+  FM_ERR_READ: Δεν διαβάστηκε.
+  FM_ERR_WRITE: Δεν γράφτηκε. Είναι ο δίσκος γεμάτος ή προστατευμένος από εγγραφή;
+  FM_ERR_DELETE: Δεν αφαιρέθηκε.
+  FM_ERR_DEEP: Οι φάκελοί του πάνε πολύ βαθιά.
+  FM_ERR_MEMORY: Δεν υπάρχει αρκετή μνήμη.
+  FM_READ_ONLY: Ενεργοποιήστε τις Λειτουργίες εγγραφής στις Ρυθμίσεις για να αλλάζετε αρχεία.
+  FM_RUN_HDD: Ένα ELF στον εσωτερικό HDD ξεκινά από τη σελίδα Εφαρμογές.
+  ALT_BACKGROUND: Εναλλακτικό φόντο
+  HINT_ALT_BACKGROUND: Δείχνει το εναλλακτικό φόντο του θέματος (alt= στο conf_theme.cfg του) αντί για το προεπιλεγμένο. Θέματα χωρίς τέτοιο δεν αλλάζουν.
+  VMC_KIND_SERIES: 'Κάρτα σειράς: τα παιχνίδια αυτής της σειράς χρησιμοποιούν αυτό το όνομα από προεπιλογή, οπότε οι αποθηκεύσεις της μπορούν να περνούν μεταξύ τους.'
+  VMC_KIND_GAME: 'Κάρτα παιχνιδιού: πήρε το όνομα από το ID αυτού του παιχνιδιού.'
+  VMC_KIND_GENERIC: 'Γενική κάρτα: κοινή για κάθε παιχνίδι ορισμένο στην ίδια γενική κάρτα.'
+  NEUTRINO_SMB_UNSUPPORTED: Αυτό το Neutrino δεν υποστηρίζει SMB -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_SMB_PORT: Το Neutrino φτάνει στο SMB μόνο στη θύρα 445 -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_SMB_DIALECT: Αυτός ο διακομιστής δεν προσφέρει SMB 3.0, που χρειάζεται το Neutrino -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_SMB_VMC: Το Neutrino δεν μπορεί να γράψει VMC στον κοινόχρηστο φάκελο SMB -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_SMB_LIMITS: Αυτές οι ρυθμίσεις SMB ξεπερνούν τα όρια του Neutrino -- εκκίνηση με τον πυρήνα OPL.
+  MENU_ROW_CHANGED: Η λίστα παιχνιδιών άλλαξε όσο ήταν ανοιχτό αυτό, οπότε δεν έγινε τίποτα. Δοκιμάστε ξανά.
+  BOOT_THEME_WAIT: Αναμονή θέματος στην εκκίνηση
+  HINT_BOOT_THEME_WAIT: 'Δευτερόλεπτα που η οθόνη εκκίνησης περιμένει το αποθηκευμένο θέμα όσο ξεκινά ο δίσκος του. 0 = Ανενεργό: το μενού ανοίγει αμέσως και το θέμα εμφανίζεται μόλις βρεθεί.'
+  PS1_DUPLICATES: Διπλότυπα PS1
+  HINT_PS1_DUPLICATES: 'Παιχνίδι PS1 που είναι και VCD του POPSTARTER και εικόνα Ember. Και τα δύο: δύο γραμμές. Ember: μόνο του Ember. POPSTARTER: μόνο το VCD. Ίδιος τίτλος, χωρίς διάκριση πεζών-κεφαλαίων και ID δίσκου στην αρχή, είναι το ίδιο παιχνίδι. Μόνο εμφάνιση.'
+  PS1_DUPLICATES_BOTH: Και τα δύο
+  LIST_CFG_TEXT: Τίτλος και περιγραφή λίστας
+  HINT_LIST_CFG_TEXT: 'Ο Τίτλος και η Περιγραφή από το CFG του παιχνιδιού που δείχνει ένα θέμα δίπλα στη λίστα. Θέμα: όπως τα ορίζει το θέμα. Ενεργό: εμφανίζονται ακόμα κι αν το θέμα τα κλείνει. Ανενεργό: κρυφά. Η σελίδα πληροφοριών τα δείχνει έτσι κι αλλιώς.'
+  APP_HANDOFF_PATH: Διαδρομή που δίνεται στην εφαρμογή
+  HINT_APP_HANDOFF_PATH: 'Παλιά: οι εφαρμογές BDM παίρνουν massN:/...· οι άλλες συσκευές κρατούν τις κανονικές διαδρομές τους. Τυποποιημένη: οι υποστηριζόμενες εφαρμογές BDM παίρνουν usbN:/..., ataN:/..., ilinkN:/... ή mx4sioN:/... όταν αναγνωρίζεται η συσκευή, αλλιώς massN:. Αλλάζει μόνο η διαδρομή προς την εφαρμογή· η φόρτωση ELF μένει ίδια. Cfg ανά εφαρμογή: HANDOFFPATH=LEGACY ή TYPED.'
+  APP_HANDOFF_LEGACY: Παλιά (mass)
+  APP_HANDOFF_TYPED: Τυποποιημένη (usb0:, ata0:)
+  CONSOLE_ILINK_ID: ID i.LINK κονσόλας
+  HINT_CONSOLE_ILINK_ID: Μόνο εγγενής πυρήνας OPL· το Neutrino το αγνοεί. Δώστε 16 δεκαεξαδικά ψηφία με σειρά byte. Κενό ή όλο μηδενικά χρησιμοποιεί το ID αυτής της κονσόλας. Δεν αλλάζει το υλικό αποθήκευσης i.LINK.
+  INVALID_CONSOLE_ILINK_ID: Το ID i.LINK κονσόλας πρέπει να είναι κενό ή ακριβώς 16 δεκαεξαδικά ψηφία (0-9, A-F). Οι ρυθμίσεις δεν αποθηκεύτηκαν.
+  LAUNCH_CONSOLE_ILINK_ID_FALLBACK: Το αποθηκευμένο ID i.LINK κονσόλας δεν είναι έγκυρο και αγνοήθηκε. Το παιχνίδι θα χρησιμοποιήσει το πραγματικό ID της κονσόλας.
+  NETWORK_SMB2_FALLBACK: '%d: Ο οδηγός SMB2 δεν φορτώθηκε. Περιήγηση με SMBv1 μέχρι την επόμενη εκκίνηση.'
+  NETCFG_PROTOCOL: Πρωτόκολλο
+  NETCFG_ACCESS: Πρόσβαση
+  NETCFG_SMB_VERSION: Έκδοση SMB
+  BDM_DEVICES_START_MODE: Λειτουργία εκκίνησης συσκευών BDM
+  SOURCE_BDM_HDD: '      Εσωτερικός HDD (exFAT)'
+  SOURCE_USB: '      USB'
+  SOURCE_MX4SIO: '      MX4SIO'
+  SOURCE_PCCF: '      PC CARD CF (πειραματικό)'
+  SOURCE_DVR: '      DESR DVR (πειραματικό)'
+  SOURCE_ILINK: '      iLink'
+  NET_CONNECTIVITY: Συνδεσιμότητα δικτύου
+  SOURCE_NET_PROTOCOL: '      Πρωτόκολλο'
+  APPS_START_MODE: Λειτουργία εκκίνησης σελίδας εφαρμογών
+  FAV_START_MODE: Λειτουργία εκκίνησης σελίδας αγαπημένων
+  VCD_LIST_SETTINGS: Ρυθμίσεις λίστας παιχνιδιών VCD
+  MMCE_SEND_GAMEID: Αποστολή GameID στην εκκίνηση
+  DISCART: Εικόνα δίσκου
+  BGART: Εικόνα φόντου
+  ART_DELAY: Καθυστέρηση εικόνων
+  APPLYGAMEID_BARCODE: Εμφάνιση barcode GameID (Pixel FX)
+  NEUTRINO_ADV_ARGS: Προχωρημένα ορίσματα Neutrino
+  ADV_HDD_SPINDOWN: Παύση περιστροφής HDD
+  ADV_BDM_CACHE: '      USB, MX4SIO, iLink, UDPBD'
+  SEL_COLORED: 'Επιλογή: χρωματισμένη'
+  HINT_SEL_COLORED: Σχεδιάζει την επιλεγμένη γραμμή με το Χρώμα επιλογής. Το Ανενεργό τη σχεδιάζει με το ίδιο χρώμα με τις άλλες.
+  SEL_CURSOR: 'Επιλογή: δρομέας'
+  HINT_SEL_CURSOR: Σχεδιάζει τη μικρή μπάρα στην αριστερή άκρη της επιλεγμένης γραμμής. Θέματα που υπογραμμίζουν τη γραμμή δεν έχουν δρομέα.
+  SEL_HIGHLIGHT: 'Επιλογή: επισήμανση'
+  HINT_SEL_HIGHLIGHT: Σχεδιάζει τη μπάρα πίσω από την επιλεγμένη γραμμή, ή τη γραμμή από κάτω σε θέματα που τη χρησιμοποιούν.
+  SHOW_LEGEND: Εμφάνιση υπομνήματος
+  HINT_SHOW_LEGEND: Δείχνει το υπόμνημα κουμπιών στο κάτω μέρος του μενού και της σελίδας πληροφοριών. Το Ανενεργό το κρύβει σε κάθε θέμα· τα κουμπιά λειτουργούν κανονικά.
+  WALLPAPER: Ταπετσαρία χρήστη
+  HINT_WALLPAPER: Σχεδιάζει το wallpaper.png από τον φάκελο ρυθμίσεων πίσω από τις σελίδες του μενού, σε κάθε θέμα. Έως 512x512, παλέτα 8-bit (256 χρώματα).
+  AMBIENT_EFFECTS: Εφέ περιβάλλοντος
+  HINT_AMBIENT_EFFECTS: Δείχνει την αδιάκοπη σκηνή κρυστάλλινου φωτός, και μια σύντομη σύγκλιση στην εκκίνηση. Το Ανενεργό κρατά στατικά φόντα και το αρχικό σβήσιμο εκκίνησης.
+  WALLPAPER_MISSING: 'Ταπετσαρία χρήστη: δεν υπάρχει wallpaper.png στον φάκελο ρυθμίσεων. Εμφανίζεται το φόντο του θέματος.'
+  WALLPAPER_REJECTED: 'Ταπετσαρία χρήστη: το wallpaper.png πρέπει να είναι έως 512x512 με παλέτα 8-bit (256 χρώματα). Εμφανίζεται το φόντο του θέματος.'
+  POPSTARTER_SMB_V1: Το POPSTARTER συνδέεται με SMBv1 για αυτό το παιχνίδι. Ο διακομιστής στις Ρυθμίσεις δικτύου του POPSTARTER πρέπει να δέχεται SMBv1.
+  EXIT_MENU: Έξοδος σε
+  HINT_EXIT_MENU: 'Περιηγητής PS2: ανοίγει τον Περιηγητή, κρατώντας το πρόγραμμα μενού της κάρτας (FMCB, OSDMenu) όποτε το επιτρέπει. OSDSYS (χωρίς ενημέρωση): το μενού της κονσόλας χωρίς το πρόγραμμα μενού της κάρτας. OSDSYS (με ενημέρωση): η κανονική έξοδος της κονσόλας. Επιλογές BOOT: εκτελούν το αναφερόμενο ELF από mc0:/BOOT, μετά από mc1:/BOOT αν χρειαστεί.'
+  EXIT_MENU_CONSOLE: OSDSYS (με ενημέρωση)
+  EXIT_MENU_BROWSER: Περιηγητής PS2
+  EXIT_MENU_OSDSYS_SKIPMC: OSDSYS (χωρίς ενημέρωση)
+  CONFIRMATION_EXIT_APP: Έξοδος από το RiptOPL;
+  UPDATE_CHECK: Έλεγχος ενημερώσεων
+  UPDATE_CHECKING: Έλεγχος για ενημερώσεις...
+  UPDATE_NEWEST: Έχετε το νεότερο build (%d).
+  UPDATE_AGAIN: Να γίνει ξανά λήψη παρ' όλα αυτά;
+  UPDATE_AVAILABLE: Το build %d είναι διαθέσιμο (έχετε το %d). Λήψη και εγκατάσταση;
+  UPDATE_DOWNLOADING: Λήψη της ενημέρωσης... %d KB
+  UPDATE_DONE: Ενημερώθηκε στο build %d. Ξεκινά την επόμενη φορά που θα ανοίξετε το RiptOPL.
+  UPDATE_ERR_PLACE: Δεν αναγνωρίστηκε το ELF που τρέχει για ασφαλή ενημέρωση. Ξεκινήστε το από κάρτα μνήμης, MMCE, USB/exFAT ή πλήρη διαδρομή διαμερίσματος APA.
+  UPDATE_ERR_UNVERSIONED: Αυτό το build δεν έχει αριθμό για σύγκριση με την έκδοση. Κατεβάστε την έκδοση από το GitHub.
+  UPDATE_ERR_NETBUSY: Το δίκτυο χρησιμοποιείται από UDPBD ή UDPFS. Επιλέξτε SMB, HTTP ή Ανενεργό ως πρωτόκολλο δικτύου, επανεκκινήστε το RiptOPL και δοκιμάστε ξανά.
+  UPDATE_ERR_NETWORK: Δεν υπάρχει δίκτυο. Ελέγξτε το καλώδιο και τις ρυθμίσεις δικτύου.
+  UPDATE_ERR_CLOCK: Ρυθμίστε το ρολόι της κονσόλας από το Ημερομηνία και ώρα στο κύριο μενού. Οι ασφαλείς συνδέσεις το χρειάζονται.
+  UPDATE_ERR_GITHUB: Η ασφαλής σύνδεση με το GitHub απέτυχε (σφάλμα %d).
+  UPDATE_ERR_WRITE: Η ενημέρωση δεν γράφτηκε. Είναι η συσκευή γεμάτη; Το RiptOPL δεν άλλαξε.
+  UPDATE_ERR_VERIFY: Η λήψη δεν ταίριαξε με το checksum της έκδοσης. Το RiptOPL δεν άλλαξε.
+  UPDATE_ERR_SWAP: Το ELF δεν αντικαταστάθηκε. Αν το RiptOPL δεν ξεκινά, αντιγράψτε το ξανά στη συσκευή.
+  UPDATE_ERR_RESTORE: Το ELF δεν αντικαταστάθηκε ούτε επανήλθε. Το παλιό είναι το %s.BAK δίπλα του. Μετονομάστε το πίσω με διαχείριση αρχείων.
+  DATE_TIME: Ημερομηνία και ώρα
+  HINT_DATE_TIME: Ρυθμίζει το ρολόι της κονσόλας, στη ζώνη ώρας που επιλέχθηκε στις Ρυθμίσεις συστήματος της κονσόλας.
+  DATE: Ημερομηνία
+  TIME: Ώρα
+  DATE_TIME_ERROR: Το ρολόι δεν ρυθμίστηκε. Ελέγξτε την ημερομηνία και δοκιμάστε ξανά.
+  DATE_TIME_SYNC: Ρύθμιση από Internet
+  HINT_DATE_TIME_SYNC: Ρυθμίζει το ρολόι της κονσόλας από το Internet. Η γραμμή Ζώνη ώρας ορίζει πώς εμφανίζεται.
+  DATE_TIME_SYNCING: Λήψη ώρας από το Internet...
+  DATE_TIME_SYNCED: Το ρολόι ρυθμίστηκε από το Internet.
+  DATE_TIME_SYNC_ERROR: Κανένας διακομιστής ώρας δεν απάντησε. Ελέγξτε το καλώδιο και τις ρυθμίσεις δικτύου και δοκιμάστε ξανά.
+  CAT_NFS_SERVER: '- Διακομιστής NFS -'
+  NFS_EXPORT: Εξαγωγή NFS
+  HINT_NFS_EXPORT: Η εξαγωγή στον διακομιστή NFS, για παράδειγμα /srv/ps2, ή / για όλο τον διακομιστή. Το RiptOPL μιλά NFS έκδοση 4.0 στη θύρα 2049.
+  NFS_WRITES: Εγγραφές NFS
+  HINT_NFS_WRITES: 'Ανενεργό: το RiptOPL μόνο διαβάζει την εξαγωγή, ό,τι κι αν επιτρέπει ο διακομιστής, κρατά τις ρυθμίσεις παιχνιδιών μαζί με τις δικές του και δεν χρησιμοποιεί VMC εκεί. Ενεργό: μετονομασία, διαγραφή, αποθήκευση και VMC στην εξαγωγή, όπου το επιτρέπει ο διακομιστής.'
+  NFS_ERROR_CONN: '%d: Αδύνατη η σύνδεση με τον διακομιστή NFS. Πρέπει να προσφέρει NFS έκδοση 4.0 στη θύρα 2049.'
+  NFS_ERROR_ACCESS: '%d: Ο διακομιστής NFS αρνήθηκε αυτό το PS2.'
+  NFS_ERROR_EXPORT: '%d: Αδύνατο το άνοιγμα της εξαγωγής NFS. Ελέγξτε την Εξαγωγή NFS και τη διεύθυνση του διακομιστή.'
+  NFS_NEUTRINO_UNSUPPORTED: Αυτό το Neutrino δεν υποστηρίζει NFS -- εκκίνηση με τον πυρήνα OPL.
+  NEUTRINO_NFS_VMC: Το Neutrino δεν μπορεί να γράψει VMC στην εξαγωγή NFS -- εκκίνηση με τον πυρήνα OPL.
+  NFS_LIMITS: Αυτές οι ρυθμίσεις NFS ξεπερνούν τα όρια του Neutrino -- εκκίνηση με τον πυρήνα OPL.
+  NFS_READ_ONLY_VMC: Οι Εγγραφές NFS είναι ανενεργές, οπότε δεν μπορεί να χρησιμοποιηθεί VMC στην εξαγωγή. Το παιχνίδι αποθηκεύει στην πραγματική κάρτα μνήμης.
+  NFS_NO_PS1: Το POPSTARTER δεν μπορεί να ξεκινήσει μέσω NFS. Χρησιμοποιήστε Ember ή SMB για αυτό το παιχνίδι.
+  NFS_EMBER_NO_SAVES: Οι Εγγραφές NFS είναι ανενεργές, οπότε το Ember δεν μπορεί να κρατήσει αποθηκεύσεις κάρτας μνήμης στον φάκελο αυτού του παιχνιδιού.
+  EXIT_MENU_BOOT2: mc?:/BOOT/BOOT2.ELF
+  EXIT_MENU_BOOT: mc?:/BOOT/BOOT.ELF
+  POPSTARTER_MMCE_TWO_CARDS: Το POPStarter χρησιμοποιεί την υποδοχή 1 του MMCE όσο είναι συνδεδεμένη. Αφαιρέστε αυτή την κάρτα για να ξεκινήσετε το παιχνίδι από την υποδοχή 2.
+  L3_VIEW_FILTER: Προβολή/Φίλτρο
+  L3_HOLD_FOR_THEME: Κράτημα για θέμα
+  L3_TAP_FOR_FILTER: Πάτημα για φίλτρο
+  UPDATE_OPEN_CLOCK: Ο Έλεγχος ενημερώσεων χρειάζεται το ρολόι του PS2. Άνοιγμα του Ημερομηνία και ώρα τώρα;
+  UPDATE_ERR_CONNECT: Αδύνατη η σύνδεση με το GitHub (σφάλμα %d). Ελέγξτε το DNS του δικτύου και την πρόσβαση στο Internet.
+  UPDATE_ERR_CERTIFICATE: Αδύνατη η επαλήθευση του πιστοποιητικού του GitHub (σφάλμα %d). Ελέγξτε το Ημερομηνία και ώρα στο κύριο μενού.
+  UPDATE_ERR_RESPONSE: Το GitHub επέστρεψε άχρηστη απάντηση ενημέρωσης (σφάλμα %d).
+  UPDATE_ERR_TIMEOUT: Το αίτημα ενημέρωσης στο GitHub έληξε (σφάλμα %d).
+  THEME_SETTINGS: Ρυθμίσεις θέματος
+  LAYOUT_SETTINGS: Ρυθμίσεις διάταξης
+  HINT_LAYOUT_SETTINGS: Ρύθμιση μεγέθους, κίνησης και σκίασης του Coverflow, ή επιλογή διάταξης Πλέγματος.
+  UPDATE_RELAUNCH: Εκκίνηση τώρα;
+  UPDATE_RELAUNCH_FAILED: Η ενημέρωση εγκαταστάθηκε. Ανοίξτε ξανά το RiptOPL από τον εκκινητή σας.
+  UPDATE_ERR_METADATA: Το ELF εγκαταστάθηκε, αλλά το version.txt δεν γράφτηκε (σφάλμα %d). Έλεγχος ενημερώσεων για να ξαναγίνει μόνο αυτό το αρχείο.
+  UPDATE_METADATA_RETRY: Εγγραφή version.txt...
+  PROJECT_HOME: 'Σελίδα έργου:'
+  TIME_ZONE: Ζώνη ώρας
+  HINT_TIME_ZONE: Η Κονσόλα ακολουθεί τη ζώνη ώρας και τη θερινή ώρα από τις Ρυθμίσεις συστήματος της κονσόλας. Επιλέξτε άλλη για να δείχνει το ρολόι σε εκείνη.
+  TIME_ZONE_CONSOLE: Κονσόλα
+  SUMMER_TIME: Θερινή ώρα
+  HINT_SUMMER_TIME: Προσθέτει μία ώρα στην επιλεγμένη ζώνη ώρας.
+  RA_GAME_OFF: RetroAchievements ανενεργό
+  HINT_RA_GAME_OFF: Εκκίνηση αυτού του παιχνιδιού χωρίς RetroAchievements. Το παιχνίδι ξεκινά όπως με τα RetroAchievements απενεργοποιημένα. Τα άλλα παιχνίδια τα κρατούν.
+  GLC_UDPBD: '      UDPBD'
+  GLC_MMCE: '      MMCE'
+  GLC_NETWORK: '      Δίκτυο (SMB/NFS)'
+  GLC_UDPFS: '      UDPFS'
+  COVER_SHAPE: Σχήμα εξωφύλλου
+  HINT_COVER_SHAPE: 'Το Μικτό σχεδιάζει κάθε εξώφυλλο στο δικό του πλαίσιο. PS2, PS1 ή APP σχεδιάζουν κάθε εξώφυλλο σε εκείνο το πλαίσιο, κομμένο για να χωράει: στο PS2 τα εξώφυλλα PS1 χάνουν τη λωρίδα λογότυπου αριστερά· στο PS1 τα εξώφυλλα PS2 χάνουν τη ζώνη λογότυπου πάνω.'
+  COVER_ART_SOURCE: Εξώφυλλα
+  HINT_COVER_ART_SOURCE: Το Κανονικό χρησιμοποιεί ART/<game ID>_COV. Το PSBBN χρησιμοποιεί τις τετράγωνες εικόνες της PSBBN Art Database στο ART/PSBBN/<game ID>.png, όπως το LUNA, και το Κανονικό εξώφυλλο για παιχνίδι που δεν έχει εκεί. Το Περικοπή κόβει τη λωρίδα λογότυπου από κάθε Κανονικό εξώφυλλο και γεμίζει το πλαίσιο θήκης PS2 με αυτό.
+  APPS_ART_SOURCE: Πηγή εικόνων εφαρμογών
+  HINT_APPS_ART_SOURCE: 'Από πού έρχονται οι εικόνες των APPS. Το Συσκευή εφαρμογής τις διαβάζει από τη συσκευή όπου είναι κάθε εφαρμογή. Κάθε άλλη επιλογή διαβάζει τις εικόνες όλων των εφαρμογών από τον φάκελο ART εκείνης της συσκευής και την ξεκινά την πρώτη φορά που χρειάζονται αν η λειτουργία εκκίνησής της είναι Χειροκίνητη. Μια συσκευή Ανενεργή δεν ξεκινά: χρησιμοποιείται η συσκευή της εφαρμογής.'
+  RA_NETPAD: Δικτυακό χειριστήριο RA (πειραματικό)
+  HINT_RA_NETPAD: 'Κουμπιά από την καρτέλα PAD του xeRAbora: σε αυτό το μενού, και στη θύρα 1 σε παρακολουθούμενα παιχνίδια μετά από 30 δευτερόλεπτα'
+  NETPAD_MODE: Δίκτυο (xeRAbora)
+  UPDATE_INSTALLING: Εγκατάσταση... (%d / %d KB)
+  UPDATE_FINISHING_ELF: Ολοκλήρωση εγγραφής ELF...
+  UPDATE_STALLED_RESTART: Η λήψη της ενημέρωσης έληξε πριν την εγκατάσταση. Επανεκκινήστε το RiptOPL αν η κονσόλα είναι ακόμα απασχολημένη.
+  DATE_TIME_SYNC_DNS: Το PS2 έχει διεύθυνση δικτύου, αλλά δεν βρήκε τους διακομιστές ώρας. Χρειάζεται διαδρομή προς το Internet, όπως καλώδιο στον δρομολογητή ή σε υπολογιστή που μοιράζεται τη σύνδεσή του. Με στατική διεύθυνση, ελέγξτε Πύλη και DNS στις Ρυθμίσεις δικτύου.
+  VCD_NAME_NOT_READABLE: Το POPSTARTER δεν μπορεί να ανοίξει όνομα με αυτούς τους χαρακτήρες. Μετονομάστε το παιχνίδι.
+  COLOR_SCHEME: "Συνδυασμός χρωμάτων"
+  HINT_COLOR_SCHEME: "Ορίζει όλα τα παρακάτω χρώματα μαζί. Το Προσαρμοσμένο κρατά τα δικά σας."
+  COLOR_CUSTOM: "Προσαρμοσμένο"
+  COLOR_RED: "Κόκκινο"
+  COLOR_GREEN: "Πράσινο"
+  COLOR_PURPLE: "Μωβ"
+  COLOR_ORANGE: "Πορτοκαλί"
+  COLOR_TEAL: "Γαλαζοπράσινο"
+  COLOR_PINK: "Ροζ"
+  COLOR_GRAY: "Γκρι"
+  UPDATE_LANGUAGES_ASK: "Να ενημερωθούν και τα αρχεία γλώσσας σας για αυτή την έκδοση;"
+  UPDATE_LANGUAGES_FAILED: "Δεν ήταν δυνατή η λήψη των αρχείων γλώσσας. Δεν άλλαξαν."
+  UPDATE_LANGUAGES_PARTIAL: "Ενημερώθηκαν %d από %d αρχεία γλώσσας. Τα υπόλοιπα δεν γράφτηκαν."
+  NEUTRINO_SMB_PORT_WARN: "Το Neutrino φτάνει στο SMB μόνο από τη θύρα 445. Το Neutrino θα εκκινήσει ούτως ή άλλως· αν δεν βρει τον κοινόχρηστο φάκελο, βάλτε το παιχνίδι στον πυρήνα OPL."
+  NEUTRINO_NET_VMC_WARN: "Το Neutrino δεν μπορεί να γράψει VMC στον φάκελο δικτύου. Εκκίνηση του Neutrino χωρίς VMC; Τα save θα πάνε στην κάρτα μνήμης."
+  UPDATE_LANGUAGES_NONE: "Αυτή η έκδοση δεν έχει κανένα από τα αρχεία γλώσσας σας. Δεν άλλαξαν."
+  NFS_EMBER_EXPORT: "Εξαγωγή Ember"
+  HINT_NFS_EMBER_EXPORT: "Προαιρετικό. Μια εξαγωγή με τον φάκελο EMBER για τα παιχνίδια PS1 του Ember και τον φάκελο ART τους: /export στον ίδιο διακομιστή ή διακομιστής:/export σε άλλον (διεύθυνση IP ή όνομα NetBIOS). Κενό: τα παιχνίδια Ember διαβάζονται από την Εξαγωγή NFS."
+  NEUTRINO_FRAGMAP_FAILED: "Δεν διαβάστηκε πού βρίσκονται τα αρχεία του παιχνιδιού στον δίσκο (σφάλμα %d). Ελέγξτε τον δίσκο στον υπολογιστή· η εκκίνηση ματαιώθηκε."
+  DIAGNOSTICS_DEVICES: "Συσκευές"
+  DIAGNOSTICS_HARDWARE: "Υλικό"
+  DIAGNOSTICS_EMBER: "Προεπιλογές Ember"
+  HINT_DIAGNOSTICS_SECTION: "Επιλέξτε αυτή τη γραμμή και αλλάξτε ενότητα με Αριστερά ή Δεξιά. Επιλέξτε την ξανά για να επιστρέψετε στις άλλες γραμμές."
+  SMB_EMBER_SHARE: "Φάκελος Ember"
+  HINT_SMB_EMBER_SHARE: "Προαιρετικό. Ένας δεύτερος κοινόχρηστος φάκελος στον ίδιο διακομιστή, με τον ίδιο χρήστη και κωδικό, που περιέχει τον φάκελο EMBER για τα παιχνίδια PS1 του Ember και τον φάκελο ART τους. Κενό: τα παιχνίδια Ember διαβάζονται από τον κοινόχρηστο φάκελο."
+  RA_PATCHES: "Διορθώσεις παιχνιδιού"
+  RA_PATCH_NONE: "Το πρόγραμμα στον υπολογιστή δεν έχει διορθώσεις για αυτή την έκδοση του παιχνιδιού."
+  RA_PATCH_LOOKUP_FAILED: "Δεν ήταν δυνατή η αναζήτηση διορθώσεων. Ελέγξτε το είδωλο δίσκου και τη σύνδεση με το xeRAbora."
+  RA_PATCH_UNAVAILABLE: "Οι διορθώσεις θέλουν τοπικό είδωλο PS2 και τον πυρήνα OPL."
+  RA_PATCH_REMOVE: "Ο κατάλογος διορθώσεων δεν είναι διαθέσιμος. Να αφαιρεθούν οι αποθηκευμένες διορθώσεις;"
+  RA_PATCH_SAVED: "Οι διορθώσεις αποθηκεύτηκαν."
+  RA_PATCH_REMOVED: "Οι αποθηκευμένες διορθώσεις αφαιρέθηκαν."
+  RA_PATCH_SAVE_FAILED: "Δεν ήταν δυνατή η ενημέρωση των αποθηκευμένων διορθώσεων."
+  RA_PATCH_IMAGE_CHANGED: "Οι αποθηκευμένες διορθώσεις παραλείφθηκαν. Ελέγξτε την έκδοση του παιχνιδιού στις Διορθώσεις παιχνιδιού."
+  RA_UDPFS_NEUTRINO_BAD_FORMAT: "Το Neutrino δεν εκτελεί αυτή τη μορφή. Επιλέξτε <OPL> ως Loader Core του παιχνιδιού για να παίξετε χωρίς επιτεύγματα."
+  RA_UDPFS_NEUTRINO_NOT_FOUND: "Το ELF του Neutrino δεν βρέθηκε. Εγκαταστήστε τον φάκελο neutrino του πακέτου RA ή επιλέξτε <OPL> για να παίξετε χωρίς επιτεύγματα."
+  ERR_FRAGMENTED_COUNT: "Πολύ κατακερματισμένο για τον πυρήνα OPL (%d τμήματα, όριο %d) -- κάντε ανασυγκρότηση στον υπολογιστή· η εκκίνηση ματαιώθηκε."
+  ERR_GAME_FILE_EMPTY: "Το αρχείο του παιχνιδιού στον δίσκο είναι κενό. Αντιγράψτε το ξανά· η εκκίνηση ματαιώθηκε."
+  MODE9: "Λειτουργία 9"
+  HINT_MODE9: "Καθυστέρηση αναζήτησης -- πριν από ανάγνωση με άλμα περιμένει όσο ένας πραγματικός δίσκος (περίπου 60-400 ms, ανάλογα με την απόσταση), για παιχνίδια που κολλάνε ή χάνουν τον ήχο σε γρήγορες συσκευές. Πάντα ενεργό στο Tales of the Abyss (USA)"
+  UPDATE_ERR_ART_BUSY: "Τα εξώφυλλα φορτώνουν ακόμα. Δοκιμάστε την ενημέρωση όταν τελειώσουν."
+  UPDATE_ERR_IO_QUEUE: "Η ενημέρωση δεν ξεκίνησε επειδή η ουρά I/O είναι απασχολημένη. Δοκιμάστε ξανά."
+  ENABLEPNACH: "Διορθώσεις PCSX2 .pnach"
+  HINT_ENABLEPNACH: "Εφαρμόζει σε αυτό το ELF διορθώσεις PCSX2 .pnach από τον φάκελο PATCHES/, χωρίς mastercode."
+  NEUTRINO_SMB_PORT_CONFIRM: "Το Neutrino συνδέεται στη θύρα 445, όχι στη θύρα SMB που ορίσατε. Ο διακομιστής πρέπει να προσφέρει εκεί συμβατό SMB. Να δοκιμαστεί το Neutrino;"
+  NETWORK_STARTUP_ERROR_DIALECT: "%d: Ο διακομιστής SMB δεν δέχεται καμία έκδοση SMB που μιλά το RiptOPL (2.0.2 έως 3.0.2). Βάλτε το ελάχιστό του στο SMB2 ή SMB3_00, όχι στο SMB3 (μόνο 3.1.1)."
+  CRT_FILTER: "Φίλτρο CRT"
+  HINT_CRT_FILTER: "Σχεδιάζει γραμμές σάρωσης πάνω στο μενού, για όψη CRT σε επίπεδες οθόνες. Τα παιχνίδια δεν αλλάζουν."
+  CLOCK_SECONDS: "Ναι, με δευτερόλεπτα"
+  SHOW_TEMPERATURE: "Θερμοκρασία κονσόλας"
+  HINT_SHOW_TEMPERATURE: "Δείχνει τη θερμοκρασία της κονσόλας (αισθητήρας του ελεγκτή CD/DVD) στο μενού Start και όπου την τοποθετεί το θέμα. Ορισμένες κονσόλες δεν τη δίνουν."
+  MODE10: "Λειτουργία 10"
+  HINT_MODE10: "Μόνο Neutrino -- γρήγορες αναγνώσεις δίσκου (-gc=0). Ίσως βοηθήσει παιχνίδια που κομπιάζουν ή φορτώνουν αργά"
+  SHOW_CLOCK_MENUS: "Ρολόι"
+  HINT_SHOW_CLOCK_MENUS: "Δείχνει την ώρα στο μενού Start, και την ημερομηνία και ώρα στο κύριο μενού όπου τις τοποθετεί το θέμα (DateTimeText). Χρησιμοποιεί τη ζώνη από την Ημερομηνία και ώρα."
+  LANG_CACHE_ASK: "Να κρατηθεί τοπικό αντίγραφο αυτής της γλώσσας για χρήση χωρίς δίκτυο;"
+  LANG_CACHE_FAILED: "Η γλώσσα δεν αντιγράφηκε. Ελέγξτε τον ελεύθερο χώρο ή αντιγράψτε τη γλώσσα δίπλα στο ELF. Η επιλογή σας μένει."
+  LANG_CACHE_FONT_MISSING: "Η γλώσσα αποθηκεύτηκε, αλλά όχι η γραμματοσειρά της. Χωρίς δίκτυο ίσως λείπουν χαρακτήρες. Αντιγράψτε τη γραμματοσειρά δίπλα στο αρχείο γλώσσας."
+  LANG_CACHE_FONT_ASK: "Να αντιγραφεί και η γραμματοσειρά της; Το Όχι κερδίζει χώρο· χωρίς δίκτυο ίσως λείπουν χαρακτήρες."
+  PANELCOLOR: "Πλαίσιο μενού"
+  HINT_PANELCOLOR: "Το χρώμα των πλαισίων πίσω από μενού και λίστες. Μέχρι να το αλλάξετε, ακολουθεί το Χρώμα στο Φόντο. Η Επαναφορά Χρωμάτων το επαναφέρει."
+  PANEL_OPACITY: "Αδιαφάνεια πλαισίου"
+  HINT_PANEL_OPACITY: "Πόσο συμπαγή είναι τα πλαίσια πίσω από μενού και λίστες. Χαμηλότερα αφήνει το φόντο να φαίνεται."
+  POPS_UDPFS_NET_ERR_IO: "Σφάλμα εγγραφής των ρυθμίσεων δικτύου UDPFS του POPSTARTER στην κάρτα μνήμης."
+  LAUNCH_NEUTRINO_DISC: "Εκκίνηση δίσκου με Neutrino"
+  DISC_NEUTRINO_MISSING: "Το Neutrino δεν βρέθηκε. Εγκαταστήστε ολόκληρο το πακέτο ή ορίστε τη Διαδρομή Neutrino ELF."
+  DISC_ESR_RUNTIME: "Τα αρχεία ESR δεν είναι πλήρη. Εγκαταστήστε ολόκληρο το ενημερωμένο πακέτο Neutrino, με τα τρία modules ESR."
+  DISC_NEUTRINO_ARGS: "Τα ορίσματα του δίσκου δεν ταιριάζουν με την οπτική λειτουργία ή είναι πολύ μεγάλα. Ελέγξτε Ρυθμίσεις > Παιχνίδια PS2 > Neutrino."
+  PS1_ART_NAMING: "Ονόματα εικόνων PS1"
+  HINT_PS1_ART_NAMING: "Το Both (προεπιλογή) δείχνει αμέσως εικόνες με το όνομα του αρχείου και διαβάζει το ID δίσκου του επιλεγμένου παιχνιδιού. Το GameID χρησιμοποιεί μόνο ID δίσκων. Το File/Folder Name χρησιμοποιεί το όνομα αρχείου ή φακέλου."
+  PS1_ART_BOTH_CONFIRM: "Και οι δύο τρόποι ονομασίας μαζί ίσως προσθέσουν αναζητήσεις. Ενεργοποίηση του Both;"
+  RETROPLORE_SETTINGS: "Ρυθμίσεις retrOPLore"
+  HINT_RETROPLORE_SETTINGS: "Ορίστε τις παλιές λειτουργίες συμβατότητας και πρόσθετα ορίσματα για αυτό το παιχνίδι."
+  RETROPLORE_SETTING_ARGS: "Βάλτε -gsm= ή -mc0=/-mc1= στα πρόσθετα ορίσματα του retrOPLore."
+  RETROPLORE_SETTING_UNAVAILABLE: "Αυτή η ρύθμιση υπάρχει για τους πυρήνες OPL και Neutrino."
+  RA_FLUSH: "RA: ακριβής ανάγνωση μνήμης"
+  HINT_RA_FLUSH: "Γράφει την κρυφή μνήμη δεδομένων στη RAM πριν από κάθε ανάγνωση RA· ίσως κοστίσει ταχύτητα"
+  RA_PATCH_HARDCORE: "Στη λειτουργία hardcore οι διορθώσεις είναι κλειστές. Κλείστε το hardcore στο πρόγραμμα του υπολογιστή."
+  NET_UDPBD_OFF_HINT: "Η συσκευή μπλοκ δικτύου είναι κλειστή -- βάλτε πρώτα τη Συνδεσιμότητα δικτύου στο Αυτόματα ή Μη αυτόματα στο Συσκευές > Τρόποι εκκίνησης."
+  MANAGE_HIDDEN_GAMES: "Διαχείριση κρυφών παιχνιδιών"
+  HIDDEN_MANAGER_EMPTY: "Δεν υπάρχουν παιχνίδια για απόκρυψη σε αυτή την πηγή."
+  HIDDEN_MANAGER_SAVED: "Τα κρυφά παιχνίδια ενημερώθηκαν (%d κρυφά)"
+  HIDDEN_MANAGER_SAVE_PROMPT: "Αποθήκευση των αλλαγών στα κρυφά παιχνίδια;"
+  HIDDEN_MANAGER_TOGGLE: "Εναλλαγή"
+  HIDDEN_MANAGER_SAVE: "Αποθήκευση"
+  HIDDEN_MANAGER_COUNT: "%d / %d κρυφά"
+  HIDDEN_LIST_READ_FAILED: "Η λίστα κρυφών μιας συσκευής δεν διαβάστηκε, γι' αυτό λείπουν τα παιχνίδια της. Δοκιμάστε ξανά όταν απαντήσει η συσκευή."
+  HIDDEN_DEVICE_CHANGED: "Η συσκευή άλλαξε όσο η λίστα ήταν ανοιχτή, γι' αυτό δεν αποθηκεύτηκε τίποτα σε αυτήν."
+  HIDDEN_LIST_TOO_LONG: "Το hidden.txt μιας συσκευής είναι πολύ μεγάλο: έως %d ονόματα με έως %d χαρακτήρες, %d KB συνολικά. Τα παιχνίδια της λείπουν. Μικρύνετε το αρχείο σε υπολογιστή και ανοίξτε ξανά τη Διαχείριση κρυφών παιχνιδιών."
+  HIDDEN_LIST_UNREADABLE: "Η λίστα κρυφών στη συσκευή του παιχνιδιού δεν διαβάστηκε, γι' αυτό δεν άλλαξε τίποτα. Δοκιμάστε ξανά όταν απαντήσει η συσκευή."
+  HIDDEN_LIST_NO_MEMORY: "Η μνήμη δεν φτάνει για όλα τα παιχνίδια, γι' αυτό λείπουν μερικά. Η αποθήκευση αλλάζει μόνο όσα φαίνονται."
+  DATE_TIME_AUTO: "Ρύθμιση στην εκκίνηση"
+  HINT_DATE_TIME_AUTO: "Ρυθμίζει το ρολόι της κονσόλας από το διαδίκτυο σε κάθε εκκίνηση του RiptOPL, στο παρασκήνιο. Όχι με UDPBD ή UDPFS."
+  POPS_UDPFS_NET_MISMATCH: "Οι ρυθμίσεις UDPFS του POPSTARTER στην κάρτα μνήμης δεν ταιριάζουν με αυτό το δίκτυο, οπότε το παιχνίδι δεν θα έβρισκε τον διακομιστή. Η κάρτα λέει PS2 %d.%d.%d.%d, το RiptOPL χρησιμοποιεί %d.%d.%d.%d. Να χρησιμοποιηθεί η διεύθυνση του RiptOPL και για το POPSTARTER; Το Όχι ξεκινά το παιχνίδι με τις ρυθμίσεις της κάρτας."
+  POPS_UDPFS_SERVER_MISMATCH: "Οι ρυθμίσεις UDPFS του POPSTARTER στην κάρτα μνήμης δείχνουν άλλον διακομιστή, οπότε το παιχνίδι ίσως δεν βρεθεί. Η κάρτα λέει διακομιστή %d.%d.%d.%d, το RiptOPL είναι συνδεδεμένο στον %d.%d.%d.%d. Να χρησιμοποιηθεί ο διακομιστής του RiptOPL και για το POPSTARTER; Το Όχι ξεκινά το παιχνίδι με τις ρυθμίσεις της κάρτας."
+  RA_PCGAMES: "Παιχνίδια από τον υπολογιστή (πειραματικό)"
+  HINT_RA_PCGAMES: "Ξεκινά παιχνίδι από το πρόγραμμα xeRAbora στον υπολογιστή μέσω δικτύου (UDPFS)"
+  RA_PC_STARTING: "Εκκίνηση παιχνιδιού από τον υπολογιστή"
+  RA_PC_START_FAILED: "Το παιχνίδι δεν μπόρεσε να ξεκινήσει"
+  MMCE_GAMEID_NEUTRINO_CARD_WARNING: "Το GameID ίσως κάνει απρόσιτα τα αρχεία Neutrino σε αυτή την κάρτα μνήμης. Αν η εκκίνηση αποτύχει, βάλτε το Neutrino σε άλλη συσκευή ή κλείστε το GameID."
+  IGR_HDD_PATH_INVALID: "Η διαδρομή IGR για τον εσωτερικό HDD δεν έχει έγκυρη μορφή. Χρησιμοποιήστε hdd0:<partition>:pfs:/path.elf για APA ή ata0:/path.elf για HDD με exFAT. Το IGR θα επιστρέψει στον browser του PS2."
+  IGR_HDD_DRIVERS_MISSING: "Αυτή η έκδοση δεν έχει τους οδηγούς του εσωτερικού HDD για αυτή τη διαδρομή IGR. Χρησιμοποιήστε πλήρες RiptOPL, RiptOPLite με HDD ή διαδρομή mc0:/ ή mass:/. Το IGR θα επιστρέψει στον browser του PS2."
+  UDPFS_SERVER: "Διακομιστής UDPFS"
+  HINT_UDPFS_SERVER: "Προαιρετική διεύθυνση IP του διακομιστή UDPFS. Αφήστε 0.0.0.0 για αυτόματη εύρεση. Τα παιχνίδια με Neutrino χρησιμοποιούν πάντα τον πρώτο διακομιστή που απαντά."
+  UDPFS_SERVER_CHANGED: "Το παιχνίδι δεν ξεκίνησε: στην προετοιμασία απάντησε άλλος διακομιστής UDPFS. Γράψτε τη διεύθυνση του διακομιστή σας ως Διακομιστή UDPFS στο Ρυθμίσεις > Δίκτυο και δοκιμάστε ξανά."
+  MMCE_BOOTCARD: "Φόρτωση MMCE BootCard"
+  MMCE_BOOTCARD_LOADED: "Η BootCard φορτώθηκε"
+  MMCE_BOOTCARD_NO_CARD: "Καμία κάρτα MMCE δεν απάντησε"
+  NEUTRINO_DRIVE_LEFT_OUT: "Το παιχνίδι ξεκινά χωρίς αυτό το αρχείο του εικονικού HDD. Πρέπει να βρίσκεται στην ίδια συσκευή με το παιχνίδι, που δεν μπορεί να είναι ο εσωτερικός HDD, SMB ή NFS."
+  NEUTRINO_HDD: "Εικονικός HDD"
+  HINT_NEUTRINO_HDD: "Δίνει σε αυτό το παιχνίδι έναν σκληρό δίσκο PS2, για τα λίγα παιχνίδια που τον χρησιμοποιούν: το αρχείο HDD/hdd0.img στη συσκευή του παιχνιδιού. Αν λείπει, το RiptOPL προτείνει να το δημιουργήσει (όχι σε MMCE). Δεν γίνεται στον εσωτερικό HDD, SMB ή NFS."
+  NEUTRINO_DRIVE_CREATE: "Το αρχείο του εικονικού HDD αυτού του παιχνιδιού δεν υπάρχει ακόμα. Να δημιουργηθεί ένας κενός δίσκος 40 GB; Χωρίς αυτόν το παιχνίδι ξεκινά χωρίς σκληρό δίσκο."
+  NEUTRINO_DRIVE_CREATING: "Δημιουργία του εικονικού HDD..."
+  NEUTRINO_DRIVE_NOT_CREATED: "Ο εικονικός HDD δεν δημιουργήθηκε, οπότε το παιχνίδι ξεκινά χωρίς αυτόν. Χρειάζεται 40 GB ελεύθερου χώρου. Σε μονάδα USB, SD ή iLink πρέπει να είναι σε ένα κομμάτι και η μονάδα να είναι exFAT."
+  PADEMU_DS4_CLONE: "Λύση για μούφα DS4"
+  HINT_PADEMU_DS4_CLONE: "Ξεκινά τα μούφα DS4 όπως ένα PC. Στη γενική ρύθμιση ισχύει και για τα μενού του RiptOPL."
+  EMBER_MMCE_GAMEID: "GameID του Ember στο MMCE"
+  HINT_EMBER_MMCE_GAMEID: "Και τα παιχνίδια του Ember στέλνουν το GameID τους στις κάρτες MMCE που επιλέχθηκαν στο Αποστολή GameID στην εκκίνηση, και αυτές αλλάζουν στην κάρτα μνήμης εκείνου του παιχνιδιού. Δεν χρειάζεται όσο το Ember αποθηκεύει στα δικά του αρχεία κάρτας."

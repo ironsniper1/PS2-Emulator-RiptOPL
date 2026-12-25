@@ -1,0 +1,1162 @@
+translations:
+  AUTOSORT: Sortera spel alfabetiskt
+  RUMBLE: Handkontrollsvibration i menyer
+  HINT_RUMBLE: Kort vibration när du flyttar markören, bekräftar eller går tillbaka -- kräver en DualShock i analogt läge
+  FOLDER_NAV: Bläddra bland mappar i spellistan
+  HINT_FOLDER_NAV: Visa undermappar på CD/DVD som bläddringsbara poster; välj för att öppna, avbryt för att gå tillbaka
+  SETTINGS_NO_HOME: Inget minneskort hittades -- inställningarna kan inte sparas. OPL startades från en nätverksenhet, vars inställningar måste finnas på ett lokalt kort.
+  ERROR_SAVING_SETTINGS_TO: Kunde inte skriva inställningarna till %s (fel %d)
+  GENERAL_SETTINGS: Allmänna inställningar
+  DEVICE_SETTINGS: Enhetsinställningar
+  LAUNCH_PS2_DISC: Starta PS2-skiva
+  DISC_LAUNCH_ERR: Ingen PS2-skiva i enheten.
+  DEFAULT: Standard
+  HINT_MODE7: Endast Neutrino -- åtgärdar spel som överskrider en IOP-buffert (-gc=7)
+  MODE7: Mode 7
+  ENABLEIMAGE: PS2RD Fuskbild
+  HINT_ENABLEIMAGE: Applicera en förbyggd PS2RD .img-patch på ditt spel.
+  UDPBD_GAMES: UDPBD Games
+  MMCE: MMCE
+  MMCE_GAMES: MMCE Games
+  MMCEMODE: MMCE Startläge
+  MMCE_PREFIX: MMCE Prefix-sökväg
+  MMCE_SLOT: MMCE Slot
+  MMCEIGR_SLOT: IGR Startkorts-slot(s)
+  HINT_MMCEIGR_SLOT: Kommandot att byta till startkort skickas till vald(a) slot(s) vid IGR
+  MMCE_ADVANCED: Avancerat
+  MMCE_SETTINGS: MMCE Inställningar
+  SOURCE_MMCE_SETTINGS: "      MMCE Inställningar"
+  MMCE_SEMA: Lås Sema-kömetod
+  HINT_MMCE_SEMA: THFIFO kan förbättra kompatibilitet men försämra prestanda
+  MMCE_WAIT_CYCLES: Vänta cykler efter /ACK låg
+  HINT_MMCE_WAIT_CYCLES: Lägre värden kan förbättra prestanda men orsaka instabilitet
+  MMCE_USE_ALARMS: Använd timeout-alarm
+  HINT_MMCE_USE_ALARMS: AV kan förbättra prestanda men kan orsaka att MMCE-timeouts leder till frysningar
+  CORE_LOADER: Loader Core
+  NEUTRINO_BAD_FORMAT: Neutrino stöder inte detta filformat, startar med <OPL>-kärnan
+  NEUTRINO_NOT_FOUND: Neutrino ELF hittades inte, startar med <OPL>-kärnan
+  UDPBD_NEEDS_STATIC_IP: "UDPFS/UDPBD använder PS2:ans sparade statiska IP, som de kräver; ditt DHCP-val behålls för SMB/HTTP."
+  NEUTRINO_SETTING_NA: Denna inställning används inte med Neutrino-kärnan.
+  POPSTARTER_NOT_FOUND: Saknar POPSTARTER.ELF
+  POPSTARTER_SMB_MISSING: Saknar POPSTARTER SMB-krav
+  WRITE_POPSTARTER_NET: Skriv POPSTARTER Nätverkskonfiguration
+  HINT_WRITE_POPSTARTER_NET: Spara även dessa IP + SMB-delningsvärden till POPSTARTER's egna IPCONFIG.DAT / SMBCONFIG.DAT på minneskortet (för VCD via SMB).
+  POPSTARTER_NET_ERR: Kunde inte skriva POPSTARTER-nätverkskonfiguration till minneskortet.
+  VCD: PS1
+  VCD_ON: Visar PS1-spel
+  VCD_OFF: "Visar PS2-spel"
+  NEUTRINO_ARGS: Neutrino Startargument
+  HINT_NEUTRINO_ARGS: "Avancerade Neutrino-val. Global gäller alla spel; per spel läggs till ovanpå. Extra tar andra val som stöds. Ett $ framför ett val stänger av det utan att ta bort det."
+  NEUTRINO_VIDEO: Neutrino Video
+  HINT_NEUTRINO_VIDEO: Tvinga Neutrinos GS-utdatavideoläge (-gsm). Av behåller spelets standard.
+  NEUTRINO_PATH: Neutrino ELF Sökväg
+  POPSTARTER_PATH: POPSTARTER.ELF Sökväg
+  BDMA_SOURCE: BDMA Källa
+  HINT_BDMA_SOURCE: Enhet vars POPS-mapp innehåller dina BDMAssault-drivrutinsfiler (usbd.irx.* / usbhdfsd.irx.*).
+  BDMA_MODE: BDMA Läge
+  HINT_BDMA_MODE: exFAT-blockenhets-drivrutin som POPSTARTER läser in. Att ändra detta kopierar modulerna till kortet; FAT32 = ingen (inbyggd drivrutin).
+  BDMA_SRC_USB: USB
+  BDMA_SRC_MX4SIO: MX4SIO
+  BDMA_SRC_MMCE: MMCE
+  BDMA_SRC_HDD: Intern HDD
+  BDMA_MODE_FAT32: USB (FAT32)
+  BDMA_MODE_USBEXFAT: USB (exFAT)
+  BDMA_MODE_MX4SIO: MX4SIO (exFAT)
+  BDMA_MODE_MMCE: MMCE (exFAT)
+  BDMA_MODE_ATA: HDD (exFAT)
+  BDMA_ERR_SRC: BDMA-modulfiler hittades inte på källenheten.
+  BDMA_ERR_SPACE: Otillräckligt minneskortsutrymme för BDMA-modulerna.
+  BDMA_ERR_IO: Fel vid skrivning av BDMA-modulerna till minneskortet.
+  COVERFLOW_SETTINGS: Coverflow Inställningar
+  COVERFLOW_COUNT: Antal omslag
+  COVERFLOW_SCALE: Centrumskala
+  COVERFLOW_ANIM: Animationshastighet
+  COVERFLOW_DIM: Dämpa sidoomslag
+  NONE: Ingen
+  SMALL: Liten
+  LARGE: Stor
+  NORMAL: Normal
+  FAV: Favoriter
+  FAVMODE: Favoriter Startläge
+  FAV_HINT: Favorit
+  FAV_MSG: '%s är inte tillåtet via Favoritmenyn.'
+  FAV_PERSISTENCE_MSG: '%s är inte tillåtet medan objektet är markerat som favorit.'
+  NEUTRINO_DEVICE: Neutrino-enhet
+  HINT_NEUTRINO_DEVICE: Enhet som innehåller neutrino.elf (i en NEUTRINO/- eller neutrino/-mapp). Auto söker igenom mc0 sedan mc1.
+  NARGS_QB: Snabbstart (-qb)
+  NARGS_CWD: Arbetskatalog (-cwd)
+  NARGS_CFG: Konfiguration (-cfg)
+  NARGS_ELF: Start-ELF (-elf)
+  NARGS_ATA0: "Avbild av virtuell HDD (-ata0)"
+  NARGS_ATA0ID: "ID för virtuell HDD (-ata0id)"
+  NARGS_ATA1: "Avbild av virtuell HDD 2 (-ata1)"
+  NARGS_EXTRA: Extra argument
+  NARGS_AUTO_NOTE: "Auto: spelets enhet och ISO, spelets kompatibilitet och VMC, valt videoläge"
+  ENABLE_ART_TAR: .tar-arkiv med omslag
+  DISABLE_ALL: Inaktivera alla
+  BOOT_LOADING_CONFIG: Läser in inställningar...
+  BOOT_SCANNING_BDM: Söker igenom USB / kort / nätverksenheter...
+  BOOT_SCANNING_NET: Startar nätverk...
+  BOOT_SCANNING_HDD: Söker igenom HDD...
+  BOOT_READY: Klar.
+  UDPFS_GAMES: "UDPFS-spel"
+  UDPFSBD_GAMES: "UDPFSBD-spel"
+  NET_PROTOCOL: "Nätverksprotokoll"
+  NET_NEEDS_NEUTRINO: "Nätverksspel (UDP) kan bara starta via Neutrino-kärnan. Kontrollera att neutrino.elf finns och att formatet stöds."
+  VCD_NOT_ON_NET: "PS1-spel (.VCD) kan inte startas via nätverksenheten."
+  MX4SIO_PADEMU_WARN: "MX4SIO och handkontrollsemulering delar SIO2-bussen och spelet kanske inte startar."
+  HINT_OSD_SETTINGS_LNG: "Tvinga en anpassad språkinställning"
+  OSD_SETTINGS_TVASPECT: "Skärmstorlek"
+  FULL_SCREEN: "Helskärm"
+  OSD_SETTINGS_VMODE: "Videoläge"
+  SYSTEM_DEFAULT: "Systemstandard"
+  HIGH: "Hög"
+  LOW: "Låg"
+  XSENSITIVITY: "Känslighet analog X-axel"
+  YSENSITIVITY: "Känslighet analog Y-axel"
+  FILE_COUNT: "Filer hittade: %i"
+  CHEAT_SELECTION: "Fuskval"
+  HDD_HINT: "Endast en HDD tillåts; aktivering låser APA eller GPT."
+  MMCE_GAMEID_NEUTRINO_SKIP: "MMCE GameID tillämpades inte -- neutrino.elf finns på detta kort (att byta skulle ladda ur Neutrino)."
+  POPSTARTER_DEVICE: "POPSTARTER.ELF-enhet"
+  HINT_POPSTARTER_DEVICE: "Enhet med POPS/POPSTARTER.ELF för start av PS1-VCD:er. Standard = startenhet (cwd) sedan VCD:ns egen enhet. Anpassad visar ett fritt sökvägsfält."
+  BDMA_APPLY: "Tillämpa VCD BDMA vid start"
+  HINT_BDMA_APPLY: "På: utrustar automatiskt den startade VCD:ns matchande exFAT-drivrutin på minneskortet före start (rekommenderas). Av: hantera det själv med BDMA-källa/läge-väljarna nedan."
+  NETBOOT_RESTART: "Starta om OPL för att tillämpa ändringen av nätverksstartprotokollet."
+  UDPFS_MODE: "UDPFS-åtkomst"
+  "MENU": "Meny"
+  "APPS": "Appar"
+  "DEBUG": "Felsökningsfärger"
+  "COVERART": "Omslagsbild"
+  "IP_ADDRESS_TYPE_DHCP": "DHCP"
+  "PORT": "Port"
+  "ADDR_TYPE_IP": "IP"
+  "ADDR_TYPE_NETBIOS": "NetBIOS"
+  "ENABLE_WRITE": "Skrivåtgärder"
+  "MODE1": "Läge 1"
+  "MODE2": "Läge 2"
+  "MODE3": "Läge 3"
+  "MODE4": "Läge 4"
+  "MODE5": "Läge 5"
+  "MODE6": "Läge 6"
+  "ENABLEGSM": "GSM-väljare"
+  "OVERSCAN": "Overscan"
+  "ENABLECHEAT": "PS2RD Fuskmotor"
+  "PADEMU_ENABLE": "Handkontrollsemulator"
+  "DS34USB_MODE": "DualShock3/4 USB"
+  "PADEMU_PORT": "Emulering"
+  "PADEMU_VIB": "Vibration"
+  "PADEMU_WORKAROUND": "Falsk DS3-lösning"
+  "SFX": "Ljudeffekter"
+  "BOOT_SND": "Startljud"
+  "ENABLE_NOTIFICATIONS": "Notiser"
+  "OPTIONS": "Alternativ"
+  "GLOBAL_SETTINGS": "Globalt"
+  "INFO_GENRE": "Genre"
+  "INFO_RELEASE": "Utgivning"
+  "INFO_DESCRIPTION": "Beskrivning"
+  "BLOCKDEVICE_SETTINGS": "Blockenheter"
+  "CONTROLLER_SETTINGS": "Handkontrollsinställningar"
+  "HINT_BDM_START": "Slå på/av Block Device Manager."
+  "HINT_BLOCK_DEVICES": "Slå på/av blockenheter (t.ex. USB)."
+  "USB_GAMES": "USB-spel"
+  "ILINK_GAMES": "iLink-spel"
+  "MX4SIO_GAMES": "MX4SIO-spel"
+  "PADMACROCONFIG": "Konfigurera PADMACRO"
+  "PADMACRO_SETTINGS": "Pad-makroinställningar"
+  "PADMACRO_ENABLE": "Pad-makron"
+  "PADMACRO_SLOWDOWN": "Analog nedbromsning:"
+  "HINT_PADMACRO_SLOWDOWN_AXIS": "Minska den analoga spakens omfång när knappen trycks in"
+  "LEFT_ANALOG": "Vänster spak"
+  "RIGHT_ANALOG": "Höger spak"
+  "PADMACRO_INVERT_AXIS": "Invertera analog axel:"
+  "HINT_PADMACRO_INVERT_AXIS": "Invertera den analoga spakens axel"
+  "TURBO_SPEED": "Turboknappens hastighet"
+  "HINT_TURBO_SPEED": "Hur snabbt knappen trycks in när turbo är aktiv"
+  "ACT_WHILE_PRESSED": "Medan knappen hålls in"
+  "ACT_TOGGLED": "Växlas med knappen"
+  "LANGUAGE_JAPANESE": "JAPANSKA"
+  "LANGUAGE_ENGLISH": "ENGELSKA"
+  "LANGUAGE_FRENCH": "FRANSKA"
+  "LANGUAGE_SPANISH": "SPANSKA"
+  "LANGUAGE_GERMAN": "TYSKA"
+  "LANGUAGE_ITALIAN": "ITALIENSKA"
+  "LANGUAGE_DUTCH": "NEDERLÄNDSKA"
+  "LANGUAGE_PORTUGUESE": "PORTUGISISKA"
+  "LANGUAGE_RUSSIAN": "RYSKA"
+  "LANGUAGE_KOREAN": "KOREANSKA"
+  "LANGUAGE_TRAD_CHINESE": "TRADITIONELL KINESISKA"
+  "LANGUAGE_SIMPL_CHINESE": "FÖRENKLAD KINESISKA"
+  "OSD_SETTINGS": "OSD-inställningar"
+  "OSD_SETTINGS_LNG": "OSD-språk"
+  "ENABLE_LNG": "Byt språk"
+  "BGM": "Bakgrundsmusik"
+  "BGM_VOLUME": "Bakgrundsmusikvolym"
+  "DEF_BGM_PATH": "Standardtemamusik"
+  "DEF_BGM_PATH_HINT": "Ange sökväg för att strömma musik till det interna temat."
+  "BOOT_SCANNING_MC": "Söker efter minneskort..."
+  "BOOT_LOADING_DRIVERS": "Läser in lagringsdrivrutiner..."
+  "BOOT_LOADING_USB": "Läser in USB-lagringsdrivrutin..."
+  "BOOT_ARMING_MMCE": "Aktiverar MMCE spel-ID..."
+  "BOOT_LOADING_SOUNDS": "Läser in temaljud..."
+  "BOOT_BUILDING_MENU": "Bygger meny..."
+  "NET_UDPFS_TAB_HINT": "UDPFS på -- öppna den nya UDPFS-fliken och tryck Bekräfta för att ansluta. På PC-sidan körs udpfsd -fsroot <games folder>."
+  "NET_UDPBD_TAB_HINT": "Nätverksblockenhet på -- dess flik visas när PC-servern svarar (udpfsd -bdpath för UDPFS Image, udpbd-server för UDPBD)."
+  "NEUTRINO_VMC_MISSING": "VMC-fil per spel hittades inte -- startar utan den (spelet använder sitt verkliga kort)."
+  "NEUTRINO_DEV_UNSUPPORTED": "Neutrino kan inte starta från denna enhet -- start avbruten."
+  "NEUTRINO_TOML_SYNC_FAILED": "Neutrinos nätverkskonfiguration (bsd toml) saknas eller går inte att skriva -- start avbruten, kontrollera neutrino-mappen."
+  "NEUTRINO_TOO_FRAGMENTED": "För fragmenterad för Neutrino (%d fragment, gräns %d inkl. VMC) -- försöker med OPL-kärnan istället."
+  "NEUTRINO_TOO_FRAGMENTED_NET": "För fragmenterad för Neutrino (%d fragment, gräns %d inkl. VMC) -- defragmentera på PC:n; start avbruten."
+  "NEUTRINO_GSM_COMP": "Neutrino GSM-kompatibilitet"
+  "HINT_NEUTRINO_GSM_COMP": "Fältväxlingsfix för spel som skakar eller river under ett framtvingat Neutrino Video-läge. Kräver att ett Neutrino Video-läge är inställt."
+  "NARGS_DBC": "Felsökningsfärger (-dbc)"
+  "NARGS_LOGO": "PS2-logotyp (-logo)"
+  "VMC_SLOT1_DISABLE": "Inaktivera VMC 1 (behåll kort)"
+  "VMC_SLOT2_DISABLE": "Inaktivera VMC 2 (behåll kort)"
+  "HINT_VMC_SLOT_DISABLE": "Starta utan denna plats VMC medan dess kort förblir konfigurerat. Endast Neutrino-start; spelet använder då det verkliga kortet i den platsen."
+  "NEUTRINO_BSDFS": "Neutrino-filsystem"
+  "HINT_NEUTRINO_BSDFS": "Tvinga Neutrinos blockenhets-filsystem (-bsdfs). Auto = standard per enhet. hdl/bd är expertalternativ; kombinera dem med ett matchande -dvd= i startargumenten om den automatiska sökvägsformen inte passar."
+  "PLASCOLOR": "Plasmablandningsfärg"
+  "VCD_HIDE_GAMEID": "Dölj PS1 spel-ID (VCD-lista)"
+  "HINT_VCD_HIDE_GAMEID": "Endast kosmetiskt -- dölj ett inledande spel-ID-prefix (t.ex. SLUS_005.51.) från namn i PS1/VCD-listan. Namn utan ett ID visas som de är. Ändrar inte start, omslagsbilder eller favoriter."
+  "VCD_FIRST_DISC": "Endast första skivan (flerskivig PS1)"
+  "HINT_VCD_FIRST_DISC": "Visa endast Disc 1 av ett PS1-spel med flera skivor i enhetslistorna (POPSLoader-stil). Döljer filer med namn som (Disc 2), (CD 2) osv. Alla skivor stannar kvar på kortet för byte under spelet; Favoriter filtreras inte."
+  "GAMES_DEVICE": "Spelets enhet"
+  "DEFAULT_CORE": "Standardladdarkärna"
+  "HINT_DEFAULT_CORE": "Global standardkärna för spel vars Loader Core per spel är inställd på Default. <OPL> är den inbyggda kärnan; Neutrino kedjar den externa neutrino.elf. Ett val per spel åsidosätter alltid detta."
+  "VCD_SETTINGS": "VCD-inställningar"
+  "FINANCIAL_SUPPORT": "Ekonomiskt stöd"
+  ADVANCED_ARGUMENTS: Avancerade argument
+  ADVANCED_SETTINGS: Avancerat
+  ARTWORK_SETTINGS: Omslagsinställningar
+  BDMA_SETTINGS: BDMA-inställningar
+  COLORS_SETTINGS: Färger
+  COMM_SETTINGS: Kommunikationsinställningar
+  CONTROLLER_EMULATION: Handkontrollsemulering
+  CONTROLLER_MACROS: Handkontrollsmakron
+  DISPLAY_SETTINGS: Bild
+  GAME_LAUNCHING: Spelstart
+  GAME_LIST_SETTINGS: Inställningar för spellistan
+  GAME_SOURCES: Spelkällor
+  HINT_POPSTARTER_RETROGEM_GAMEID: Visar en optisk streckkod för Pixel FX / RetroGEM / PS2Digital när ett PS1-VCD startas
+  HINT_POPS_IMPORT: Läser POPSTARTERs IPCONFIG.DAT och SMBCONFIG.DAT från POPS-mappen på den anslutna SMB-utdelningen. Inget skrivs förrän du bekräftar med OK.
+  HINT_POPS_PORT: SMB-port på servern -- 445 är standard. Lämna 0 (eller 445) för en vanlig utdelning; använd 139 för äldre SMB1-servrar.
+  HINT_VCD_SHOW_PP_POPS: Endast HDD -- listar partitioner med ett enda spel som heter PP.<ID>.POPS.<name> (t.ex. PP.SCES-01492.POPS.MEDIEVIL) som PS1-spel. Endast listningen; starten är oförändrad. Övriga PP.*-partitioner (appar, PS2-spel) förblir dolda.
+  INTERFACE_SETTINGS: Gränssnitt
+  MENU_NETWORK: Nätverk
+  NEUTRINO_DEFAULTS: Standardvärden för Neutrino
+  OSD_DEFAULTS: Standardvärden för OSD
+  PATH_PREFIXES: Sökvägsprefix
+  PATH_SETTINGS: Sökvägsinställningar
+  POPSTARTER: PS-emuleringsinställningar
+  POPSTARTER_RETROGEM_GAMEID: RetroGEM Game ID
+  POPSTARTER_NETWORK_SETTINGS: POPSTARTER-nätverksinställningar
+  GAMEID_MODE_ALL: På (alla)
+  GAMEID_MODE_POPSTARTER: På (endast POPSTARTER)
+  GAMEID_MODE_PS2: På (endast PS2)
+  GAMEID_MODE_OFF: Av
+  POPS_IMPORT: Importera från SMB POPS-mappen
+  POPS_NONE_DETECTED: Ingen befintlig POPStarter-SMB-konfiguration hittades. Ange rätt nätverksinställningar innan du skapar en.
+  POPS_SMB_SECTION: POPStarter SMB-nätverk
+  SECURITY_SETTINGS: Säkerhet
+  STORAGE_CACHE: Lagring och cache
+  TOOLS: Verktyg
+  VCD_SHOW_PP_POPS: Visa spel från PP.<ID>.POPS-partitioner (HDD)
+  VCD_USB_MODE_HINT: fat32 rekommenderas för USB-minnen som inte är exFAT.
+  VCD_USB_MODE_QUESTION: USB-läge fat32 eller exFAT?
+  VCD_USB_MODE_TITLE: USB-VCD-läge
+  MENU_CONTROLLER: Handkontroll
+  MENU_AUDIO: Ljud
+  MMCE_GAMEID_UNSETTLED: MMCE-kortbytet är inte bekräftat -- startar ändå
+  NEUTRINO_SMB_FALLBACK: SMB-spel stöds inte av Neutrino -- startar med OPL-kärnan.
+  NEUTRINO_VMC_HDD_UNSUPPORTED: Neutrino kan inte använda en VMC på en APA-HDD (inget pfs-stöd) -- startar utan.
+  POPS_LOADED_FROM: Läst in från %s
+  POPSTARTER_NET_INVALID: POPSTARTERs nätverkskonfiguration är ogiltig. Rätta den i POPSTARTER-nätverksinställningarna.
+  POPSTARTER_SMB_NEEDS_STATIC: POPSTARTERs SMB kräver en statisk nätverkskonfiguration. Ställ in POPSTARTER-nätverksinställningarna först.
+  POPS_OVERWRITE_TITLE: Ersätta POPSTARTER-konfigurationen?
+  POPS_OVERWRITE_MSG: En POPSTARTER-nätverkskonfiguration finns redan. Ersätta den med dessa inställningar?
+  POPS_KEEP_EXISTING: Behåll befintlig
+  POPS_REPLACE: Ersätt
+  GSM_1080P_WARNING: "VARNING -- tvingad progressiv 1080p använder ett GSM-raster utanför standard. Det fungerade på riktig hårdvara, men din skärm visar kanske ingen bild. Används på egen risk."
+  GSM_1080P_PROCEED: Tvinga 1080p för det här spelet?
+  GSM_1080P_SURE: "Är du säker? Tvingad progressiv 1080p används för det här spelet."
+  CUSTOM_SETTINGS_PATH: Egen sökväg för inställningar
+  HINT_CUSTOM_SETTINGS_PATH: Sparar inställningarna i en mapp du väljer, t.ex. mass0:/OPL. Lämna tomt för att använda mappen OPL startade från. Enheten läses in vid behov, så den behöver inte vara monterad när du skriver.
+  PERGAME_MIXED_SETTINGS: Per spel + globalt
+  GSM_DEFAULTS: GSM-standardvärden (alla spel)
+  ERR_DEVICE_BUSY_TIMEOUT: 'Enheten är upptagen: skrivningen av inställningarna påbörjades aldrig. Försök igen när inläsningen är klar.'
+  BDMA_EQUIPPING: Förbereder PS1-drivrutinen på minneskortet...
+  VCD_USB_BDMA: USB-BDMA-drivrutin
+  HINT_VCD_USB_BDMA: Gäller bara PS1-start (VCD) från ett USB-minne. PS2:n kan inte avgöra om ett minne är fat32 eller exFAT, så POPSTARTERs drivrutin måste väljas. Med alternativet Fråga ställs frågan vid varje start, medan exFAT eller fat32 låser svaret och hoppar över den.
+  VCD_USB_BDMA_ASK: Fråga
+  SETTINGS_HDD_FALLBACK: 'HDD-inställningarna använde den säkra reservplatsen: %s'
+  HDD_BACKEND_RECONCILED: Både APA- och exFAT-hårddisken var aktiverade -- den ena stängdes av automatiskt (se Enhetsinställningar).
+  SETTINGS_SAVE_PROMPT: SPARA INSTÄLLNINGARNA?
+  SETTINGS_SAVE_PROMPT_LINE1: Dina ändringar är aktiva just nu.
+  SETTINGS_SAVE_PROMPT_LINE2: Vill du spara dem till kommande starter?
+  SETTINGS_SAVE: Spara inställningar
+  SETTINGS_EXIT_WITHOUT_SAVING: Avsluta utan att spara
+  SETTINGS_CONTINUE_EDITING: Fortsätt redigera
+  CONFIGURE: Konfigurera
+  HDD_UNAVAILABLE_ERROR: '%d: Hårddisken är inte tillgänglig.'
+  HDD_PFS_UNAVAILABLE_ERROR: '%d: Hårddiskens PFS-stöd är inte tillgängligt.'
+  POPS_LOADING_SETTINGS: Läser in POPSTARTER-inställningar...
+  POPS_SMB_NOT_CONNECTED: SMB är inte anslutet.
+  POPS_SMB_SETTINGS_NOT_FOUND: Inga POPSTARTER-inställningar hittades i SMB-POPS-mappen.
+  HDD_OPL_PLUS_NOT_FOUND: Partitionen +OPL hittades inte.
+  HDD_OPL_COMMON_NOT_FOUND: Partitionen __common hittades inte.
+  HDD_OPL_PARTITION_RESTART: Starta om RiptOPL för att tillämpa den valda OPL-partitionen.
+  HDD_OPL_PARTITION_CHECKING: Kontrollerar OPL-partitionen på hårddisken...
+  HDD_OPL_PARTITION_BUSY: Hårddisken är upptagen. Försök igen när inläsningen är klar.
+  GENERAL_SYSTEM: Allmänt och system
+  EMBER_NOT_FOUND: ember.elf saknas
+  EMBER_BIOS_MISSING: bios.bin saknas bredvid ember.elf
+  EMBER_BAD_NAME: Ember kan inte använda det här mappnamnet (inget snedstreck, kolon eller omvänt snedstreck, och inga inledande punkter).
+  EMBER_NO_DISC: Ingen PS1-skivavbild i den här Ember-spelmappen.
+  VIEW_APPS: Visar appar
+  EMBER_DISPLAY: Ember-bildläge
+  HINT_EMBER_DISPLAY: "Embers bildläge för PS1-spel, skrivet i settings.txt i mappen EMBER på spelets enhet. 480p kräver komponent eller HDMI. Standard rör inte en handskriven inställning; väljer du Standard efter en ändring tas den bort igen."
+  LOGOART: "Spellogotyper"
+  HINT_LOGOART: "Visar spelets logotyp (<ID>_LGO) när temat använder den. Avstängt döljer även standardbilden utan att påverka omslag, skivbilder eller bakgrunder."
+  OK: OK
+  BDMMODE: Startläge för BDM
+  AUTO: Auto
+  CAT_SMB_SERVER: '- SMB-server -'
+  ADDRESS: Adress
+  MASK: Mask
+  GATEWAY: Gateway
+  DNS_SERVER: DNS-server
+  START: Starta
+  VMC_STATUS: Status
+  INFO: Info
+  ALTSTARTUP: Egen ELF
+  ENTER: Enter
+  VMC_SLOT1: VMC-plats 1
+  VMC_SLOT2: VMC-plats 2
+  PS2LOGO: PS2-logga
+  MTAP_ENABLE: Multitap-emulering
+  HINT_PADEMU_WORKAROUND: Vissa falska DS3:or behöver en lösning; det här alternativet slår på den.
+  CFG_NOTIFICATION: Konfiguration inläst från %s
+  THM_NOTIFICATION: Tema inläst från %s
+  LNG_NOTIFICATION: Språk inläst från %s
+  PARTITION_NOTIFICATION: Partitionen %s monterad.
+  HINT_NEUTRINO_AUTO_ELF: Skickar spelets start-ELF till Neutrino för att slå upp konfiguration per titel. På som standard; ett manuellt inställt Boot ELF-alternativ går före.
+  HINT_POPSTARTER_PATH: Var POPSTARTER.ELF finns. Lämnas det tomt fyller RiptOPL i en som den hittar på en enhet; skriv över för att använda en annan, som usb:/POPS/POPSTARTER.ELF
+  NEUTRINO_ARGS_TOO_LONG: Neutrino-argumenten är längre än vad som kan sparas. Korta ett fält innan du sparar.
+  NEUTRINO_LAUNCH_ARGS_OVERFLOW: Neutrinos startargument överskrider den säkra gränsen. Korta de globala argumenten eller spelets argument.
+  NEUTRINO_AUTO_ELF: Automatisk Boot ELF (-elf)
+  HINT_NEUTRINO_PATH: 'Var finns neutrino.elf? <inte inställd> = spelets enhet -> mc0/mc1. En egen fullständig sökväg provas först. Exempel: mass0:/neutrino/neutrino.elf | ata:/neutrino/neutrino.elf | mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutrino.elf'
+  GAME_VIEW_MODE: Visning av PS2/PS1-spel
+  HINT_GAME_VIEW_MODE: "Both använder separata sidor för PS2 och PS1, och L3 växlar mellan dem. Mixed slår ihop dem och L3 växlar mellan Mixed, PS2 och PS1. PS2 eller PS1 låser filtret. Håll L3 intryckt för att byta vy om temat har flera. Appar och Favoriter har egna filter."
+  VIEW_MIXED: Visar PS2- + PS1-spel
+  VIEW_PS1_ELF: Visar PS1 ELF-appar
+  APPS_DISPLAY: Visning av program
+  HINT_APPS_DISPLAY: Alla visar varje ELF i en enda APPS-lista med L3 avstängd. Appar / PS1ELF delar titlar som innehåller [PS1] till en andra L3-sida; startbeteendet ändras inte.
+  VIEW: Vy
+  VIEW_PS2: Visar stjärnmärkta PS2-spel
+  VIEW_PS1: Visar stjärnmärkta PS1-spel
+  VIEW_ELF: Visar stjärnmärkta ELF:er
+  VIEW_ALL: Visar alla stjärnmärkta spel
+  VMC_FRAGMENTED_ON_CREATE: VMC skapad, men den är fragmenterad. Minneskortsemulering behöver en sammanhängande fil, så den här VMC:n hoppas över vid start och det riktiga kortet används i stället. Frigör utrymme och skapa den igen, eller kopiera in en från en annan enhet.
+  KEYB_MOVE_CURSOR: Flytta markören
+  TITLECOLOR: Färg på speltitlar
+  RA_CHECK_GAME: Kontrollera RetroAchievements-stöd
+  RA_TEST_LINK: Testa RetroAchievements-anslutningen till PC
+  RA_CHECKING_IMAGE: Kontrollerar avbilden, det tar några sekunder...
+  RA_CHECK_RUNNING: En kontroll av en avbild pågår redan
+  RA_LOOKING_FOR_PC: Letar efter PC-klienten...
+  RA_UL_UNSUPPORTED: UL/USBExtreme-spel kan inte kontrolleras ännu
+  RA_UL_UNSUPPORTED2: Bara vanliga .iso-avbilder i DVD/ eller CD/ stöds
+  RA_UNKNOWN_IMAGE: RetroAchievements känner inte till den här avbilden
+  RA_STILL_IDENTIFYING: PC:n identifierar fortfarande avbilden
+  RA_TRY_AGAIN: Försök igen om några sekunder
+  RA_NO_SOCKET: Konsolen kunde inte öppna en nätverkssocket
+  RA_NO_SOCKET2: Starta om konsolen, eller kontrollera ETH-enheten i inställningarna
+  RA_TEST_NO_SOCKET2: Kontrollera kabeln och ETH i inställningarna; om nätverket fungerar, starta om konsolen
+  RA_PC_NO_ANSWER: PC-klienten svarade inte
+  RA_PC_NO_ANSWER2: Kontrollera att xeRAbora körs, eller prova testet av PC-anslutningen
+  RA_SUPPORTED: Stöds av RetroAchievements
+  RA_START_TO_TRACK: Starta spelet för att spåra prestationer
+  RA_ACHIEVEMENTS: '%d prestationer'
+  RA_ACHIEVEMENTS_FULL: '%d prestationer -- %d upplåsta, %d stöds inte'
+  RA_HASH_FAILED: Avbildens hash kunde inte beräknas
+  RA_HASH_FAILED2: Se RA/hashes.txt bredvid spelen för orsaken
+  RA_NET_BUSY: Nätverket används av en UDP-överföring
+  RA_NET_BUSY2: RA behöver SMB-stacken -- byt protokoll, eller bygg .wl på PC:n
+  RA_NET_BUSY_HASH: Hashen finns i RA/hashes.txt -- xeRAbora kan bygga .wl från den
+  RA_NO_IP: Konsolen har ingen IP-adress
+  RA_NO_IP2: Kontrollera DHCP eller den statiska adressen i nätverksinställningarna
+  RA_TEST_NO_ANSWER: Ingen PC-klient svarade inom 3 sekunder
+  RA_TEST_NO_ANSWER2: Konsol%s. Kontrollera att xeRAbora körs och att UDP 18194 är öppen
+  RA_TEST_FOUND: PC-klient hittad%s%s %s
+  RA_TEST_FOUND2: Svar på %u ms, konsol%s
+  RA_NA_NEUTRINO: RA-spårning behöver <OPL>-kärnan -- starter via Neutrino laddar aldrig ee_core
+  RA_NA_UDPFS: RA-spårning finns inte på UDPFS -- spelen startar via Neutrino
+  RA_NA_PS1: RA-spårning finns inte för PS1-spel
+  RA_TELEMETRY: RetroAchievements-telemetri
+  RA_BADGES: RetroAchievements-märken
+  HTTP_GAMES: HTTP-spel
+  HTTP_SERVER: HTTP-server
+  HTTP_PORT: HTTP-port
+  HTTP_BASE_PATH: HTTP-bassökväg
+  HTTP_TEST: Testa HTTP-servern
+  HTTP_TEST_OK: Servern OK -- spel listade
+  HTTP_TEST_EMPTY: Katalogen är tom -- giltig, men den bevisar inget om byteintervall
+  HTTP_TEST_NO_ISO: Katalogen har ingen avbild som stöds att testa ett byteintervall mot
+  HTTP_ERR_CONNECT: Kan inte nå HTTP-servern
+  HTTP_ERR_CATALOG: games.csv saknas, är oläsbar eller för stor
+  HTTP_ERR_RANGE: Servern returnerade inte exakt de byte som begärdes
+  HTTP_LAUNCH_UNAVAILABLE: Start via HTTP är inte implementerad ännu -- katalogen går bara att bläddra i
+  HTTP_ERR_COMPRESSED: Komprimerade avbilder (.zso) stöds inte via HTTP ännu
+  HTTP_NO_VMC: Virtuella minneskort är inte tillgängliga via HTTP -- använd ett fysiskt kort
+  HTTP_TAB_HINT: HTTP läser games.csv från din server. Ange adress, port och bassökväg i nätverksinställningarna och använd sedan Test.
+  RA_DISC_CHECK: 'RA: kontrollera skivstöd'
+  RA_DISC_LAUNCH: 'RA: starta skiva'
+  RA_DISC_CHECKING: Kontrollerar skivan för RetroAchievements
+  RA_DISC_HASH_FAILED: Skivans hash kunde inte beräknas -- kontrollera RA/hashes.txt i inställningsmappen
+  RA_DISC_HOME_ERROR: Inställningssökvägen kan inte användas för skivornas bevakningslistor
+  RA_DISC_ENABLE: Slå på RetroAchievements-telemetri i RetroAchievements-inställningarna först
+  RA_DISC_CHECK_FIRST: 'Ingen bevakningslista för den här skivan -- använd RA: kontrollera skivstöd först'
+  HDD_APA_TABLE_UNREADABLE_ERROR: '%d: HDD hittad, men dess APA-partitionstabell kan inte läsas. Formatera den inte -- dina spel kan kanske räddas.'
+  BDM_UNSUPPORTED_SECTOR_SIZE_ERROR: '%d: En enhet monterades inte eftersom dess sektorer inte är 512 byte (t.ex. en enhet med 4K-sektorer). OPL kan bara läsa 512-bytessektorer.'
+  HDD_PARTITION_RENAME_UNSUPPORTED: Den här titeln är en egen APA-partition, och OPL redigerar aldrig partitionstabellen. Byt namn på den på en PC.
+  POPS_SETTINGS_UNREADABLE: Kunde inte läsa POPSTARTER:s inställningar -- minneskortet är upptaget eller oläsbart. Försök igen när inläsningen är klar.
+  GLOBAL_PS_EMULATION_SETTINGS: Globala inställningar för PS-emulering
+  RA_NO_LINK_UNTRACKED: Nätverket är inte tillgängligt -- startar utan RetroAchievements den här gången.
+  IGR_USB_DRIVERS_PROMPT: IGR-sökvägen ligger på USB, men %s saknar USBD.IRX och USBHDFSD.IRX, som konsolen behöver för att nå USB efter en In-Game Reset. Utan dem hamnar IGR i PS2-webbläsaren. Kopiera RiptOPL:s drivrutiner dit nu? FMCB, OpenTuna och andra exploits laddar också de här filerna och kan bete sig annorlunda med dem. Befintliga filer ersätts aldrig. Bara FAT32-USB.
+  IGR_USB_DRIVERS_FAILED: Kunde inte kopiera USB-drivrutinerna till %s (kortet är fullt eller går inte att skriva till). IGR hamnar i PS2-webbläsaren.
+  OFFICIAL_CFG_NOTIFICATION: Officiella OPL-inställningar inlästa från %s
+  CFM_VMODE_HOLD_KEEP: Håll in för att behålla
+  BDM_PS2_FOLDERS_UNREADABLE: Kunde inte öppna CD- eller DVD-mappen i %s (fel %d), så den enheten listar inga PS2-spel. Tryck på SELECT på dess sida för att försöka igen.
+  NEUTRINO_BD_NO_DEVICE_NUMBER: Neutrinos filsystem är inställt på bd, men den här enheten har aldrig rapporterat sitt enhetsnummer, så Neutrino kan inte pekas mot den. Ställ in Neutrinos filsystem för det här spelet på Auto eller exfat.
+  CFM_VMODE_REVERT_IN: Återgår om %d s
+  EMBER_DITHER: Ember-dithering
+  HINT_EMBER_DITHER: Ember-dithering (På eller Av), skrivs till EMBER/settings.txt på den startade enheten. Ett värde per spel går före.
+  EMBER_SHADING: Ember-skuggning
+  HINT_EMBER_SHADING: 'Embers färgdjup: 15 bitar, eller 24 bitar (experimentellt). Skrivs till EMBER/settings.txt på den startade enheten. Ett värde per spel går före.'
+  EMBER_CONTROLLER: Ember-handkontroll
+  HINT_EMBER_CONTROLLER: 'Embers handkontrolläge: Auto, Analog eller D2A. Oftast bäst inställt per spel (Triangel > Ember-spelinställningar), vilket går före.'
+  EMBER_480P_CONFIRM: Ember i 480p ger ingen bild via komposit. Använda 480p?
+  EMBER_SHADING_24: 24 bitar (experimentellt)
+  EMBER_GAME_SETTINGS: Ember-spelinställningar
+  HINT_EMBER_GAME_SETTING: Bara det här spelet. Tryck på OK för att skriva EMBER/games/<namn>/settings.txt före start. Ett orört Standard behåller ett befintligt värde i filen; att ändra ett värde tillbaka till Standard tar bort dess åsidosättning.
+  EMBER_TIMING: Ember-timing
+  HINT_EMBER_TIMING: 'Embers videotiming: Auto följer skivans region, NTSC tvingar 60 Hz, PAL tvingar 50 Hz. Skrivs till EMBER/settings.txt på den startade enheten.'
+  EMBER_GLOBAL_WARNING: De här Ember-inställningarna gäller varje PS1-spel, och vissa spel kraschar med dem. För att ändra bara ett spel, använd Triangel > Ember-spelinställningar på det spelet.
+  PS1_SAVE_GUIDANCE: PS1-sparfiler beror på Ember eller POPSTARTER; PS2:s VMC-inställningar gäller inte.
+  GAME_TYPE_LABELS: Visa etiketterna [PS1]/[PS2]
+  AUTO_CREATE_VMC: Skapa VMC vid första start
+  AUTO_VMC_CREATING: Skapar det här spelets VMC...
+  AUTO_VMC_FAILED: Kunde inte skapa det här spelets VMC. Spelet startar utan.
+  FAV_SAVING: Sparar i Stjärnmärkta spel...
+  FAV_SAVED: Sparat i Stjärnmärkta spel
+  FAV_SAVE_FAILED: Kunde inte spara i Stjärnmärkta spel
+  FAV_REMOVED: Borttaget från Stjärnmärkta spel
+  FAV_REMOVE_FAILED: Kunde inte ta bort från Stjärnmärkta spel
+  POPS_UDPFS_SETTINGS: Nätverksinställningar för POPS UDPFS
+  POPS_UDPFS_DISCOVERY: "mc?:/SYS-CONF/ | 0.0.0.0 = upptäckt"
+  POPS_UDPFS_NOT_READY: "Kunde inte läsa nätverksinställningarna för POPS UDPFS från minneskortet."
+  HINT_POPS_UDPFS_IP: Statisk PS2-IP som POPS UDPFS-drivrutinen använder efter sin IOP-återställning.
+  POPS_UDPFS_INVALID_SUFFIX: ' (ogiltig)'
+  POPS_UDPFS_INCOMPLETE_SUFFIX: ' (ofullständig)'
+  POPS_UDPFS_DRIVER_NOT_READY: POPS UDPFS behöver drivrutinsparet .udpfs installerat på minneskortet. Lägg in det manuellt eller slå på BDMA Tillämpa vid start.
+  VMC_REPLACE_REQUIRES_DELETE: Att ändra VMC-storleken skulle radera dess sparade spel. Säkerhetskopiera den befintliga VMC:n och använd Ta bort innan du skapar en ny storlek.
+  VMC_CREATE_FAILED: Kunde inte skapa VMC:n. Kontrollera enheten, anslutningen och skrivbehörigheten. Befintliga sparfiler ersattes inte.
+  UDPFS_IP_CONFLICT: En annan enhet i ditt nätverk använder den här PS2:ns IP-adress, så UDPFS-serverns svar går till den. Ange en annan PS2-IP i nätverksinställningarna.
+  CFG_TITLES: Visa CFG-titlar i spellistor
+  HINT_CFG_TITLES: Visar titeln från varje spels CFG i stället för filnamnet och sorterar efter den. Läser varje CFG när en lista uppdateras, så listor laddas långsammare. Bara visning.
+  PARENLOCK_GAME: Föräldralås
+  PARENLOCK_GAME_HINT: Kräv föräldralåsets lösenord för att starta det här spelet.
+  PARENLOCK_GAME_NO_PASSWORD: Ange ett lösenord för föräldralåset, annars låses inte det här spelet.
+  SAVE_ICONS: 3D-sparikoner
+  HINT_SAVE_ICONS: Visar det valda spelets sparikon, snurrande, där temat har plats för den. Läser spelets egen VMC först, sedan minneskorten.
+  HINT_NET_PROTOCOL: "Vilken nätverkstjänst RiptOPL använder: en SMB-utdelning, UDPFS, UDPBD, HTTP eller en NFS-export. Att byta från en som redan körs kräver omstart."
+  HINT_UDPFS_ACCESS: Bara UDPFS. Filer läser lösa ISO:er från serverns spelmapp; IMG läser en diskavbild som en enhet. SMB och HTTP använder alltid Filer, UDPBD alltid IMG.
+  HINT_SMB_VERSION: "SMB2 för Windows, Samba, en NAS eller SMBv2/SMBv3-korten i PS2 Servers (går upp till SMB 3 när servern kräver det). SMBv1 för SMBv1-kortet i PS2 Servers eller en gammal server."
+  HINT_NET_ADVANCED: Låser upp Ethernet-länkläge och SMB-port för redigering.
+  HINT_ETH_LINK_MODE: Tvingar nätverkslänkens hastighet och duplex. Låt den stå på Auto om inte länken hela tiden bryts.
+  HINT_IP_ADDR_TYPE: Statisk använder adressen nedan; DHCP frågar din router. UDPFS och UDPBD använder alltid Statisk.
+  HINT_PS2_IP: PS2:ns egen IP-adress. Välj en som ingen annan enhet använder, i samma intervall som din PC.
+  HINT_NETMASK: Nätmask, oftast 255.255.255.0.
+  HINT_GATEWAY: Din routers adress, oftast samma tre första tal och slutar på .1.
+  HINT_DNS: DNS-serverns adress. Oftast samma som gatewayen.
+  HINT_SMB_ADDR_TYPE: Nå PC:n via dess IP-adress eller dess NetBIOS-namn (datornamn).
+  HINT_SMB_ADDRESS: 'PC:n som delar dina spel: dess IP-adress, eller dess datornamn när Adresstyp är NetBIOS.'
+  HINT_SMB_USER: SMB-användarnamn. guest fungerar för de flesta resurser.
+  HINT_HTTP_SERVER: HTTP-spelserverns IP-adress.
+  HINT_HTTP_PORT: Porten som HTTP-spelservern lyssnar på.
+  HINT_HTTP_BASE: Mappen på HTTP-servern som innehåller games.csv. / är serverns rot.
+  HINT_HTTP_TEST: Provar HTTP-servern med värdena ovan och rapporterar vad den hittade.
+  HINT_RA_TELEMETRY: Huvudbrytare för RetroAchievements. Av startar spel utan nätverksstack eller ögonblicksbilder, precis som ett vanligt bygge.
+  HINT_RA_BADGES: Markerar spel som har prestationer i listan. Förblir mörkt medan telemetrin är av.
+  HINT_POPS_NET_BUTTON: Redigerar POPSTARTER:s egna nätverksfiler (IPCONFIG.DAT, SMBCONFIG.DAT), som PS1-spel via SMB behöver.
+  HINT_POPS_IP_TYPE: 'Hur PS2:n får sin adress medan ett PS1-spel körs via SMB: Statisk eller DHCP.'
+  HINT_POPS_IP: PS2:ns IP-adress medan ett PS1-spel körs via SMB.
+  HINT_POPS_SMB_IP: IP-adressen till PC:n som delar dina PS1-spel.
+  HINT_POPS_SMB_SHARE: Namnet på resursen på den PC:n som innehåller POPS-mappen.
+  HINT_LASTPLAYED: Börjar på spelet du startade senast.
+  HINT_LANGUAGE: Menyspråk. Lägg till fler genom att lägga lang_*.lng-filer i en LNG-mapp.
+  HINT_DEFDEVICE: Sidan som RiptOPL öppnar vid start.
+  HINT_MMCE_MODE: Spel på en SD2PSX eller MemCard PRO2. Auto startar vid start, Manuell när du öppnar sidan, Av döljer den.
+  HINT_ENABLE_USB: Laddar drivrutinen för USB-lagring.
+  HINT_ENABLE_MX4SIO: Laddar drivrutinen för SD-kortadaptern MX4SIO.
+  HINT_ENABLE_ILINK: Laddar drivrutinen för iLink-lagring (FireWire).
+  HINT_NETSTART: 'Startar nätverket: Auto vid start, Manuell när du öppnar dess sida. Av lämnar nätverksadaptern ifred.'
+  HINT_APPMODE: Appsidan. Auto startar vid start, Manuell när du öppnar den, Av döljer den.
+  HINT_FAVMODE: Sidan Stjärnmärkta spel. Auto startar vid start, Manuell när du öppnar den, Av döljer den.
+  HINT_VCD_LIST_BUTTON: 'Hur PS1-spel listas: dölj spel-ID:n, visa bara skiva 1, visa HDD:ns PP-partitioner.'
+  HINT_MMCE_SLOT: Vilken minneskortsplats MMCE-enheten sitter i. Auto hittar den.
+  HINT_MMCE_GAMEID: Berättar för MMCE-enheten vilket spel som startar, så att den kan byta till det spelets minneskort.
+  HINT_MMCE_PREFIX: Undermapp på MMCE-kortet som innehåller CD, DVD och de andra OPL-mapparna. Tom använder kortets rot.
+  HINT_GAME_TYPE_LABELS: Inleder varje spelnamn med [PS1] eller [PS2]. Bara visning.
+  HINT_MENU_VMODE: Menyns videoutgång. Spel använder GSM i stället. Håll in Bekräfta för att behålla ett nytt läge.
+  HINT_THEME: Menyns utseende. Teman läses från THM-mappen på varje enhet.
+  HINT_COVERFLOW_BUTTON: Antal omslag, storlek, animering och dämpning för Coverflow-temat.
+  HINT_ARTWORK_BUTTON: 'Vilka bilder som laddas: omslag, skivbilder, bakgrunder och sparikoner.'
+  HINT_COLORS_BUTTON: Färger för text, markering, dialoger och bakgrund.
+  HINT_NOTIFICATIONS: Korta meddelanden när en konfigurations-, tema- eller språkfil laddas.
+  HINT_AUTOSORT: "A till Ö sorterar listor efter titel. Senast spelat lägger de 10 senaste spelen först, det nyaste överst, och resten från A till Ö under. Av behåller ordningen de hittades i."
+  HINT_AUTOREFRESH: Lägger till spel från nyanslutna enheter utan manuell uppdatering.
+  HINT_COVERART: Laddar omslag från ART-mappen.
+  HINT_DISCART: Visar skivbilder (<ID>_ICO). Av döljer skivan men behåller omslag och bakgrunder.
+  HINT_BGART: Visar ett spels bakgrund (<ID>_BG) när temat använder en.
+  HINT_ART_TAR: Läser även bilder packade i ART/art.tar.
+  HINT_ART_DELAY: Hur länge markören vilar på ett spel innan dess bilder laddas. Högre hoppar över bilder när du rullar snabbt.
+  HINT_TXTCOLOR: Färg på vanlig menytext.
+  HINT_SELCOLOR: Färg på det markerade objektet.
+  HINT_UICOLOR: Bakgrundston för dialogrutor.
+  HINT_TITLECOLOR: Färg på speltitlar i listan.
+  HINT_BGCOLOR: Menyns bakgrundsfärg.
+  HINT_PLASCOLOR: Färg som blandas in i den animerade bakgrunden.
+  HINT_RESETCOLOR: Återställer RiptOPL:s inbyggda färger, inte temats.
+  HINT_WIDESCREEN: Ritar menyn för en 16:9-TV.
+  HINT_XOFF: "Flyttar menyn åt vänster eller höger på skärmen. Sparas för varje videoläge."
+  HINT_YOFF: "Flyttar menyn uppåt eller nedåt på skärmen. Sparas för varje videoläge."
+  HINT_MENU_OVERSCAN: "Krymper menyn inåt om TV:n klipper av dess kanter. Sparas för varje videoläge."
+  HINT_APPLYGAMEID: Visar en streckkod när ett spel startar, så att Pixel FX-, RetroGEM- och PS2Digital-enheter byter profil.
+  HINT_ENWRITEOP: Tillåter att byta namn på och ta bort spel och att skapa VMC:er. Rör aldrig HDD:ns partitionstabell.
+  HINT_DEBUG: 'Hjälp för utvecklare: färgade skärmar medan ett spel startar och räknare för bildladdning i menyn.'
+  HINT_BDMPREFIX: Undermapp på USB-, MX4SIO-, iLink- och exFAT-enheter som innehåller spelmapparna. Tom använder enhetens rot.
+  HINT_ETHPREFIX: Undermapp på SMB-resursen som innehåller spelmapparna. Tom använder resursens rot.
+  HINT_HDDGAMELISTCACHE: "På: den interna HDD:n öppnas med spellistan som sparades förra gången, så spelen visas snabbare. När du har lagt till eller tagit bort spel på en dator, tryck SELECT i spellistan för att läsa enheten igen. Av (standard): läser enheten vid varje start."
+  HINT_BDMCACHE: "Spelar bara roll medan ett spel körs och har inget med spellistor att göra. Spelets små skivläsningar kommer från en buffert med så här många block på 2 KB (16 = 32 KB). Används även för intern HDD (exFAT), PC CARD CF och UDPFS. 0 stänger av den. Låt den stå på 16 om inget spel krånglar."
+  HINT_HDDCACHE: "Spelar bara roll medan ett spel körs och har inget med spellistor att göra. Spelets små skivläsningar kommer från en buffert med så här många block på 2 KB (8 = 16 KB). 0 stänger av den. Låt den stå på 8 om inget spel krånglar."
+  HINT_SMBCACHE: "Spelar bara roll medan ett spel körs och har inget med spellistor att göra. Spelets små skivläsningar kommer från en buffert med så här många block på 2 KB (16 = 32 KB). 0 stänger av den. Låt den stå på 16 om inget spel krånglar."
+  HINT_CORE_LOADER: "Kärnan för det här spelet där båda går. HTTP är bara för <OPL>. Standard följer Standardladdarkärna under PS2-spel. Med RA-paketet är Standard på UDPFS Neutrino."
+  HINT_DMA_MODE: Överföringsläge för den interna HDD:n för det här spelet. Sänk det om spelet hackar eller fryser.
+  HINT_DNAS_GAMEID: Skiv-ID för DNAS-onlinespel. Läs från skiva läser det från originalskivan.
+  HINT_LOAD_FROM_DISC: Läser DNAS-ID:t från originalskivan i enheten.
+  HINT_ALTSTARTUP: Startar den här ELF:en från skivavbilden i stället för den som SYSTEM.CNF anger.
+  HINT_VMC_DEFINE: Välj, skapa eller ändra storlek på den här platsens virtuella minneskort.
+  HINT_VMC_ACTION: Använd allmänt ger den här platsen ett delat kort; Återställ rensar valet.
+  HINT_VMC_NAME: Namnet på kortfilen, som sparas i VMC-mappen.
+  HINT_VMC_CREATE: Skapar kortet, eller tillämpar en ny storlek på det.
+  HINT_VMC_DELETE: Tar bort den här kortfilen.
+  HINT_SFX: Menyns ljudeffekter.
+  HINT_BOOT_SND: Spelar ett ljud när RiptOPL startar.
+  HINT_BGM: Spelar temats musik, eller din fil för standardtemamusik.
+  HINT_SFX_VOLUME: Volym för menyns ljudeffekter.
+  HINT_BOOT_SND_VOLUME: Volym för startljudet.
+  HINT_BGM_VOLUME: Volym för bakgrundsmusiken.
+  HINT_SCROLL: Hur snabbt listor rullar medan du håller en riktning.
+  HINT_SELECTBUTTON: 'Vilken knapp som bekräftar: Kryss eller Cirkel.'
+  HINT_XSENSITIVITY: Hur lätt vänster spak flyttar markören åt vänster och höger. Av ignorerar den.
+  HINT_YSENSITIVITY: Hur lätt vänster spak flyttar markören uppåt och nedåt. Av ignorerar den.
+  NEUTRINO_SHOW_ARGS: Visa startargument
+  HINT_NEUTRINO_SHOW_ARGS: Före varje start via Neutrino visas varje argument som Neutrino får och du tillfrågas om du vill fortsätta. Tillbaka återgår till menyn utan att starta.
+  NEUTRINO_ARGS_CONFIRM: Neutrino startar med de här argumenten. Starta?
+  NEUTRINO_CHEATS_WRITE_FAILED: Fusklistan kunde inte sparas i Neutrino-mappen, så Neutrino kan inte använda den. Starta utan fusk?
+  HINT_ENABLE_DVR: Experimentell upptäckt av DESR DVR-ISO:er. Kräver att HDD-källan är på; spelstart kräver en extern Neutrino med DVR-stöd.
+  HINT_ENABLE_PCCF: PC CARD CompactFlash i tidiga japanska PS2:or. Bara inbyggda PS2-spel; CF behöver ensam åtkomst till PC CARD. Starta om för att släppa den.
+  PCCF_GAMES: PC CARD CF-spel
+  PCCF_UNAVAILABLE: 'CF är inte tillgängligt: kräver en tidig japansk PS2 med PC CARD, ett kompatibelt kort och ingen aktiv DEV9-, HDD- eller nätverksdrivrutin.'
+  PCCF_UNSUPPORTED_GAME: CF stöder för närvarande bara inbyggda PS2-spel. VMC på CF, PS1-laddning och nätverksprestationer är inte tillgängliga.
+  NEUTRINO_PADEMU_WARN: Handkontrollsemulering är inte tillgänglig med Neutrino. Använd en PS2-handkontroll eller en källa som stöder <OPL>-kärnan.
+  RA_MODE: RA-läge
+  HINT_RA_MODE: Välj PC-klienten. Xerabora är standard; Caduceus kontrollerar först sin inloggade session.
+  RA_HOST_IP: RA-hjälparens IP (0.0.0.0 = automatiskt)
+  HINT_RA_HOST_IP: Valfri IPv4 för en PC som bara används för RetroAchievements. Använd 0.0.0.0 för den gamla SMB/HTTP-reserven eller Xerabora-upptäckt. Ändrar inte spelserverns inställningar.
+  RA_UDPFS_LOAD_FIRST: Öppna UDPFS-sidan en gång så att dess nätverksmodul laddas, och försök sedan igen.
+  RA_WL_NOT_SAVED: Kunde inte spara bevakningslistan. Se till att spelets enhet eller resurs går att skriva till och kontrollera sedan igen.
+  CAD_UNTRACKED: Caduceus är inte redo. Startar utan prestationer den här gången.
+  RA_CADUCEUS_OFFLINE: Caduceus RA-session är offline.
+  RA_CADUCEUS_SIGN_IN: Logga in på RetroAchievements i Caduceus och försök igen.
+  RA_EXPERIMENTAL_CARDS: Experimentella kort
+  HINT_RA_EXPERIMENTAL_CARDS: Experimentella prestationskort i PS2-spel. Kan flimra eller frysa spel. Av använder den gyllene pulsen. Gäller från nästa spelstart.
+  CAD_ACHIEVEMENTS: Caduceus-prestationer
+  CAD_VIEW_ACHIEVEMENTS: Visa prestationer
+  CAD_BACK: Tillbaka
+  CAD_BACK_REFRESH: Tillbaka återgår till OPL. Select uppdaterar den här sidan.
+  CAD_CONNECTION_ERROR: Kan inte fråga Caduceus. Kontrollera anslutningen och tryck sedan på Select för att försöka igen.
+  CAD_EARNED: Tagna
+  CAD_EMPTY_FILTER: Inga prestationer matchar det här filtret.
+  CAD_EMPTY_LIBRARY: Inga spel med framsteg i det här kontot.
+  CAD_FILTER_ALL: Alla
+  CAD_GAMES: '%d spel i kontot'
+  CAD_GAME_CONTROLS: 'L1/R1: sida   Fyrkant: filter   Select: uppdatera'
+  CAD_GAME_PROGRESS: '%d / %d prestationer  |  %d hardcore'
+  CAD_HARDCORE: Hardcore
+  CAD_HASH_UNSUPPORTED: Det här formatet kan inte hashas. Bläddra i kontobiblioteket i stället.
+  CAD_HEADING: PRESTATIONER
+  CAD_LIBRARY: RetroAchievements-kontobibliotek
+  CAD_LIBRARY_CONTROLS: 'L1/R1: sida   Bekräfta: öppna   Select: uppdatera'
+  CAD_LOADING: Laddar prestationer...
+  CAD_LOCKED: Låsta
+  CAD_ONE_GAME: '%d spel i kontot'
+  CAD_PAIR: Logga in på Caduceus och para ihop ART/CADUCEUS.KEY på din SMB-resurs.
+  CAD_PAIR_UDPFS: Kan inte nå Caduceus. Para ihop ART/CADUCEUS.KEY i mappen som PS2-Servers delar, och ange RA-hjälparens IP.
+  CAD_POINTS: '%d p  |  %s'
+  CAD_PROGRESS: '%d / %d tagna  |  %s'
+  CAD_UDPFS_IMG: 'Caduceus-bläddraren behöver SMB eller UDPFS Filer: UDPFS IMG har ingen delad mapp för sin nyckel.'
+  CAD_UNKNOWN_GAME: Det här spelet finns inte i Caduceus katalog. Uppdatera katalogen på PC:n.
+  CAD_USE_LIBRARY: Bläddra i det här spelet via Caduceus-prestationer i huvudmenyn.
+  XERA_ACHIEVEMENTS: RetroAchievements-bibliotek (xeRAbora)
+  XERA_CONNECTION_ERROR: Kan inte läsa listan från xeRAbora. Tryck på Select för att försöka igen.
+  XERA_NOT_PLAYED: Inte i ditt RetroAchievements-bibliotek ännu. Spela det en gång med prestationer och tryck sedan på Select.
+  XERA_OPEN_NETWORK: Kan inte nå xeRAbora. Slå på OPEN TO THE NETWORK i dess inställningar, kontrollera RA-hjälparens IP och PC:ns brandvägg.
+  XERA_UNKNOWN_GAME: xeRAbora känner inte till den här avbilden. Kör RA-kontrollen av spelstöd först.
+  XERA_USE_LIBRARY: Bläddra i det här spelet via RetroAchievements-biblioteket i huvudmenyn.
+  XERA_SET_CLOCK: Inte i ditt RetroAchievements-bibliotek ännu. Ställ in konsolens klocka i systeminställningarna för att se hela listan, eller spela det en gång med prestationer.
+  RA_NEUTRINO_UNTRACKED: Neutrino RA är inte tillgängligt för den här starten. Kontrollera RA-körmiljön, hjälparens IP och den sparade bevakningslistan. Startar utan prestationer.
+  PS1_RA_USB_REQUIRED: PS1-prestationer kräver en USB-VCD via POPStarter
+  PS1_RA_REMOVE_PREVIOUS: Kan inte ta bort den tidigare PS1-prestationsmodulen
+  PS1_RA_PREPARE_FAILED: Kan inte förbereda PS1-prestationer. Behåll eller flytta POPS/MODULE_9.IRX och kontrollera enhetens skrivbehörighet.
+  PS1_RA_CLEAN_DELETE: 'Oanvänd RA-modul från RiptOPL: POPS/MODULE_9.IRX. Ta bort för en ren start?'
+  PS1_RA_CLEAN_FAILED: Kan inte ta bort den oanvända RA-modulen.
+  PS1_RA_CLEAN_CONTINUE: Fortsätta ändå? En kvarlämnad RA-modul kan köra inaktuell telemetri. Nej avbryter starten.
+  HINT_COVERFLOW_COUNT: Hur många omslag RIPFLOW visar på varje sida om det valda.
+  HINT_COVERFLOW_SCALE: Hur stort RIPFLOW ritar det valda omslaget jämfört med de andra.
+  HINT_COVERFLOW_ANIM: Hur snabbt omslagen glider när du rör dig längs flödet.
+  HINT_NARGS_QB: 'Quick Boot: hoppar över Neutrinos egen startskärm. På här skickas den för varje spel; av skickar RiptOPL den ändå själv för USB-, iLink- och nätverksspel, där den behövs.'
+  HINT_NARGS_DBC: 'Felsökningsfärger: Neutrino fyller skärmen med en färg vid varje laddningssteg, så ett foto visar var ett spel stannar.'
+  HINT_NARGS_LOGO: Visar PS2-loggan före spelet (en andra omstart av IOP, som vissa iLink-enheter behöver). Av här följer RiptOPL Spelstart > PS2-logga och skickar den aldrig för MMCE- eller nätverksspel.
+  HINT_NARGS_CWD: 'Mappen som spelet ser som sin egen. Tom: Neutrinos standard.'
+  HINT_NARGS_CFG: 'En egen Neutrino-konfigurationsfil (-cfg). Tom: Neutrinos.'
+  HINT_NARGS_ELF: 'Startar den här ELF:en i stället för startfilen som skivan anger. Tom: spelets egen.'
+  HINT_NARGS_ATA0: "Avbildsfil av en PS2-hårddisk, för spel som använder en. Lägg den på spelets egen enhet och ange sökvägen där, till exempel HDD/hdd0.img. Går inte för spel på den interna HDD:n, SMB eller NFS."
+  HINT_NARGS_ATA0ID: "ID-fil för den virtuella HDD:n. Spel behöver den inte, bara program som kräver en originaldisk, till exempel HDD-OSD."
+  HINT_NARGS_ATA1: "Avbild av en andra hårddisk. Neutrino godtar den men kör än så länge bara den första."
+  HINT_NARGS_EXTRA: Andra Neutrino-flaggor, åtskilda med mellanslag, skickade efter allt ovan. RiptOPL lägger alltid till -bsd och -dvd för spelets enhet och ISO, -mc0 och -mc1 för dess VMC:er, -gsm för dess videoläge och spelets egna kompatibilitetslägen. En flagga med en egen rad ovan (som -logo) flyttas till den raden när du sparar och skickas fortfarande.
+  NETBOOT_RESTART_NOW: Nätverksprotokollet ändras efter en omstart. Spara inställningarna och starta om OPL nu?
+  HINT_GSM_DEFAULTS_BUTTON: Videolägesfixar som varje spel får, om det inte har egna GSM-inställningar.
+  HINT_MMCE_SETTINGS_BUTTON: Plats, IGR bootcard, GameID och timingalternativ för MMCE.
+  HINT_BDMA_BUTTON: Vilken exFAT-drivrutin POPSTARTER använder för PS1-spel på USB, MX4SIO, MMCE, HDD eller iLink.
+  HINT_MMCE_COMM_BUTTON: Timingalternativ för MMCE-länken. Ändra dem bara om spel fryser eller laddar långsamt.
+  HINT_MMCE_PATH_BUTTON: Var på MMCE-kortet spelmapparna finns.
+  HINT_NEUTRINO_DEFAULTS_BUTTON: Neutrinos sökväg, videoläge och argument för varje spel.
+  HINT_OSD_DEFAULTS_BUTTON: Konsolspråk, skärmstorlek och videoläge som skickas till spelen.
+  HINT_SETTINGS_SOURCE: Global använder de delade inställningarna; Per spel behåller dem bara för det här spelet.
+  HINT_PADMACRO_TOGGLE: Medan knappen hålls saktar bara ner spaken medan du håller knappen; Växlas med knapp slår på och av det.
+  HINT_PADEMU_GLOBAL: DualShock 3/4 via USB eller Bluetooth, och multitap, för varje spel.
+  HINT_PADMACRO_GLOBAL: Spakfördröjning, axelinvertering och turbo för varje spel.
+  HINT_COVERFLOW_DIM: Gör sidoomslagen mörkare.
+  HINT_OSD_ENABLE: Skickar inställningarna nedan till spelet. Av använder konsolens egna.
+  HINT_OSD_TVASPECT: TV-form som skickas till spelet.
+  HINT_OSD_VMODE: Videoläge som skickas till spelet.
+  DNAS_ID: DNAS-ID
+  THEME_VIEW: "Temavy"
+  HINT_THEME_VIEW: "Så visar temat dina spel: List, Coverflow med 3 eller 5 omslag, PSBBN Flow, Grid eller Grid (7x2) med 14 omslag per sida. Håll L3 intryckt på huvudsidan för att byta. Teman utan den vyn använder sin standardvy."
+  BOTH: Båda
+  NET_READ_ONLY_VMC: "Den här UDPBD/UDPFS-servern är skrivskyddad, så inget VMC kan användas på den. Spelet sparar på det riktiga minneskortet."
+  SETNAV_DEVICES: "Enheter"
+  SETNAV_THEME_ART: "Tema och omslag"
+  SETNAV_PS2_GAMES: "PS2-spel"
+  SETNAV_PS1_GAMES: "PS1-spel"
+  SETNAV_SOUND: "Ljud"
+  SETNAV_SYSTEM: "System"
+  SETNAV_ABOUT_LIBRARY: "Hur spellistorna ser ut och vad de visar, vad som händer vid start och de sparade listorna."
+  SETNAV_ABOUT_DEVICES: "Vilka enheter, kort och sidor RiptOPL startar, vilken sida den öppnas på och var på enheterna den letar."
+  SETNAV_ABOUT_NETWORK: "PS2:ans egen adress och servern som nätverksspelen kommer från."
+  SETNAV_ABOUT_DISPLAY: "Videoläge, skärmposition och textstorlek."
+  SETNAV_ABOUT_THEME: "Temat, omslag och bakgrunder."
+  SETNAV_ABOUT_PS2: "Hur PS2-spel startas, och återställning i spelet."
+  SETNAV_ABOUT_PS1: "POPSTARTER och Ember, de två sätten att spela PS1-spel."
+  SETNAV_ABOUT_CONTROLLER: "Menyknappar, vibration och kontrollalternativ för spel."
+  SETNAV_ABOUT_SOUND: "Menyljud, musik och deras volym."
+  SETNAV_ABOUT_SYSTEM: "Språk, vart Avsluta leder, föräldralåset och var inställningarna sparas."
+  SETNAV_LISTS: "Listor"
+  SETNAV_STARTUP: "Uppstart"
+  SETNAV_SPEED: "Sparade listor"
+  SETNAV_START_MODES: "Startlägen"
+  SETNAV_FOLDERS: "Mappar"
+  SETNAV_CONNECTION: "Anslutning"
+  SETNAV_THIS_CONSOLE: "Den här konsolen"
+  SETNAV_SERVER: "Server"
+  SETNAV_SCREEN: "Skärm"
+  SETNAV_TEXT: "Text"
+  SETNAV_ARTWORK: "Omslag"
+  SETNAV_BACKGROUND: "Bakgrund"
+  SETNAV_STARTING: "Spelstart"
+  SETNAV_IGR: "Återställ i spel"
+  SETNAV_DRIVERS: "Drivrutiner"
+  SETNAV_GENERAL: "Allmänt"
+  SETNAV_UNSAVED: "Ej sparat"
+  SETNAV_CHANGE: "Ändra"
+  SETNAV_CATEGORIES: "Kategorier"
+  SETNAV_NOTHING_HERE: "Inget att ställa in här med de nuvarande valen."
+  GAME_READ_BUFFER: "Läsbuffert i spel"
+  CACHE_GAME_LIST: "Kom ihåg spellista"
+  HINT_GAMELISTCACHE: "På: den här enheten öppnas med spellistan som sparades förra gången, så spelen visas snabbare. När du har lagt till eller tagit bort spel på en dator, tryck SELECT i spellistan för att läsa enheten igen. Av (standard): läser enheten vid varje start. Används inte när mappbläddring är på, utom i nätverket."
+  GLC_HDD_APA: "      Intern HDD (APA)"
+  ADV_HDD_CACHE: "      Intern HDD (APA)"
+  ADV_SMB_CACHE: "      Nätverk (SMB/NFS)"
+  VCD_USB_MODE_EXFAT: exFAT
+  VCD_USB_MODE_FAT32: fat32
+  BDMA_SRC_ILINK: iLink
+  BDMA_MODE_ILINK: iLink
+  RA_NA_HDD: HDLoader-spel har ingen avbildsfil att hasha
+  RA_NA_HDD2: Bygg .wl-filen i xeRAbora och lägg den i RA/ på utdelningen
+  HINT_POPS_GAMEID_DIR: Döp varje spels sparmapp efter skivans ID, t.ex. POPS/SLUS_123.45/. Kopiera först dit dess SLOT0/SLOT1.VMC.
+  HINT_POPS_DISCS_DIR: En sparmapp för alla skivor i ett spel, från POPS/DISCS_DIR.TXT på servern. Kopiera först dit dess SLOT0/SLOT1.VMC.
+  HINT_POPS_CHEATS_WS: Läs CHEATS_WS.TXT i stället för CHEATS.TXT när spelmappen har en.
+  POPS_PATHMAP_ERR: Kunde inte skriva mc?:/POPSTARTER/PATHMAP.INI (kräver en POPSTARTER-mapp, högst 512 byte).
+  HINT_AUTO_CREATE_VMC: Utan kort i plats 1 skapas ett 8 MB-kort på spelets enhet och tilldelas. Befintliga kort behålls. Inte tillgängligt för HTTP- eller interna HDD-spel under Neutrino.
+  AUTO_VMC_TIMEOUT: Skapandet av VMC blev inte klart. Starten avbröts.
+  AUTO_VMC_INVALID: Spelets befintliga VMC kan inte användas av denna laddare. Det behölls. Välj ett kort i Spelinställningar.
+  AUTO_VMC_STILL_RUNNING: VMC skapas fortfarande. Stanna i menyn och vänta innan du försöker igen.
+  NEUTRINO_DVR_QUICKBOOT: DVR-start kräver omstart i PSX-läge. Ta bort aktiva -qb-alternativ.
+  NEUTRINO_DVR_FILE_MISSING: DVR-tillägget för Neutrino är ofullständigt. En nödvändig fil saknas eller sökvägen är för lång
+  ERR_VMC_LBA_RANGE_CONTINUE: VMC %s i plats %d ligger utanför det diskområde den inbyggda kärnan stöder. Fortsätta utan detta kort?
+  ERR_VMC_LAYOUT_CONTINUE: Disklayouten för VMC %s i plats %d kunde inte verifieras. Fortsätta utan detta kort?
+  ERR_VMC_PFS_LIMIT_CONTINUE: VMC %s i plats %d överskrider den inbyggda kärnans gräns för PFS-blockkarta. Fortsätta utan detta kort?
+  VMC_PFS_LIMIT_ON_CREATE: VMC skapat, men HDD:n lagrade det i fler delar än den inbyggda kärnan kan hantera, så det hoppas över vid start och det riktiga kortet används. Frigör utrymme på OPL-partitionen och skapa det igen.
+  MODE8: Läge 8
+  HINT_MODE8: Långsam läsning -- noggrann läsning begränsad till CD-hastighet (~900KB/s) för DVD-spel vars ljud går sönder i läge 1
+  BDMA_ERR_OLD: Enhetens POPS-mapp har gamla BDMA-drivrutiner -- kopiera denna versions POPS-mapp dit.
+  NEUTRINO_VMC_FRAG_BUDGET_CONTINUE: Spel- och VMC-filer använder %d/%d fragment, vilket överskrider Neutrinos gemensamma gräns. Hoppa över VMC %s och använd det fysiska minneskortet i plats %d?
+  VMC_REBUILD: Bygg om
+  HINT_VMC_REBUILD: Kopierar kortet till en obruten fil som den inbyggda kärnan kan använda. Kräver ledigt utrymme för en kopia medan det pågår.
+  VMC_FILE_NEEDS_REBUILD: För fragmenterat för den inbyggda kärnan
+  VMC_REBUILD_CONFIRM: Bygga om detta VMC? Sparfilerna kopieras till en ny fil i ett stycke och kontrolleras byte för byte innan den ersätter kortet. Ingen säkerhetskopia görs.
+  VMC_REBUILD_DONE: VMC ombyggt i ett stycke.
+  VMC_REBUILD_NO_ROOM: Inte tillräckligt med obrutet ledigt utrymme för att bygga om detta VMC. Inget ändrades. Frigör utrymme på enheten och försök igen.
+  VMC_REBUILD_FAILED: VMC kunde inte byggas om. Inget ändrades.
+  VMC_REBUILD_ABORTED: Ombyggnaden avbröts. Inget ändrades.
+  VMC_REBUILD_STUCK: VMC kopierades men kunde inte bytas in. Dina sparfiler finns i .new-filen i VMC-mappen -- om kortet inte kommer tillbaka, byt namn på filen till .bin på en dator.
+  VMC_REBUILD_UNSYNCED: VMC byggdes om, men HDD:n kunde inte bekräfta att ändringen sparades. Kontrollera kortets sparfiler innan du litar på det.
+  EMBER_SELECT_DISC: Välj startskiva
+  EMBER_DISC_ENTRY: 'Skiva %d: %s'
+  EMBER_DISCS_INVALID: Kunde inte läsa discs.txt. Ange ett CUE-filnamn per rad (upp till 16), med alla skivor i spelmappen.
+  EMBER_DISC_ARGS_TOO_LONG: Den valda skivans startargument är för långt. Korta spelmappen eller CUE-filnamnet.
+  VMC_SAVES: Sparfiler
+  HINT_VMC_SAVES: Sparfilerna på detta kort. Kopiera dem till en mapp på enheten, kopiera tillbaka sparfiler eller ta bort en.
+  VMC_ON_CARD: På kortet
+  HINT_VMC_ON_CARD: Välj en sparfil på kortet med Vänster och Höger, sedan Kopiera ut eller Ta bort.
+  VMC_FREE: Ledigt
+  VMC_IN_FOLDER: I mappen
+  HINT_VMC_IN_FOLDER: Välj en sparmapp eller .psu-fil med Vänster och Höger, sedan Kopiera in.
+  VMC_FOLDER: Mapp
+  VMC_EXPORT: Kopiera ut
+  HINT_VMC_EXPORT: Kopierar den valda sparfilen till mappen, som en egen sparmapp. Kortet ändras inte.
+  VMC_IMPORT: Kopiera in
+  HINT_VMC_IMPORT: Kopierar den valda sparmappen eller .psu-filen till kortet.
+  HINT_VMC_SAVE_DELETE: Tar bort den valda sparfilen från kortet.
+  VMC_SAVE_EXPORTED: '%s kopierades till %s.'
+  VMC_SAVE_IMPORTED: '%s kopierades till kortet.'
+  VMC_SAVE_DELETE_CONFIRM: Ta bort %s från detta kort? Det kan inte ångras.
+  VMC_SAVES_ERR_NOT_CARD: Denna fil är inte en PS2-minneskortsavbild som kan läsas.
+  VMC_SAVES_ERR_READ_ONLY: Denna kortavbild har ECC-data (ett PCSX2-kort). Dess sparfiler kan kopieras ut, men den kan inte ändras här.
+  VMC_SAVES_ERR_NO_ROOM: Det finns inte tillräckligt med ledigt utrymme på kortet för denna sparfil.
+  VMC_SAVES_ERR_EXISTS: En sparfil med det namnet finns redan.
+  VMC_SAVES_ERR_TOO_BIG: Denna sparfil är för stor för ett minneskort, har fler än 64 filer eller har ett namn längre än 32 tecken.
+  VMC_SAVES_ERR_WRITE: Sparfilen kunde inte skrivas. Är enheten full eller skrivskyddad?
+  VMC_SAVES_ERR_READ: Kortavbilden kunde inte läsas, eller dess tabeller är skadade.
+  FONT_SIZE: Teckenstorlek
+  HINT_FONT_SIZE: Storleken på vanlig menytext. Temateckensnitt med andra punktstorlekar behåller sin storlek.
+  GLYPH_SET: Knappsymboler
+  HINT_GLYPH_SET: Knappbilderna i tipsen. Tema använder temats egna (eller dess glyph_set-nyckel); de andra ersätter dem i alla teman.
+  GLYPHS_BUILTIN: Inbyggda
+  GLYPHS_STANDARD: Standard
+  GLYPHS_WHITE: Vita
+  RA_BADGE_POS: RA-märke i spellistan
+  RA_BADGE_PREFIX: Prefix
+  RA_BADGE_SUFFIX: Suffix
+  HINT_RA_BADGE_SUFFIX: Prefix sätter "RA " före namnet. Suffix sätter " [RA]" efter. Båda behåller bokstavsordningen.
+  HINT_SMB_PORT: 'Datorns SMB-port. Windows, Samba och en NAS använder 445. PS2 Servers: porten som dess kort visar. Markera den och tryck Triangel för att skriva in numret.'
+  NEUTRINO_DVR_BACKEND_OVERRIDE: DVR-start väljer sin egen backend. Ta bort -bsd= och -bsdfs= från globala och spelvisa Neutrino-argument.
+  RA_NEUTRINO_HDL_UNTRACKED: Neutrino spårar inte prestationer för HDD-spel (HD Loader). Startar utan prestationer. OPL-kärnan spårar dem.
+  MMCE_GAMEID_CARD_WAIT: MMCE förbereder spelets minneskort (%d s). Spelet startar när det är klart; START startar det nu.
+  POPS_FILES_MISSING: 'POPSTARTER behöver Sonys POPS-filer och dessa saknas: %s (i %s%s). Utan dem visar spelet svart skärm. Starta ändå?'
+  SORT_AZ: A till Ö
+  SORT_LAST_PLAYED: Senast spelat
+  VIEW_RECENT: Visar senast spelade
+  RANDOM_GAME: Slumpat spel
+  RANDOM_GAME_NONE: Inga spel på denna sida att välja bland.
+  ALL_GAMES: Alla spel
+  ALL_GAMES_LIST: Lista med alla spel
+  HINT_ALL_GAMES: En sida listar spelen från alla startade enheter, PS2, PS1 och appar tillsammans. Enhetsflikarna kliver åt sidan när deras spel finns där. Ett spel på två enheter visar båda enheternas namn. L3 växlar Alla, PS2, PS1, Appar, Favoriter och Senaste.
+  VIEW_ALL_GAMES: Visar alla spel
+  VIEW_FAVORITES: Visar favoriter
+  HIDE_GAME: Dölj spel
+  UNHIDE_GAME: Visa spelet igen
+  HIDE_GAME_CONFIRM: Dölja %s? Det försvinner från alla listor, även Alla spel och Favoriter. Inställningar > Bibliotek > Listor > Visa dolda spel listar det igen.
+  GAME_HIDDEN: 'Dolt: %s'
+  GAME_UNHIDDEN: 'Visas igen: %s'
+  HIDDEN_SAVE_FAILED: Listan med dolda spel kunde inte skrivas till spelets enhet. Är den skrivskyddad?
+  HIDDEN_NO_LIST: Denna enhet kan inte hålla en lista med dolda spel.
+  SHOW_HIDDEN_GAMES: Visa dolda spel
+  HINT_SHOW_HIDDEN_GAMES: Listar spelen som dolts med Dölj spel, så att ett kan visas igen från sin meny. Varje enhet har sin egen hidden.txt.
+  DELETE_GAME_PLAN: 'Ta bort %s? Försvinner: %d spelfil(er), %d inställningsfil(er), %d bild(er) och %d fuskfil(er). Behålls: dess VMC-sparfiler.'
+  DELETE_GAME_SHARED: En annan kopia av spelet finns på denna enhet, så dess inställningar, bilder och fusk behålls.
+  DELETE_GAME_LAST_CHECK: 'Sista kontroll: %s tas bort för gott och kan inte återställas. Ta bort det?'
+  GAME_DELETED: 'Borttaget: %s'
+  GAME_DELETED_PARTLY: '%s togs bort, men vissa av dess inställnings-, bild- eller fuskfiler kunde inte tas bort.'
+  GAME_DELETE_FAILED: '%s kunde inte tas bort. Är enheten skrivskyddad?'
+  POPS_COPY_OFFER: Sonys POPS-filer finns i %s. Kopiera %s till %s%s och starta?
+  POPS_COPYING: Kopierar %s...
+  POPS_COPY_FAILED: '%s kunde inte kopieras till %s%s. Är enheten full eller skrivskyddad?'
+  DRIVE_STATUS: Enhetsstatus
+  DRIVE_STATUS_SCANNING: Undersöker enheterna...
+  DRIVE_STATUS_SPACE: '%s ledigt av %s (%s, %s kluster)'
+  DRIVE_STATUS_EXFAT_HDD: intern HDD (exFAT)
+  DRIVE_STATUS_UNKNOWN: en enhet av okänd typ
+  DRIVE_STATUS_HDD: 'Intern HDD (APA): %s ledigt av %s'
+  DRIVE_STATUS_MC: 'Minneskort %d: %d KB ledigt'
+  DRIVE_STATUS_NONE: Ingen enhet är startad än. Starta en från dess sida, eller ställ den på Auto i Inställningar.
+  DRIVE_STATUS_SETTINGS: 'Inställningar: %s'
+  SAVE_DIAGNOSTICS: Spara diagnostik
+  HINT_SAVE_DIAGNOSTICS: Skriver vad RiptOPL noterat om handkontroller, enheter, MMCE-kort och de senaste starterna till DIAG.TXT i inställningsmappen. Skicka den med en felrapport.
+  DIAG_SAVED: Diagnostiken finns i %s.
+  DIAG_SAVE_FAILED: Diagnostiken kunde inte skrivas till %s. Är enheten skrivskyddad?
+  ERR_VMC_FRAGMENTS_CONTINUE: VMC %s består av %d fragment. Fortsätta med minneskortet i plats %d?
+  VMC_DEFRAGMENT_HINT: Säkerhetskopiera VMC till en dator, ta bort det från enheten och kopiera tillbaka det. Är det fortfarande fragmenterat, frigör utrymme och försök igen. Ta aldrig bort din enda kopia.
+  IGR_MENU: Meny i spelet (beta)
+  HINT_IGR_MENU: 'IGR-kombinationen pausar spelet under en meny: Fortsätt, Fusk, Avsluta spel, Stäng av. Endast OPL-kärnans spel på riktig PS2; där den inte kan rita lämnar kombinationen spelet som förut.'
+  IGR_ALT_COMBO: IGR-kombination
+  HINT_IGR_ALT_COMBO: 'Knapparna som lämnar ett spel (OPL-kärnans spel + Neutrino RA). Tryck för att spela in din egen: håll minst 3 knappar i 3 sekunder. Med egen kombination lämnas de vanliga åt spelet, och bara IGR-avstängningskombinationen (om satt) eller strömknappen stänger av.'
+  IGR_POWER_COMBO: IGR-avstängningskombination
+  HINT_IGR_POWER_COMBO: 'Av som standard. Tryck för att spela in knappar som stänger av konsolen från ett spel (OPL-kärnans spel + Neutrino RA): håll minst 3 knappar i 3 sekunder. Den måste skilja sig från IGR-kombinationen.'
+  IGR_POWER_COMBO_RECORD: Håll knapparna för din avstängningskombination (minst 3) i 3 sekunder. Håll enbart Triangel i 5 sekunder för att stänga av den. Håll enbart Cirkel i 5 sekunder för att avbryta.
+  IGR_COMBO_TAKEN: IGR-kombinationen och IGR-avstängningskombinationen måste använda olika knappar. Inget ändrades.
+  IGR_COMBO_RECORD: Håll knapparna för din IGR-kombination (minst 3) i 3 sekunder. Håll enbart Triangel i 5 sekunder för att återgå till den vanliga (L1+L2+R1+R2+Start+Select). Håll enbart Cirkel i 5 sekunder för att avbryta.
+  IGR_COMBO_USE_DEFAULT: Tillbaka till den vanliga kombinationen
+  IGR_COMBO_TURN_OFF: Stäng av
+  GRID_LAYOUT: Rutnätslayout
+  HINT_GRID_LAYOUT: 'Omslag per sida i rutnätsvyn: temats eget eller en förinställning. En 16:9-bild får plats med fler kolumner, och varje förinställning visar formen den har på bilden nu. Rutnät (7x2) behåller sin form.'
+  GRID_COMPACT: Kompakt
+  LIBRARY: Bibliotek
+  LIBRARY_PAGES: Sidor
+  HINT_LIBRARY: "Sidor ger varje enhet en egen flik. Lista med alla spel lägger spelen från alla startade enheter, PS2, PS1 och appar, på en sida."
+  VMC_EXPORT_PSU: Kopiera ut som PSU
+  HINT_VMC_EXPORT_PSU: Kopierar den valda sparfilen till mappen som en .psu-fil, det sparformat uLaunchELF, EMS och Apollo använder. Kortet ändras inte.
+  VMC_SAVES_ERR_PSU: Denna .psu-fil är avkortad eller inte en PS2-sparfil.
+  FILE_MANAGER: Filhanterare
+  FM_DRIVES: Enheter
+  FM_UP: .. (upp en mapp)
+  FM_PAGE: Sida %d av %d, %d poster
+  FM_EMPTY: Denna mapp är tom.
+  FM_CANT_OPEN: '%s kunde inte öppnas.'
+  FM_CLIP_COPY: 'Urklipp: %d att kopiera'
+  FM_CLIP_CUT: 'Urklipp: %d att flytta'
+  FM_MARKED: '%d markerade'
+  FM_PASTE: Klistra in här
+  FM_NEW_FOLDER: Ny mapp
+  FM_OPEN: Öppna
+  FM_COPY: Kopiera
+  FM_CUT: Klipp ut
+  FM_MARK: Markera
+  FM_UNMARK: Avmarkera
+  FM_PASTE_PSU: Klistra in som PSU
+  FM_NO_SAVES: Inget i urklippet är en sparmapp (en mapp med icon.sys).
+  FM_UNPACK_PSU: Packa upp PSU här
+  HINT_FM_ROW: Kryss öppnar en mapp eller visar vad som kan göras med en fil. Fyrkant markerar den. Triangel visar vad som kan göras med den. L1/R1 bläddrar, Cirkel går upp en mapp.
+  HINT_FM_PASTE: 'Kopierar eller flyttar urklippets innehåll till denna mapp. Ett namn som redan finns ersätts aldrig: det hoppas över och nämns. En sparmapp inklistrad på ett minneskort hamnar i kortets rot, och en .psu inklistrad där packas upp till sin sparfil.'
+  HINT_FM_NEW_FOLDER: Skapar en mapp här, med ett namn du skriver.
+  HINT_FM_COPY: Lägger de markerade posterna, eller denna om inga är markerade, i urklipp. Klistra in här kopierar dem.
+  HINT_FM_CUT: Lägger de markerade posterna, eller denna om inga är markerade, i urklipp. Klistra in här flyttar dem; var och en lämnar sin gamla plats först när den är hel på den nya.
+  HINT_FM_RENAME: Ger denna post ett nytt namn, skrivet på tangentbordet.
+  HINT_FM_DELETE: Tar bort de markerade posterna, eller denna om inga är markerade, mappar med allt innehåll. Du tillfrågas först.
+  HINT_FM_PASTE_PSU: 'Skapar en .psu-fil här av varje sparmapp i urklipp (en mapp med icon.sys): det sparformat uLaunchELF, EMS och Apollo använder. Sparfilerna själva ändras inte.'
+  HINT_FM_UNPACK_PSU: Packar upp denna .psu till sin sparmapp här. På ett minneskort hamnar sparfilen i kortets rot, där spelen letar.
+  HINT_FM_OPEN: Öppnar denna mapp.
+  HINT_FM_RUN: Startar denna ELF, som en app på Appar-sidan startar.
+  HINT_FM_MARK: Markerar denna post, så att Kopiera, Klipp ut och Ta bort gäller alla markerade. Fyrkant på en rad gör samma sak.
+  FM_DELETE_CONFIRM: Ta bort %s? Det kan inte ångras.
+  FM_DELETE_MARKED_CONFIRM: Ta bort de %d markerade posterna? Det kan inte ångras.
+  FM_WORKING: Kopierar %s... %d%%
+  FM_DELETING: Tar bort %s...
+  FM_FAILED: '%s: %s'
+  FM_ERR_EXISTS: Något med det namnet finns redan.
+  FM_ERR_INSIDE: En mapp kan inte läggas i sig själv.
+  FM_ERR_NAME: Det namnet kan inte användas här.
+  FM_ERR_READ: Det kunde inte läsas.
+  FM_ERR_WRITE: Det kunde inte skrivas. Är enheten full eller skrivskyddad?
+  FM_ERR_DELETE: Det kunde inte tas bort.
+  FM_ERR_DEEP: Dess mappar går för djupt.
+  FM_ERR_MEMORY: Det finns inte tillräckligt med minne.
+  FM_READ_ONLY: Slå på Skrivåtgärder i Inställningar för att ändra filer.
+  FM_RUN_HDD: En ELF på den interna HDD:n startas från Appar-sidan.
+  ALT_BACKGROUND: Alternativ bakgrund
+  HINT_ALT_BACKGROUND: Visar temats alternativa bakgrund (alt= i dess conf_theme.cfg) i stället för standardbakgrunden. Teman utan en sådan ändras inte.
+  VMC_KIND_SERIES: 'Seriekort: spelen i denna serie använder detta namn som standard, så sparfiler på det kan följa med mellan dem.'
+  VMC_KIND_GAME: 'Spelkort: döpt efter spelets ID.'
+  VMC_KIND_GENERIC: 'Allmänt kort: delas av alla spel som har samma allmänna kort.'
+  NEUTRINO_SMB_UNSUPPORTED: Denna Neutrino har inget SMB-stöd -- startar med OPL-kärnan.
+  NEUTRINO_SMB_PORT: Neutrino når SMB endast på port 445 -- startar med OPL-kärnan.
+  NEUTRINO_SMB_DIALECT: Denna server erbjuder inte SMB 3.0, som Neutrino behöver -- startar med OPL-kärnan.
+  NEUTRINO_SMB_VMC: Neutrino kan inte skriva ett VMC på SMB-utdelningen -- startar med OPL-kärnan.
+  NEUTRINO_SMB_LIMITS: Dessa SMB-inställningar ligger utanför Neutrinos gränser -- startar med OPL-kärnan.
+  MENU_ROW_CHANGED: Spellistan ändrades medan detta var öppet, så inget gjordes. Försök igen.
+  BOOT_THEME_WAIT: Väntan på tema vid start
+  HINT_BOOT_THEME_WAIT: 'Sekunder som startskärmen väntar på ditt sparade tema medan dess enhet startar. 0 = Av: menyn öppnas direkt och ditt tema visas så snart det hittas.'
+  PS1_DUPLICATES: PS1-dubbletter
+  HINT_PS1_DUPLICATES: 'Ett PS1-spel som är både en POPSTARTER-VCD och en Ember-avbild. Båda: två rader. Ember: bara Ember. POPSTARTER: bara VCD. Samma titel, utan hänsyn till skiftläge och inledande skiv-ID, är samma spel. Endast visning.'
+  PS1_DUPLICATES_BOTH: Båda
+  LIST_CFG_TEXT: Titel och beskrivning i listan
+  HINT_LIST_CFG_TEXT: 'Titel och beskrivning från spelets CFG som ett tema visar bredvid spellistan. Tema: som temat ställer in dem. På: visas även om temat stänger av dem. Av: dolda. Infosidan visar dem i båda fallen.'
+  APP_HANDOFF_PATH: Sökväg som lämnas till appen
+  HINT_APP_HANDOFF_PATH: 'Äldre: BDM-appar får massN:/...; andra enheter behåller sina vanliga sökvägar. Typad: stödda BDM-appar får usbN:/..., ataN:/..., ilinkN:/... eller mx4sioN:/... när den identifierats, annars massN:. Bara sökvägen till appen ändras; ELF-laddningen är oförändrad. Per app-cfg: HANDOFFPATH=LEGACY eller TYPED.'
+  APP_HANDOFF_LEGACY: Äldre (mass)
+  APP_HANDOFF_TYPED: Typad (usb0:, ata0:)
+  CONSOLE_ILINK_ID: Konsolens i.LINK-ID
+  HINT_CONSOLE_ILINK_ID: Endast inbyggda OPL-kärnan; Neutrino ignorerar det. Ange 16 hexadecimala siffror i byteordning. Tomt eller bara nollor använder denna konsols ID. Ändrar inte i.LINK-lagringshårdvara.
+  INVALID_CONSOLE_ILINK_ID: Konsolens i.LINK-ID måste vara tomt eller exakt 16 hexadecimala siffror (0-9, A-F). Inställningarna sparades inte.
+  LAUNCH_CONSOLE_ILINK_ID_FALLBACK: Det lagrade i.LINK-ID:t för konsolen är ogiltigt och ignorerades. Spelet använder konsolens riktiga ID.
+  NETWORK_SMB2_FALLBACK: '%d: SMB2-drivrutinen laddades inte. Bläddrar med SMBv1 i stället till nästa start.'
+  NETCFG_PROTOCOL: Protokoll
+  NETCFG_ACCESS: Åtkomst
+  NETCFG_SMB_VERSION: SMB-version
+  BDM_DEVICES_START_MODE: Startläge för BDM-enheter
+  SOURCE_BDM_HDD: '      Intern HDD (exFAT)'
+  SOURCE_USB: '      USB'
+  SOURCE_MX4SIO: '      MX4SIO'
+  SOURCE_PCCF: '      PC CARD CF (experimentell)'
+  SOURCE_DVR: '      DESR DVR (experimentell)'
+  SOURCE_ILINK: '      iLink'
+  NET_CONNECTIVITY: Nätverksanslutning
+  SOURCE_NET_PROTOCOL: '      Protokoll'
+  APPS_START_MODE: Startläge för Appar-sidan
+  FAV_START_MODE: Startläge för Favoriter-sidan
+  VCD_LIST_SETTINGS: Inställningar för VCD-spellistan
+  MMCE_SEND_GAMEID: Skicka GameID vid start
+  DISCART: Skivbild
+  BGART: Bakgrundsbild
+  ART_DELAY: Bildfördröjning
+  APPLYGAMEID_BARCODE: Visa GameID-streckkod (Pixel FX)
+  NEUTRINO_ADV_ARGS: Avancerade Neutrino-argument
+  ADV_HDD_SPINDOWN: HDD-nedvarvning
+  ADV_BDM_CACHE: '      USB, MX4SIO, iLink, UDPBD'
+  SEL_COLORED: 'Markering: färgad'
+  HINT_SEL_COLORED: Ritar den markerade raden i markeringsfärgen. Av ritar den i samma färg som de andra raderna.
+  SEL_CURSOR: 'Markering: markör'
+  HINT_SEL_CURSOR: Ritar den lilla stapeln vid vänsterkanten av den markerade raden. Teman som stryker under raden har ingen markör.
+  SEL_HIGHLIGHT: 'Markering: framhävning'
+  HINT_SEL_HIGHLIGHT: Ritar stapeln bakom den markerade raden, eller linjen under den i teman som använder en.
+  SHOW_LEGEND: Visa förklaring
+  HINT_SHOW_LEGEND: Visar knappförklaringen längst ned i menyn och på infosidan. Av döljer den i alla teman; knapparna fungerar ändå.
+  WALLPAPER: Egen bakgrundsbild
+  HINT_WALLPAPER: Ritar wallpaper.png från mappen där dina inställningar sparas bakom menysidorna, i alla teman. Högst 512x512, 8-bitars palett (256 färger).
+  AMBIENT_EFFECTS: Stämningseffekter
+  HINT_AMBIENT_EFFECTS: Visar den sömlösa kristalljusscenen, plus en kort sammanstrålning vid start. Av behåller statiska bakgrunder och den ursprungliga starttoningen.
+  WALLPAPER_MISSING: 'Egen bakgrundsbild: ingen wallpaper.png i inställningsmappen. Temats bakgrund visas.'
+  WALLPAPER_REJECTED: 'Egen bakgrundsbild: wallpaper.png får vara högst 512x512 med 8-bitars palett (256 färger). Temats bakgrund visas.'
+  POPSTARTER_SMB_V1: POPSTARTER ansluter med SMBv1 för detta spel. Servern i POPSTARTER:s nätverksinställningar måste acceptera SMBv1.
+  EXIT_MENU: Avsluta till
+  HINT_EXIT_MENU: 'PS2-webbläsare: öppnar webbläsaren och behåller kortets menyprogram (FMCB, OSDMenu) när det går. OSDSYS (hoppa över uppdatering): konsolens meny utan kortets menyprogram. OSDSYS (med uppdatering): konsolens egen avslutning. BOOT-val: kör den angivna ELF från mc0:/BOOT, sedan mc1:/BOOT vid behov.'
+  EXIT_MENU_CONSOLE: OSDSYS (med uppdatering)
+  EXIT_MENU_BROWSER: PS2-webbläsare
+  EXIT_MENU_OSDSYS_SKIPMC: OSDSYS (hoppa över uppdatering)
+  CONFIRMATION_EXIT_APP: Avsluta RiptOPL?
+  UPDATE_CHECK: Sök efter uppdateringar
+  UPDATE_CHECKING: Söker efter uppdateringar...
+  UPDATE_NEWEST: Du har den senaste versionen (%d).
+  UPDATE_AGAIN: Ladda ned den igen ändå?
+  UPDATE_AVAILABLE: Version %d finns (du har %d). Ladda ned och installera?
+  UPDATE_DOWNLOADING: Laddar ned uppdateringen... %d KB
+  UPDATE_DONE: Uppdaterad till version %d. Den startar nästa gång du öppnar RiptOPL.
+  UPDATE_ERR_PLACE: Kunde inte identifiera den körande ELF-filen för en säker uppdatering. Starta den från minneskort, MMCE, USB/exFAT eller en fullständig APA-partitionssökväg.
+  UPDATE_ERR_UNVERSIONED: Denna version har inget versionsnummer att jämföra med utgåvan. Ladda ned utgåvan från GitHub i stället.
+  UPDATE_ERR_NETBUSY: Nätverket används av UDPBD eller UDPFS. Välj SMB, HTTP eller Av som nätverksprotokoll, starta om RiptOPL och försök igen.
+  UPDATE_ERR_NETWORK: Inget nätverk. Kontrollera kabeln och nätverksinställningarna.
+  UPDATE_ERR_CLOCK: Ställ konsolens klocka under Datum och tid i huvudmenyn. Säkra anslutningar kräver den.
+  UPDATE_ERR_GITHUB: Säker anslutning till GitHub misslyckades (fel %d).
+  UPDATE_ERR_WRITE: Kunde inte skriva uppdateringen. Är enheten full? RiptOPL ändrades inte.
+  UPDATE_ERR_VERIFY: Nedladdningen matchade inte utgåvans kontrollsumma. RiptOPL ändrades inte.
+  UPDATE_ERR_SWAP: Kunde inte ersätta ELF-filen. Om RiptOPL inte startar, kopiera den till enheten igen.
+  UPDATE_ERR_RESTORE: Kunde inte ersätta ELF-filen eller återställa den. Den gamla är %s.BAK bredvid. Byt tillbaka namnet med en filhanterare.
+  DATE_TIME: Datum och tid
+  HINT_DATE_TIME: Ställer konsolens klocka, i den tidszon som valts i konsolens systeminställningar.
+  DATE: Datum
+  TIME: Tid
+  DATE_TIME_ERROR: Klockan ställdes inte. Kontrollera datumet och försök igen.
+  DATE_TIME_SYNC: Ställ från internet
+  HINT_DATE_TIME_SYNC: Ställer konsolens klocka från internet. Raden Tidszon avgör hur den visas.
+  DATE_TIME_SYNCING: Hämtar tiden från internet...
+  DATE_TIME_SYNCED: Klockan ställdes från internet.
+  DATE_TIME_SYNC_ERROR: Ingen tidsserver svarade. Kontrollera kabeln och nätverksinställningarna och försök igen.
+  CAT_NFS_SERVER: '- NFS-server -'
+  NFS_EXPORT: NFS-export
+  HINT_NFS_EXPORT: Exporten på NFS-servern, till exempel /srv/ps2, eller / för hela servern. RiptOPL talar NFS version 4.0 på port 2049.
+  NFS_WRITES: NFS-skrivning
+  HINT_NFS_WRITES: 'Av: RiptOPL läser bara exporten, oavsett vad servern tillåter, håller spelinställningar bredvid sina egna och använder inget VMC där. På: namnbyte, borttagning, sparning och VMC på exporten, där servern tillåter.'
+  NFS_ERROR_CONN: '%d: Kan inte ansluta till NFS-servern. Den måste erbjuda NFS version 4.0 på port 2049.'
+  NFS_ERROR_ACCESS: '%d: NFS-servern nekade denna PS2.'
+  NFS_ERROR_EXPORT: '%d: Kan inte öppna NFS-exporten. Kontrollera NFS-export och serveradressen.'
+  NFS_NEUTRINO_UNSUPPORTED: Denna Neutrino har inget NFS-stöd -- startar med OPL-kärnan.
+  NEUTRINO_NFS_VMC: Neutrino kan inte skriva ett VMC på NFS-exporten -- startar med OPL-kärnan.
+  NFS_LIMITS: Dessa NFS-inställningar ligger utanför Neutrinos gränser -- startar med OPL-kärnan.
+  NFS_READ_ONLY_VMC: NFS-skrivning är av, så inget VMC kan användas på exporten. Spelet sparar till det riktiga minneskortet.
+  NFS_NO_PS1: POPSTARTER kan inte starta via NFS. Använd Ember eller SMB för detta spel.
+  NFS_EMBER_NO_SAVES: NFS-skrivning är av, så Ember kan inte spara minneskortsdata i spelets mapp.
+  EXIT_MENU_BOOT2: mc?:/BOOT/BOOT2.ELF
+  EXIT_MENU_BOOT: mc?:/BOOT/BOOT.ELF
+  POPSTARTER_MMCE_TWO_CARDS: POPStarter använder MMCE plats 1 medan det är anslutet. Ta bort det kortet för att starta spelet från plats 2.
+  L3_VIEW_FILTER: Vy/Filter
+  L3_HOLD_FOR_THEME: Håll för tema
+  L3_TAP_FOR_FILTER: Tryck för filter
+  UPDATE_OPEN_CLOCK: Sök efter uppdateringar behöver PS2-klockan. Öppna Datum och tid nu?
+  UPDATE_ERR_CONNECT: Kunde inte ansluta till GitHub (fel %d). Kontrollera nätverkets DNS och internetåtkomst.
+  UPDATE_ERR_CERTIFICATE: Kunde inte verifiera GitHubs certifikat (fel %d). Kontrollera Datum och tid i huvudmenyn.
+  UPDATE_ERR_RESPONSE: GitHub gav ett oanvändbart uppdateringssvar (fel %d).
+  UPDATE_ERR_TIMEOUT: Uppdateringsbegäran till GitHub tog för lång tid (fel %d).
+  THEME_SETTINGS: Temainställningar
+  LAYOUT_SETTINGS: Layoutinställningar
+  HINT_LAYOUT_SETTINGS: Justera Coverflow-storlek, animering och nedtoning, eller välj en rutnätslayout.
+  UPDATE_RELAUNCH: Starta den nu?
+  UPDATE_RELAUNCH_FAILED: Uppdateringen är installerad. Öppna RiptOPL igen från din startare.
+  UPDATE_ERR_METADATA: ELF-filen installerades, men version.txt kunde inte skrivas (fel %d). Sök efter uppdateringar för att försöka igen med bara den filen.
+  UPDATE_METADATA_RETRY: Skriver version.txt...
+  PROJECT_HOME: 'Projektets hemsida:'
+  TIME_ZONE: Tidszon
+  HINT_TIME_ZONE: Konsol följer tidszonen och sommartiden i konsolens systeminställningar. Välj en annan för att visa klockan i den zonen i stället.
+  TIME_ZONE_CONSOLE: Konsol
+  SUMMER_TIME: Sommartid
+  HINT_SUMMER_TIME: Lägger till en timme till den valda tidszonen.
+  RA_GAME_OFF: RetroAchievements av
+  HINT_RA_GAME_OFF: Starta detta spel utan RetroAchievements. Spelet startar som när RetroAchievements är avstängt. Andra spel behåller det.
+  GLC_UDPBD: '      UDPBD'
+  GLC_MMCE: '      MMCE'
+  GLC_NETWORK: '      Nätverk (SMB/NFS)'
+  GLC_UDPFS: '      UDPFS'
+  COVER_SHAPE: Omslagsform
+  HINT_COVER_SHAPE: 'Blandad ritar varje omslag i sin egen ruta. PS2, PS1 eller APP ritar alla omslag i den rutan, bilden beskuren: i PS2 förlorar PS1-bilder sin logoremsa till vänster; i PS1 förlorar PS2-bilder sitt logoband upptill.'
+  COVER_ART_SOURCE: Omslagsbild
+  HINT_COVER_ART_SOURCE: Normal använder ART/<game ID>_COV. PSBBN använder de fyrkantiga PSBBN Art Database-bilderna i ART/PSBBN/<game ID>.png, som LUNA gör, och Normal-omslaget för spel som saknar en där. Beskär klipper bort logoremsan från alla Normal-omslag och fyller ett PS2-fodrals ruta med vart och ett.
+  APPS_ART_SOURCE: Bildkälla för appar
+  HINT_APPS_ART_SOURCE: 'Var APPAR-bilderna kommer ifrån. Appens enhet läser dem från enheten varje app ligger på. Alla andra val läser varje apps bilder från den enhetens ART-mapp och startar enheten första gången de behövs om dess startläge är Manuell. En enhet som är Av startas inte: appens egen enhet används.'
+  RA_NETPAD: RA-nätverkshandkontroll (experimentell)
+  HINT_RA_NETPAD: 'Knappar från xeRAboras PAD-flik: i denna meny, och på port 1 i spårade spel efter 30 sekunder'
+  NETPAD_MODE: Nätverk (xeRAbora)
+  UPDATE_INSTALLING: Installerar... (%d / %d KB)
+  UPDATE_FINISHING_ELF: Slutför skrivningen av ELF-filen...
+  UPDATE_STALLED_RESTART: Nedladdningen av uppdateringen tog för lång tid före installationen. Starta om RiptOPL om konsolen fortfarande är upptagen.
+  DATE_TIME_SYNC_DNS: PS2:n har en nätverksadress men kunde inte slå upp tidsservrarna. Den behöver en väg till internet, som en kabel till routern eller till en dator som delar sin anslutning. Med statisk adress, kontrollera Gateway och DNS i Nätverksinställningar.
+  VCD_NAME_NOT_READABLE: POPSTARTER kan inte öppna ett namn med dessa tecken. Byt namn på spelet.
+  COLOR_SCHEME: "Färgschema"
+  HINT_COLOR_SCHEME: "Ställer in alla färger nedan på en gång. Anpassad behåller dina egna."
+  COLOR_CUSTOM: "Anpassad"
+  COLOR_RED: "Röd"
+  COLOR_GREEN: "Grön"
+  COLOR_PURPLE: "Lila"
+  COLOR_ORANGE: "Orange"
+  COLOR_TEAL: "Blågrön"
+  COLOR_PINK: "Rosa"
+  COLOR_GRAY: "Grå"
+  UPDATE_LANGUAGES_ASK: "Uppdatera även dina språkfiler så att de passar den här versionen?"
+  UPDATE_LANGUAGES_FAILED: "Språkfilerna kunde inte hämtas. De har inte ändrats."
+  UPDATE_LANGUAGES_PARTIAL: "Uppdaterade %d av %d språkfiler. De andra kunde inte skrivas."
+  NEUTRINO_SMB_PORT_WARN: "Neutrino når bara SMB på port 445. Neutrino startar ändå; når det inte utdelningen, ställ in spelet på OPL-kärnan."
+  NEUTRINO_NET_VMC_WARN: "Neutrino kan inte skriva en VMC på nätverksutdelningen. Starta Neutrino utan VMC? Sparningar hamnar då på minneskortet."
+  UPDATE_LANGUAGES_NONE: "Den här versionen har ingen av dina språkfiler. De har inte ändrats."
+  NFS_EMBER_EXPORT: "Ember-export"
+  HINT_NFS_EMBER_EXPORT: "Valfritt. En export med mappen EMBER för PS1-spel i Ember och deras ART-mapp: /export på samma server eller server:/export på en annan (IP-adress eller NetBIOS-namn). Tomt: Ember-spel läses från NFS-exporten."
+  NEUTRINO_FRAGMAP_FAILED: "Det gick inte att läsa var spelets filer ligger på enheten (fel %d). Kontrollera enheten på datorn; start avbruten."
+  DIAGNOSTICS_DEVICES: "Enheter"
+  DIAGNOSTICS_HARDWARE: "Hårdvara"
+  DIAGNOSTICS_EMBER: "Standardvärden för Ember"
+  HINT_DIAGNOSTICS_SECTION: "Välj raden och byt avsnitt med Vänster eller Höger. Välj den igen för att gå tillbaka till de andra raderna."
+  SMB_EMBER_SHARE: "Ember-utdelning"
+  HINT_SMB_EMBER_SHARE: "Valfritt. En andra utdelning på samma server, med samma användare och lösenord, som har mappen EMBER för PS1-spel i Ember och deras ART-mapp. Tomt: Ember-spel läses från utdelningen."
+  RA_PATCHES: "Spelpatchar"
+  RA_PATCH_NONE: "PC-klienten har inga patchar för den här spelversionen."
+  RA_PATCH_LOOKUP_FAILED: "Det gick inte att söka efter patchar. Kontrollera avbildningen och anslutningen till xeRAbora."
+  RA_PATCH_UNAVAILABLE: "Spelpatchar kräver en lokal PS2-avbildning och OPL-kärnan."
+  RA_PATCH_REMOVE: "Patchkatalogen är inte tillgänglig. Ta bort de sparade patcharna?"
+  RA_PATCH_SAVED: "Patchar sparade."
+  RA_PATCH_REMOVED: "Sparade patchar borttagna."
+  RA_PATCH_SAVE_FAILED: "De sparade patcharna kunde inte uppdateras."
+  RA_PATCH_IMAGE_CHANGED: "Sparade patchar hoppades över. Kontrollera spelversionen i Spelpatchar."
+  RA_UDPFS_NEUTRINO_BAD_FORMAT: "Neutrino kan inte köra det här formatet. Välj <OPL> som spelets Loader Core för att spela utan prestationer."
+  RA_UDPFS_NEUTRINO_NOT_FOUND: "Neutrino-ELF hittades inte. Installera mappen neutrino från RA-paketet eller välj <OPL> för att spela utan prestationer."
+  ERR_FRAGMENTED_COUNT: "För fragmenterat för OPL-kärnan (%d fragment, gräns %d) -- defragmentera på datorn; start avbruten."
+  ERR_GAME_FILE_EMPTY: "Spelfilen på enheten är tom. Kopiera den igen; start avbruten."
+  MODE9: "Läge 9"
+  HINT_MODE9: "Sökfördröjning -- väntar lika länge som en riktig skiva (cirka 60-400 ms efter avstånd) före en läsning som hoppar, för spel som kraschar eller tappar ljudet på snabba enheter. Alltid på för Tales of the Abyss (USA)"
+  UPDATE_ERR_ART_BUSY: "Omslagen laddas fortfarande. Försök med uppdateringen igen när de är klara."
+  UPDATE_ERR_IO_QUEUE: "Uppdateringen kunde inte starta eftersom I/O-kön är upptagen. Försök igen."
+  ENABLEPNACH: "PCSX2 .pnach-patchar"
+  HINT_ENABLEPNACH: "Använd PCSX2 .pnach-patchar från PATCHES/ på den här ELF-filen, utan mastercode."
+  NEUTRINO_SMB_PORT_CONFIRM: "Neutrino ansluter på port 445, inte på den inställda SMB-porten. Servern måste erbjuda passande SMB där. Prova Neutrino ändå?"
+  NETWORK_STARTUP_ERROR_DIALECT: "%d: SMB-servern godtar ingen SMB-version som RiptOPL talar (2.0.2 till 3.0.2). Sätt dess minimum till SMB2 eller SMB3_00, inte SMB3 (bara 3.1.1)."
+  CRT_FILTER: "CRT-filter"
+  HINT_CRT_FILTER: "Ritar bildlinjer över menyn för ett CRT-utseende på platta skärmar. Spel ändras inte."
+  CLOCK_SECONDS: "På, med sekunder"
+  SHOW_TEMPERATURE: "Konsolens temperatur"
+  HINT_SHOW_TEMPERATURE: "Visar konsolens temperatur (sensorn i CD/DVD-styrkretsen) i startmenyn och där temat placerar den. Vissa konsoler lämnar inget värde."
+  MODE10: "Läge 10"
+  HINT_MODE10: "Endast Neutrino -- snabba skivläsningar (-gc=0). Kan hjälpa spel som hackar eller laddar långsamt"
+  SHOW_CLOCK_MENUS: "Klocka"
+  HINT_SHOW_CLOCK_MENUS: "Visar tiden i startmenyn samt datum och tid på huvudmenyn där temat placerar dem (DateTimeText). Använder tidszonen från Datum och tid."
+  LANG_CACHE_ASK: "Spara en lokal kopia av språket för användning utan nätverk?"
+  LANG_CACHE_FAILED: "Språket kopierades inte. Kontrollera ledigt utrymme eller kopiera språket bredvid ELF-filen. Ditt val gäller fortfarande."
+  LANG_CACHE_FONT_MISSING: "Språket sparades, men inte dess typsnitt. Utan nätverk kan tecken saknas. Kopiera typsnittet bredvid språkfilen."
+  LANG_CACHE_FONT_ASK: "Kopiera även dess eget typsnitt? Nej sparar plats; utan nätverk kan tecken saknas."
+  PANELCOLOR: "Menyruta"
+  HINT_PANELCOLOR: "Färgen på rutorna bakom menyer och listor. Tills du ändrar den följer den Bakgrundsfärg. Återställ Färger återgår till det."
+  PANEL_OPACITY: "Menyrutans täckning"
+  HINT_PANEL_OPACITY: "Hur täta rutorna bakom menyer och listor är. Lägre låter bakgrunden synas igenom."
+  POPS_UDPFS_NET_ERR_IO: "Fel vid skrivning av POPSTARTERs UDPFS-nätverksinställningar till minneskortet."
+  LAUNCH_NEUTRINO_DISC: "Starta skiva med Neutrino"
+  DISC_NEUTRINO_MISSING: "Neutrino hittades inte. Installera hela paketet eller ange Neutrino ELF Sökväg."
+  DISC_ESR_RUNTIME: "ESR-filerna är ofullständiga. Installera hela det uppdaterade Neutrino-paketet med alla tre ESR-modulerna."
+  DISC_NEUTRINO_ARGS: "Startargumenten passar inte skivläget eller är för långa. Kontrollera Inställning > PS2-spel > Neutrino."
+  PS1_ART_NAMING: "Namn på PS1-bilder"
+  HINT_PS1_ART_NAMING: "Both (standard) visar bilder efter filnamn direkt och läser det valda spelets skiv-ID. GameID använder bara skiv-ID. File/Folder Name använder filens eller mappens namn."
+  PS1_ART_BOTH_CONFIRM: "Båda sätten att namnge kan ge fler sökningar. Slå på Both?"
+  RETROPLORE_SETTINGS: "retrOPLore-inställningar"
+  HINT_RETROPLORE_SETTINGS: "Ställ in de gamla kompatibilitetslägena och extra argument för det här spelet."
+  RETROPLORE_SETTING_ARGS: "Sätt -gsm= eller -mc0=/-mc1= i de extra retrOPLore-argumenten."
+  RETROPLORE_SETTING_UNAVAILABLE: "Inställningen finns för kärnorna OPL och Neutrino."
+  RA_FLUSH: "RA: exakt minnesläsning"
+  HINT_RA_FLUSH: "Skriver datacachen till RAM före varje RA-läsning; kan kosta fart"
+  RA_PATCH_HARDCORE: "Patchar är avstängda i hardcore-läge. Stäng av hardcore i PC-klienten."
+  NET_UDPBD_OFF_HINT: "Nätverkets blockenhet är avstängd -- ställ först Nätverksanslutning på Auto eller Manuell under Enheter > Startlägen."
+  MANAGE_HIDDEN_GAMES: "Hantera dolda spel"
+  HIDDEN_MANAGER_EMPTY: "Inga spel att dölja på den här källan."
+  HIDDEN_MANAGER_SAVED: "Dolda spel uppdaterade (%d dolda)"
+  HIDDEN_MANAGER_SAVE_PROMPT: "Spara ändringarna för dolda spel?"
+  HIDDEN_MANAGER_TOGGLE: "Växla"
+  HIDDEN_MANAGER_SAVE: "Spara"
+  HIDDEN_MANAGER_COUNT: "%d / %d dolda"
+  HIDDEN_LIST_READ_FAILED: "En enhets lista över dolda spel kunde inte läsas, så dess spel saknas. Försök igen när enheten svarar."
+  HIDDEN_DEVICE_CHANGED: "Enheten byttes medan listan var öppen, så inget sparades på den."
+  HIDDEN_LIST_TOO_LONG: "En enhets hidden.txt är för stor: högst %d namn på upp till %d tecken, %d KB totalt. Dess spel saknas. Gör filen mindre på en dator och öppna Hantera dolda spel igen."
+  HIDDEN_LIST_UNREADABLE: "Listan över dolda spel på spelets enhet kunde inte läsas, så inget ändrades. Försök igen när enheten svarar."
+  HIDDEN_LIST_NO_MEMORY: "Minnet räcker inte till alla spel, så några saknas i listan. När du sparar ändras bara de spel som visas."
+  DATE_TIME_AUTO: "Ställ vid start"
+  HINT_DATE_TIME_AUTO: "Ställer konsolens klocka via internet varje gång RiptOPL startar, i bakgrunden. Inte med UDPBD eller UDPFS."
+  POPS_UDPFS_NET_MISMATCH: "POPSTARTERs UDPFS-inställningar på minneskortet passar inte det här nätverket, så spelet skulle inte hitta servern. Kortet säger PS2 %d.%d.%d.%d, RiptOPL använder %d.%d.%d.%d. Använda RiptOPLs adress för POPSTARTER också? Nej startar spelet med kortets inställningar."
+  POPS_UDPFS_SERVER_MISMATCH: "POPSTARTERs UDPFS-inställningar på minneskortet anger en annan server, så spelet kanske inte hittas. Kortet säger server %d.%d.%d.%d, RiptOPL är ansluten till %d.%d.%d.%d. Använda RiptOPLs server för POPSTARTER också? Nej startar spelet med kortets inställningar."
+  RA_PCGAMES: "Spel från datorn (experimentellt)"
+  HINT_RA_PCGAMES: "Starta ett spel från PC-klienten xeRAbora över nätverket (UDPFS)"
+  RA_PC_STARTING: "Startar ett spel från datorn"
+  RA_PC_START_FAILED: "Spelet kunde inte starta"
+  MMCE_GAMEID_NEUTRINO_CARD_WARNING: "GameID kan göra Neutrino-filer på det här minneskortet oåtkomliga. Lägg Neutrino på en annan enhet eller stäng av GameID om starten misslyckas."
+  IGR_HDD_PATH_INVALID: "IGR-sökvägen till den interna hårddisken har inte ett giltigt format. Använd hdd0:<partition>:pfs:/sökväg.elf för APA eller ata0:/sökväg.elf för en exFAT-hårddisk. IGR går annars till PS2-webbläsaren."
+  IGR_HDD_DRIVERS_MISSING: "Den här versionen saknar drivrutinerna för intern hårddisk som IGR-sökvägen kräver. Använd en full RiptOPL, en RiptOPLite med hårddisk eller en sökväg på mc0:/ eller mass:/. IGR går annars till PS2-webbläsaren."
+  UDPFS_SERVER: "UDPFS-server"
+  HINT_UDPFS_SERVER: "Valfri IP-adress till UDPFS-servern. Lämna 0.0.0.0 för att hitta den automatiskt. Spel med Neutrino använder alltid den första servern som svarar."
+  UDPFS_SERVER_CHANGED: "Spelet startades inte: en annan UDPFS-server svarade under förberedelsen. Ange din servers adress som UDPFS-server under Inställning > Nätverk och försök igen."
+  MMCE_BOOTCARD: "Ladda MMCE-BootCard"
+  MMCE_BOOTCARD_LOADED: "BootCard laddat"
+  MMCE_BOOTCARD_NO_CARD: "Inget MMCE-kort svarade"
+  NEUTRINO_DRIVE_LEFT_OUT: "Spelet startar utan den här filen för den virtuella HDD:n. Den måste ligga på samma enhet som spelet, och det kan inte vara den interna HDD:n, SMB eller NFS."
+  NEUTRINO_HDD: "Virtuell HDD"
+  HINT_NEUTRINO_HDD: "Ger det här spelet en PS2-hårddisk, för de få spel som använder en: filen HDD/hdd0.img på spelets egen enhet. Saknas den erbjuder RiptOPL att skapa den (inte på MMCE). Går inte på den interna HDD:n, SMB eller NFS."
+  NEUTRINO_DRIVE_CREATE: "Filen för det här spelets virtuella HDD finns inte än. Skapa en tom disk på 40 GB? Utan den startar spelet utan hårddisk."
+  NEUTRINO_DRIVE_CREATING: "Skapar den virtuella HDD:n..."
+  NEUTRINO_DRIVE_NOT_CREATED: "Den virtuella HDD:n skapades inte, så spelet startar utan den. Den behöver 40 GB ledigt utrymme. På en USB-, SD- eller iLink-enhet måste det vara i ett stycke och enheten måste vara exFAT."
+  PADEMU_DS4_CLONE: "Falsk DS4-lösning"
+  HINT_PADEMU_DS4_CLONE: "Startar falska DS4:or som en PC gör. Inställt globalt gäller det även i RiptOPL:s menyer."
+  EMBER_MMCE_GAMEID: "Ember-GameID till MMCE"
+  HINT_EMBER_MMCE_GAMEID: "Även Ember-spel skickar sitt GameID till de MMCE-kort som valts under Skicka GameID vid start, och korten byter då till det spelets minneskort. Behövs inte så länge Ember sparar i sina egna kortfiler."

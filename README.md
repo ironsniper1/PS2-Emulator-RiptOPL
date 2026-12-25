@@ -1,7 +1,7 @@
 # NES games in RiptOPL (PlayStation 2)
 
-A small NES emulator for the PlayStation 2, plus a patch that gives
-[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) an **NES tab** with box art. It works much like POPS does for
+A small NES emulator for the PlayStation 2, plus a version of
+[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) with an **NES tab** and box art. The full source of both is here. It works much like POPS does for
 PS1 games: put your games in a folder, pick one from the list, and the emulator starts with that game.
 
 ![The NES tab in RiptOPL, showing the included demo game](docs/nes-tab.png)
@@ -87,9 +87,6 @@ Super Mario Bros. 2 and Super Mario Bros. 3.
 
 You only need this to change the code. Both builds need Linux or WSL.
 
-The emulator's full source is here. RiptOPL's is not: it is a separate project, so this repository holds only the
-changes to it, and the steps below download the original and add them.
-
 ### The emulator
 
 Needs the [ps2dev](https://github.com/ps2dev/ps2dev) toolchain with PS2SDK and gsKit, and `PS2DEV`, `PS2SDK` and
@@ -114,25 +111,24 @@ python3 tests/make_demo.py demo.nes
 
 ### RiptOPL with the NES tab
 
-The patch is made for RiptOPL commit `8596171`. RiptOPL uses its own SDK, [ps2build](https://github.com/ps2build).
+The `RiptOPL` folder is the complete source of RiptOPL at commit `8596171` with the NES tab already added. It uses its
+own SDK, [ps2build](https://github.com/ps2build), which the first command downloads.
 
 ```sh
-git clone https://github.com/NathanNeurotic/RiptOPL.git
 cd RiptOPL
-git checkout 859617108e953362ebe9d2d4e40ff4b2bd72d6da
-git apply /path/to/this/repo/riptopl-nes/riptopl-nes.patch
-
 export PS2BUILD_HOME=$HOME/ps2build       # a folder that does not exist yet
 sh tools/ps2build_sdk.sh "$PS2BUILD_HOME"
 export PATH="$PS2BUILD_HOME:$PATH" PS2BUILD_TOOLCHAIN=gcc
 pip install -r requirements.txt
-python3 tools/assets.py all
+python3 tools/assets.py all               # downloads the translations and lwNBD
 python3 tools/build.py                    # writes build/bin/riptopl-packed.elf
 ```
 
-For a newer RiptOPL, `python3 riptopl-nes/apply.py <RiptOPL folder>` makes the same changes by looking for the
-surrounding code, and stops if something it expects has moved.
+RiptOPL's `ship` folder is left out. It holds compiled programs by other authors, such as Ember and POPSTARTER, which
+the build does not use; get them from [RiptOPL's own releases](https://github.com/NathanNeurotic/RiptOPL/releases).
 
+To see exactly what was changed, read [riptopl-nes.patch](riptopl-nes/riptopl-nes.patch). To add the NES tab to a
+newer RiptOPL, run `python3 riptopl-nes/apply.py <RiptOPL folder>`; it stops if something it expects has moved.
 ### Testing on a PC
 
 Copy `nes.elf` to `release/NES/` and `riptopl-packed.elf` to `release/`, add `.nes` files to `release/NES/`, then
@@ -145,7 +141,8 @@ double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 alread
 | `nes-emu/core` | The NES itself in portable C: CPU, picture, sound and cartridges. No PS2 code. |
 | `nes-emu/ps2` | The PS2 side: files, controllers, video, sound and saves |
 | `nes-emu/tests` | Tests for the core, a demo game generator and a command-line runner |
-| `riptopl-nes` | The RiptOPL changes, as a patch and as a script with the two new source files |
+| `RiptOPL` | The full source of RiptOPL with the NES tab in it |
+| `riptopl-nes` | Only the changes to RiptOPL, as a patch and as a script, for adding them to newer versions |
 | `release` | The player's guide, cover downloader and PC test |
 
 RiptOPL starts the emulator with `nes.elf <game.nes> -k -r=<elf>`. `-k` keeps RiptOPL's drivers running, so the drive
@@ -155,12 +152,13 @@ stays mounted, and `-r` names the program to return to.
 
 - [RiptOPL](https://github.com/NathanNeurotic/RiptOPL) by NathanNeurotic, a fork of
   [Open PS2 Loader](https://github.com/ps2homebrew/Open-PS2-Loader) by Ifcaro, jimmikaelkael and many others.
-  `riptopl-nes` holds changes to their work.
+  The `RiptOPL` folder is their work, modified here to add the NES tab. See its [credits](RiptOPL/CREDITS).
 - [PS2SDK, gsKit and the ps2dev toolchain](https://github.com/ps2dev)
 - Covers are downloaded from the
   [libretro thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System) collection
   and belong to their owners.
 
-Licensed under the Academic Free License version 3.0, the license RiptOPL uses. See [LICENSE](LICENSE).
+Licensed under the Academic Free License version 3.0, the license RiptOPL uses. See [LICENSE](LICENSE). Third-party parts
+inside `RiptOPL` keep their own licenses, which are next to their files.
 
 This is an unofficial fan project, not connected to or endorsed by Nintendo, Sony or the RiptOPL project.

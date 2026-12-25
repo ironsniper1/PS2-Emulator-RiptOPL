@@ -1,0 +1,497 @@
+{
+  "captured_on": "2026-11-21",
+  "edition": "RiptOPL",
+  "version": "v1.2.0-Beta-4310-e74731d-PS2BUILD-RiptOPL-LLVM",
+  "source_commit": "e74731d8030065ee2949445c329dc26b6f155e68",
+  "compiler": "llvm",
+  "elf_sha256": "f668ac016130a457340a6999b8e7a670916eb067c16bd7d3ad669851dac1fc37",
+  "emulator": "RIPPCSX2 2.9.96-rippcsx2.2",
+  "emulator_sha256": "10caa1405cb4b18495ff765a92693a9b26dcc7221335635ade38b4c83e6a6b85",
+  "scope": "Menu rendering and navigation with non-bootable game placeholders",
+  "processing": "Original emulator PNGs. No retouching or rescaling.",
+  "library": {
+    "kind": "non-bootable documentation placeholders",
+    "artwork_repository": "https://github.com/xlenore/ps2-covers",
+    "entries": [
+      {
+        "title": "Shadow of the Colossus",
+        "serial": "SCUS-97472",
+        "key": "SCUS_974.72",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SCUS-97472.jpg",
+        "cover_sha256": "e9845bbb667ba059716d9c4bc6d41af15916ecc967f33a7395e17ae01298e1cb",
+        "display_cover_sha256": "6079e8eeeec66a5c65e25e5d496bf6e539aee8001ac368e213e9d3617b7cb423"
+      },
+      {
+        "title": "God of War II",
+        "serial": "SCUS-97481",
+        "key": "SCUS_974.81",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SCUS-97481.jpg",
+        "cover_sha256": "84b5e736b9fdeb022af5f2737df287bf82d2cea6f229a050ba11a697347f48b5",
+        "display_cover_sha256": "6a3cc87642b7d785c8516fe031fe5bdeb58debf4c3ada4cf8d17cdbdbf1c45e3"
+      },
+      {
+        "title": "Gran Turismo 4",
+        "serial": "SCUS-97328",
+        "key": "SCUS_973.28",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SCUS-97328.jpg",
+        "cover_sha256": "972cc1c509049272c2fbcd0a44805daf5460ab7b787f476c216f1f8a7e21bfa3",
+        "display_cover_sha256": "97b91529523d89437cdb9771a60da31eea4be22f3fcb36404a138a0c8404f879"
+      },
+      {
+        "title": "Final Fantasy X",
+        "serial": "SLUS-20312",
+        "key": "SLUS_203.12",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20312.jpg",
+        "cover_sha256": "98facb34d509679f501a454a31c27af09f57862eccd85a5903928112c8b92faf",
+        "display_cover_sha256": "d7c247d8293205f9841e35288714741254414a456b6296825094b60662f135b8"
+      },
+      {
+        "title": "Kingdom Hearts II",
+        "serial": "SLUS-21005",
+        "key": "SLUS_210.05",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21005.jpg",
+        "cover_sha256": "d76d6fed63066cdb15a7b867e16a382ebbd29d76f4f037f8056c6a948b66c108",
+        "display_cover_sha256": "04455506d13317552eae0b4c1fc5cf362250e96e62a39975beaf7ec58b6d3e87"
+      },
+      {
+        "title": "Katamari Damacy",
+        "serial": "SLUS-21008",
+        "key": "SLUS_210.08",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21008.jpg",
+        "cover_sha256": "463cc1bd6c414d72e15d7ec5996e4ceb9a4b4cb785bed82004b8b2d22545f707",
+        "display_cover_sha256": "59b850222f6346e7df117a5151184150ddccbb2b0ea1e3f199871069eabec148"
+      },
+      {
+        "title": "Okami",
+        "serial": "SLUS-21115",
+        "key": "SLUS_211.15",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21115.jpg",
+        "cover_sha256": "9ef47846398ef01f9daa051ac8d1327af52160d80d2befdfdd8302d1a80bb366",
+        "display_cover_sha256": "48dce869cfbed31ae02292cb997f17d81d45cd5384ddb9e8d07e9589aba6aad1"
+      },
+      {
+        "title": "Metal Gear Solid 3 - Snake Eater",
+        "serial": "SLUS-20915",
+        "key": "SLUS_209.15",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20915.jpg",
+        "cover_sha256": "011fe99f803d2ac28ffbd1712d3e13ae0c689a6099ffe546cd4302bb1a1ed838",
+        "display_cover_sha256": "7229c3ef520ed0ce0a9bbbcb556686b65e20c8a884fe5889064ffcdbd0824f11"
+      },
+      {
+        "title": "Silent Hill 2",
+        "serial": "SLUS-20228",
+        "key": "SLUS_202.28",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20228.jpg",
+        "cover_sha256": "a3a663efdc01a25a9b550dddc6da60a4b9c45e2e1e412224c1c405cfa4f59d78",
+        "display_cover_sha256": "bbd1e5faf8046ee3c78d5a808581273a17581178b42eb2fbc155ca46117ecc9e"
+      },
+      {
+        "title": "Persona 4",
+        "serial": "SLUS-21782",
+        "key": "SLUS_217.82",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-21782.jpg",
+        "cover_sha256": "ded407eee7bf1934a68ed9f997da266a9a5a047de966b65d956a9051b3946cc0",
+        "display_cover_sha256": "f71f323bae97bbd340d7727480877299d17a5767c97b3b09204742249ded6c88"
+      },
+      {
+        "title": "Ratchet and Clank - Up Your Arsenal",
+        "serial": "SCUS-97353",
+        "key": "SCUS_973.53",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SCUS-97353.jpg",
+        "cover_sha256": "11ad626176cc01c11262c6fd3acc677ec758052b0a7681b85b2b91cc04eb0244",
+        "display_cover_sha256": "fa5455b470a789e02f7ef18b94e66beb4617889078f22f8c548fc3e40c5ad318"
+      },
+      {
+        "title": "ICO",
+        "serial": "SCUS-97113",
+        "key": "SCUS_971.13",
+        "cover_url": "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SCUS-97113.jpg",
+        "cover_sha256": "7b1e1a3e62d44dc283e56a5e9281e6e609557b82354c16918b2e04433719a80e",
+        "display_cover_sha256": "352b1828d30d7aed943791397197d4cbfb65762206272ec7a5aa7be5fd31d4b5"
+      }
+    ]
+  },
+  "screenshot_artwork": {
+    "repository": "Luden02/psx-ps2-opl-art-database",
+    "commit": "e14b9abce3cc42a06bb4ad2e4056e289c8872a07",
+    "entries": [
+      {
+        "key": "SCUS_974.72",
+        "title": "Shadow of the Colossus",
+        "art": [
+          {
+            "file": "SCUS_974.72_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_974.72/SCUS_974.72_SCR_00.png",
+            "sha256": "4abbcca53c4030fd2f9259e71801397791a9f3f79cbca94ef53813d48e8ada0e"
+          },
+          {
+            "file": "SCUS_974.72_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_974.72/SCUS_974.72_SCR_01.png",
+            "sha256": "3f7d0d4bea104a80639c072be5068ebcb577ba185e9fe669448f638833767edb"
+          }
+        ]
+      },
+      {
+        "key": "SCUS_974.81",
+        "title": "God of War II",
+        "art": [
+          {
+            "file": "SCUS_974.81_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_974.81/SCUS_974.81_SCR_00.png",
+            "sha256": "f434029ac290bb671f7bf165ae15b6415cc265779a917c9743cecb7ac9918544"
+          },
+          {
+            "file": "SCUS_974.81_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_974.81/SCUS_974.81_SCR_01.png",
+            "sha256": "6ced579b5b9e4088f3741c644d4ea6a5023752c775cc76dd72dbcc3977c60367"
+          }
+        ]
+      },
+      {
+        "key": "SCUS_973.28",
+        "title": "Gran Turismo 4",
+        "art": [
+          {
+            "file": "SCUS_973.28_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_973.28/SCUS_973.28_SCR_00.png",
+            "sha256": "72b9a041568dc9070a28c9257cf912c447482b16db553d70323ac7b7cea7595c"
+          },
+          {
+            "file": "SCUS_973.28_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_973.28/SCUS_973.28_SCR_01.png",
+            "sha256": "2b1571e4c021733d0703ff388f3ca1d88abddfeef31bb2d8ad1738d8f5e4c4bb"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_203.12",
+        "title": "Final Fantasy X",
+        "art": [
+          {
+            "file": "SLUS_203.12_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_203.12/SLUS_203.12_SCR_00.png",
+            "sha256": "9522158e43450d3e8a54bf7cabfc668b83f18807c2b4a150d9c66b17c466705f"
+          },
+          {
+            "file": "SLUS_203.12_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_203.12/SLUS_203.12_SCR_01.png",
+            "sha256": "fbddfe4499d3bdde6d7742283148f1b0c9fef75b6d764f7720a59e6b1a442b6d"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_210.05",
+        "title": "Kingdom Hearts II",
+        "art": [
+          {
+            "file": "SLUS_210.05_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_210.05/SLUS_210.05_SCR_00.png",
+            "sha256": "573afccbd669b4a11ecba3b9c4754c3926b092fdfaf1b40f6069b90022e36af1"
+          },
+          {
+            "file": "SLUS_210.05_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_210.05/SLUS_210.05_SCR_01.png",
+            "sha256": "376eeb6aad2fa9ba5889aaac918aa2565193695d8afe498a6a46b0a426469f80"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_210.08",
+        "title": "Katamari Damacy",
+        "art": [
+          {
+            "file": "SLUS_210.08_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_210.08/SLUS_210.08_SCR_00.png",
+            "sha256": "ebc6905560ca5cbd8eabbb566e7cf84c61bf7d7aa495d92fe57f6840b9dd927d"
+          },
+          {
+            "file": "SLUS_210.08_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_210.08/SLUS_210.08_SCR_01.png",
+            "sha256": "36541b4648d2d9dd316fc1cd9ad353aa8a198c94b1d99cbb9a676a1deeb549b7"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_211.15",
+        "title": "Okami",
+        "art": [
+          {
+            "file": "SLUS_211.15_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_211.15/SLUS_211.15_SCR_00.png",
+            "sha256": "dc9710cb1e129c36db138b6198f6cdc21ccc2a0776200a9d51851ec926c82645"
+          },
+          {
+            "file": "SLUS_211.15_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_211.15/SLUS_211.15_SCR_01.png",
+            "sha256": "a420e9c4c1887b4969a2c176964b6919a11d7497b9ae651c7454fae165357284"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_209.15",
+        "title": "Metal Gear Solid 3 - Snake Eater",
+        "art": [
+          {
+            "file": "SLUS_209.15_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_209.15/SLUS_209.15_SCR_00.png",
+            "sha256": "4af79f6ea2ef8465adca70e7bd9c60036ed67d21246beecba881a0c70095dda1"
+          },
+          {
+            "file": "SLUS_209.15_SCR_03.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_209.15/SLUS_209.15_SCR_03.png",
+            "sha256": "1c95ce84b3a9408e21181e248caf7c7f79dcf90f530d41bc0c64fcbed7346ee5"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_202.28",
+        "title": "Silent Hill 2",
+        "art": [
+          {
+            "file": "SLUS_202.28_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_202.28/SLUS_202.28_SCR_00.png",
+            "sha256": "d6da7089efe442305de3a0f48059b315167f255fa9c77cdf91346eb657abdd63"
+          },
+          {
+            "file": "SLUS_202.28_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_202.28/SLUS_202.28_SCR_01.png",
+            "sha256": "9d4f3cfcdd63544529d589f5075ecae4c213883944e9351629063568a72c100a"
+          }
+        ]
+      },
+      {
+        "key": "SLUS_217.82",
+        "title": "Persona 4",
+        "art": [
+          {
+            "file": "SLUS_217.82_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_217.82/SLUS_217.82_SCR_00.png",
+            "sha256": "c92969b8d61bdcea1909486f934caf27368b693f64832d375da378d84d167f25"
+          },
+          {
+            "file": "SLUS_217.82_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SLUS_217.82/SLUS_217.82_SCR_01.png",
+            "sha256": "0ebf4ab461a1bbfcba8ab8ed13dfe14401edaab848ae03fbb0c1f01d29c370a3"
+          }
+        ]
+      },
+      {
+        "key": "SCUS_973.53",
+        "title": "Ratchet and Clank - Up Your Arsenal",
+        "art": [
+          {
+            "file": "SCUS_973.53_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_973.53/SCUS_973.53_SCR_00.png",
+            "sha256": "4c2e34842700ef0260b9dc15acd5ce949abbc421ad3142950b19162b4ac494cf"
+          },
+          {
+            "file": "SCUS_973.53_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_973.53/SCUS_973.53_SCR_01.png",
+            "sha256": "7b9c00a205c43991ffc0cbf9a2ef125ac5afc24e44f9408ffde0ab8e71cb345e"
+          }
+        ]
+      },
+      {
+        "key": "SCUS_971.13",
+        "title": "ICO",
+        "art": [
+          {
+            "file": "SCUS_971.13_SCR_00.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_971.13/SCUS_971.13_SCR_00.png",
+            "sha256": "f1a6dfc565b820d167ddce573a4f0e7b5a02e21b5f17e4c164a0c4782744a586"
+          },
+          {
+            "file": "SCUS_971.13_SCR_01.png",
+            "url": "https://raw.githubusercontent.com/Luden02/psx-ps2-opl-art-database/e14b9abce3cc42a06bb4ad2e4056e289c8872a07/PS2/SCUS_971.13/SCUS_971.13_SCR_01.png",
+            "sha256": "64cc355d5d91d16e6abffa5a16a6480d2fe49d21b458d956eeca1fdb958a6c7c"
+          }
+        ]
+      }
+    ]
+  },
+  "previous_capture_and_artwork_manifest": "https://github.com/NathanNeurotic/RiptOPL/blob/1d4b642eab3a9e54f86197120b7fc637e05fc11f/docs/assets/ui/capture-manifest.json",
+  "takes": {
+    "library-cycle": {
+      "start_view": "list",
+      "wide_screen": 1,
+      "filter_mode": 0,
+      "steps": "wait:20,down,down,down,wait:2,shot,hold:l3:1150,wait:0.2,shot,wait:4,shot,hold:l3:1150,wait:5,shot,hold:l3:1150,wait:5,shot,hold:l3:1150,wait:5,shot,hold:l3:1150,wait:5,shot,l3,wait:0.18,shot,wait:4,l3,wait:0.18,shot",
+      "source_screenshots": {
+        "list": "L3-ALIGNED [_]_L3-ALIGNED_20261121192755.png",
+        "coverflow-three": "L3-ALIGNED [_]_L3-ALIGNED_20261121192804.png",
+        "coverflow-five": "L3-ALIGNED [_]_L3-ALIGNED_20261121192812.png",
+        "psbbn-flow": "L3-ALIGNED [_]_L3-ALIGNED_20261121192820.png",
+        "grid": "L3-ALIGNED [_]_L3-ALIGNED_20261121192827.png",
+        "grid-7x2": "L3-ALIGNED [_]_L3-ALIGNED_20261121192835.png"
+      }
+    },
+    "information": {
+      "start_view": "coverflow",
+      "wide_screen": 1,
+      "filter_mode": 0,
+      "steps": "wait:21,right,right,right,right,right,right,right,wait:3,square,wait:3,shot",
+      "source_screenshots": {
+        "info-okami": "L3-ALIGNED [_]_L3-ALIGNED_20261121192938.png"
+      }
+    },
+    "settings": {
+      "source_commit": "cd70d567b9333f58480ef58c6bc8c8dd4b0f0be7",
+      "version": "v1.2.0-Beta-5239-cd70d56-PS2BUILD-RiptOPL-LLVM",
+      "elf_sha256": "6701bf14fb91c584cc19a3a8263dfe90683400c554e80abb5ee92bffe8f88e80",
+      "start_view": "list",
+      "wide_screen": 0,
+      "filter_mode": 0,
+      "steps": "wait:25,start,wait:1,cross,wait:2,shot,down,cross,wait:1,shot,r1,wait:1,shot,circle,wait:1,down,down,cross,wait:1,shot,circle,wait:1,down,cross,wait:1,shot",
+      "source_screenshots": {
+        "settings-overview": "row [_]_row_20261222202002.png",
+        "game-sources": "row [_]_row_20261222202005.png",
+        "interface-settings": "row [_]_row_20261222202020.png",
+        "theme-settings": "row [_]_row_20261222202025.png"
+      },
+      "captured_on": "2026-12-22"
+    },
+    "game-controls": {
+      "start_view": "coverflow",
+      "wide_screen": 1,
+      "filter_mode": 0,
+      "steps": "wait:21,right,right,right,right,right,right,right,wait:2,triangle,wait:2,shot,cross,wait:2,shot,circle,wait:1,down,cross,wait:2,shot,circle,wait:1,down,cross,wait:2,shot,circle,wait:1,down,cross,wait:2,shot,circle,wait:1,down,cross,wait:2,shot,circle,wait:1,down,cross,wait:2,shot,circle,wait:1",
+      "source_screenshots": {
+        "game-options": "L3-ALIGNED [_]_L3-ALIGNED_20261121193131.png",
+        "game-settings": "L3-ALIGNED [_]_L3-ALIGNED_20261121193134.png",
+        "cheat-settings": "L3-ALIGNED [_]_L3-ALIGNED_20261121193140.png",
+        "gsm-settings": "L3-ALIGNED [_]_L3-ALIGNED_20261121193145.png",
+        "vmc-settings": "L3-ALIGNED [_]_L3-ALIGNED_20261121193150.png",
+        "controller-emulation": "L3-ALIGNED [_]_L3-ALIGNED_20261121193156.png",
+        "controller-macros": "L3-ALIGNED [_]_L3-ALIGNED_20261121193201.png"
+      }
+    }
+  },
+  "assets": [
+    {
+      "file": "list.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "25d434655b2dcbd8ac9e4c795e5de2ffa1e85194ba96da029bcea8727ec0f5d1",
+      "bytes": 188874
+    },
+    {
+      "file": "grid.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "d96ce1e8c4635b0f60c587228f7a6b5d4462c5f3a0654c72e3b23582d309098b",
+      "bytes": 409002
+    },
+    {
+      "file": "grid-7x2.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "073c51a63ac729040550380dc9f8991aedc6a40deaaf85f044c53bfcc9b9d31e",
+      "bytes": 348749
+    },
+    {
+      "file": "coverflow-three.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "b79ad9deddd7f6591744cc165257e90e83ba9c7be3f7444c2cab4f1cdcce71b3",
+      "bytes": 298266
+    },
+    {
+      "file": "coverflow-five.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "0c57fe7a26bd7f7c503be6426b0ca90c6efd448f1d0b11469d8de30c26697b3e",
+      "bytes": 300701
+    },
+    {
+      "file": "psbbn-flow.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "70951daa44fbb7b02b2bee1c02936c3dd695e5583ac5611bf2f94f2ba0fa1894",
+      "bytes": 177850
+    },
+    {
+      "file": "info-okami.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "678559829df49af4ebb2f7d2c7c35c292640a9cef490f56b8d2dc2309f5aebce",
+      "bytes": 204116
+    },
+    {
+      "file": "settings-overview.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "676e1ac29f1d0c59a4370cbf0988d872aaa316d236fb89316c4b0b94ad0cb49f",
+      "bytes": 160967
+    },
+    {
+      "file": "game-sources.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "0c48a923d1d50020f70d3961222513d32afae72c585ab39e683f649fdc08b775",
+      "bytes": 144153
+    },
+    {
+      "file": "interface-settings.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "b48c8a913566717e228f72fd6d3e1d9788b45dd4604c4d9bbe3e92fe91194c3c",
+      "bytes": 134998
+    },
+    {
+      "file": "game-options.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "d467cf4f11efc94b34501ad6063c22a1e79b0cf3e6755047c1f47f056115f6d3",
+      "bytes": 94570
+    },
+    {
+      "file": "game-settings.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "48c5f298afb0f11e1c60fee840640ff133a7624db13c164411ad10c82ac53578",
+      "bytes": 118788
+    },
+    {
+      "file": "cheat-settings.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "c37dd78c1972cac085a15c62704e45c9ab042a105bbe623bc6b83b8c9b952816",
+      "bytes": 85468
+    },
+    {
+      "file": "gsm-settings.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "23134f5877398998a8bb9486c2987f21415d96c29688233a7d81665b5b85e8ae",
+      "bytes": 87790
+    },
+    {
+      "file": "vmc-settings.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "fbd5dae17d5b6d2f69f3787ddc6b6adb4781cbfb13d8160f56c80c53bef85f97",
+      "bytes": 86289
+    },
+    {
+      "file": "controller-emulation.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "0fb043b0d3f44bf44a654216f75350b2e7a0aedde1afcf2f05aa068e63124194",
+      "bytes": 85383
+    },
+    {
+      "file": "controller-macros.png",
+      "width": 796,
+      "height": 448,
+      "sha256": "55cb62a96c3faa02db2d343a6d3396b35792d0d6e8ac06a88774d87f939def73",
+      "bytes": 93083
+    },
+    {
+      "file": "theme-settings.png",
+      "width": 640,
+      "height": 480,
+      "sha256": "c74a7952ad4a3cb1572f772b1fab652841cd91dddc13a4b5189faec659319fdd",
+      "bytes": 146909
+    }
+  ]
+}

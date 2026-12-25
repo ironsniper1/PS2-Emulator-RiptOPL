@@ -1,0 +1,22 @@
+unfs4 (vendored)
+================
+
+Upstream:  https://github.com/sahlberg/unfs4 (Ronnie Sahlberg, https://github.com/sahlberg)
+Commit:    9c5f5f556b1f2fcd86648334fc513129682a6dd2
+           "unfs4: pad filehandles in PUTFH, O_EXCL, check what we read is in the reply"
+           The same commit Launchstation's nfsman uses. Neutrino's NFS modules (ps2max32/neutrino)
+           are separate code and pin their own commit.
+Licence:   BSD 2-Clause (see LICENSE)
+
+What is here
+- unfs4.c, unfs4.h and LICENSE, unchanged. This commit carries the two fixes this copy used to
+  patch in (the XDR padding of a filehandle in PUTFH, and GUARDED creation with O_CREAT | O_EXCL),
+  and checks every result it reads against the end of the reply: a reply that ends early fails
+  with NFS4ERR_SERVERFAULT, and a short READ no longer reads as end of file.
+  ../nfsman.c compiles unfs4.c into itself with read(), write() and close() mapped to its
+  bounded socket calls, and the features it uses defined. So does the in-game reader,
+  modules/iopcore/cdvdman/nfs.c, over SMSTCPIP's calls, with no malloc.
+
+What is omitted
+- unfs4-test.c, host/unfs4-cat-host.c (the tiny TCP/IP build, for Neutrino), the Makefile and
+  the README.
