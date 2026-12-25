@@ -12,7 +12,11 @@ __pycache__/
 *.sfc
 *.smc
 *.srm
+*.gen
+*.smd
+/roms/
 release/NES/
 release/SNES/
+release/GENESIS/
 release/ART/
 release/pc-test/work/

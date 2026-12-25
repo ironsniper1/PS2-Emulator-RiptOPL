@@ -1,5 +1,5 @@
 diff --git a/.github/scripts/test_auto_vmc.py b/.github/scripts/test_auto_vmc.py
-index 491bb88..53becf4 100644
+index 491bb88..17c41a6 100644
 --- a/.github/scripts/test_auto_vmc.py
 +++ b/.github/scripts/test_auto_vmc.py
 @@ -209,8 +209,9 @@ run('auto_vmc_launch', r'''
@@ -7,14 +7,14 @@ index 491bb88..53becf4 100644
  #include <initializer_list>
  #include "include/raii.h"
 -enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,IO_MENU_UPDATE_DEFFERED};
-+enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,NES_MODE=16,SNES_MODE,IO_MENU_UPDATE_DEFFERED};
++enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,NES_MODE=16,SNES_MODE,GENESIS_MODE,IO_MENU_UPDATE_DEFFERED};
  enum {IO_ERR_IO_BLOCKED=-5,IO_OK=0};
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  #define LOG(...) ((void)0)
  @STARTUP_LIMIT@
  static int gAutoCreateVmc=1;
 diff --git a/.github/scripts/test_cfg_titles.py b/.github/scripts/test_cfg_titles.py
-index 7acab17..5ef70eb 100644
+index 7acab17..cd9baab 100644
 --- a/.github/scripts/test_cfg_titles.py
 +++ b/.github/scripts/test_cfg_titles.py
 @@ -22,7 +22,8 @@ harness = r'''
@@ -22,13 +22,13 @@ index 7acab17..5ef70eb 100644
  #include <errno.h>
  #include <new>
 -enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, MODE_COUNT };
-+enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, NES_MODE, SNES_MODE, MODE_COUNT };
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, MODE_COUNT };
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  #define GAME_FORMAT_FOLDER 9
  
  struct config_set_t { const char *title; int present; bool missing; bool readMissing() const { return missing; } };
 diff --git a/.github/scripts/test_explicit_art_refresh.py b/.github/scripts/test_explicit_art_refresh.py
-index 50c796d..8298d00 100644
+index 50c796d..9d681ad 100644
 --- a/.github/scripts/test_explicit_art_refresh.py
 +++ b/.github/scripts/test_explicit_art_refresh.py
 @@ -11,7 +11,8 @@ function = source[start:end]
@@ -36,41 +36,42 @@ index 50c796d..8298d00 100644
  harness = r'''
  #include <cassert>
 -enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE };
-+enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE, NES_MODE, SNES_MODE };
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE, NES_MODE, SNES_MODE, GENESIS_MODE };
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  enum { LIB_VIEW_PS1, LIB_VIEW_PS2, LIB_VIEW_MIXED };
  enum { IO_MENU_UPDATE_DEFFERED, SFX_CONFIRM };
  struct item_list_t { int mode, enabled; };
 diff --git a/.github/scripts/test_favorites_parity.py b/.github/scripts/test_favorites_parity.py
-index ed55012..4f84179 100644
+index ed55012..0170cb2 100644
 --- a/.github/scripts/test_favorites_parity.py
 +++ b/.github/scripts/test_favorites_parity.py
 @@ -78,6 +78,8 @@ menu = read("src/ui/menuitems.cpp")
  run("fav_action", r'''
  #include <cassert>
  #include <vector>
-+enum { NES_MODE = 16, SNES_MODE };
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++enum { NES_MODE = 16, SNES_MODE, GENESIS_MODE };
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  enum { FAV_MODE = 5, FAV_KIND_VCD = 1, FAV_KIND_CUE = 2, SFX_CONFIRM = 10, IO_CUSTOM_SIMPLEACTION = 11 };
  enum { _STR_FAV_REMOVE_FAILED, _STR_FAV_REMOVED, _STR_FAV_SAVING, _STR_FAV_SAVE_FAILED, _STR_FAV_SAVED };
  struct item_list_t { int mode; };
 diff --git a/.github/scripts/test_io_queue_trims.py b/.github/scripts/test_io_queue_trims.py
-index 559e04c..50f0b7b 100644
+index 559e04c..7e6ef5e 100644
 --- a/.github/scripts/test_io_queue_trims.py
 +++ b/.github/scripts/test_io_queue_trims.py
-@@ -226,7 +226,10 @@ DEFERRED_HARNESS = r'''
+@@ -226,7 +226,11 @@ DEFERRED_HARNESS = r'''
  #define IO_MENU_UPDATE_DEFFERED 2
  #define APP_MODE 10
  #define FAV_MODE 11
 -#define MODE_COUNT 12
 +#define NES_MODE 12
 +#define SNES_MODE 13
-+#define MODE_COUNT 14
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++#define GENESIS_MODE 14
++#define MODE_COUNT 15
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  #define BDM_MODE 2
  #define BDM_MODE_LAST 9
  
-@@ -243,6 +246,7 @@ static int needs, pendingView, appsQueued, favLoads, rebuilds;
+@@ -243,6 +247,7 @@ static int needs, pendingView, appsQueued, favLoads, rebuilds;
  static int needsUpdate(item_list_t *l) { (void)l; return needs; }
  static void updateMenuFromGameList(opl_io_module_t *m) { (void)m; rebuilds++; pendingView = 0; }
  static int libViewPending(int mode) { (void)mode; return pendingView; }
@@ -79,7 +80,7 @@ index 559e04c..50f0b7b 100644
  static int bdmLastPassWasPs1Retry(const item_list_t *l) { (void)l; return ps1RetryPass; }
  static int ioPutRequestUnlessWaiting(int type, void *data) { if (type == IO_MENU_UPDATE_DEFFERED && data == &list_support[APP_MODE].support->mode) appsQueued++; return 0; }
 diff --git a/.github/scripts/test_legacy_parity_885_898.py b/.github/scripts/test_legacy_parity_885_898.py
-index cc8e907..2721f9c 100644
+index cc8e907..444d090 100644
 --- a/.github/scripts/test_legacy_parity_885_898.py
 +++ b/.github/scripts/test_legacy_parity_885_898.py
 @@ -180,8 +180,9 @@ run('smb_refresh', r'''
@@ -87,9 +88,9 @@ index cc8e907..2721f9c 100644
  #include <cstddef>
  enum { NET_PROTO_OFF, NET_PROTO_SMB, NET_PROTO_UDPFS, NET_PROTO_UDPFSBD, NET_PROTO_UDPBD, NET_PROTO_HTTP, NET_PROTO_NFS,
 -       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
-+       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, NES_MODE, SNES_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
++       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
         IO_CUSTOM_SIMPLEACTION, IO_MENU_UPDATE_DEFFERED, IO_OK = 0, SMB_DEVCTL_ECHO = 20, SFX_CONFIRM };
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  struct base_game_info_t { int id; };
  struct item_list_t { int mode = ETH_MODE, enabled = 1, delay = 0; };
  struct menu_item { void *userdata; };
@@ -107,7 +108,7 @@ index 2370793..e8b6830 100644
  assert 'startMode = gAllGames ? START_MODE_AUTO : gFAVStartMode;' in opl
  assert 'if (gAllGames && list_support[FAV_MODE].support != NULL)\n        bootMode = FAV_MODE;' in opl
 diff --git a/.github/scripts/test_ripps2_game_manage.py b/.github/scripts/test_ripps2_game_manage.py
-index aa29335..4fda4f1 100644
+index aa29335..87226ba 100644
 --- a/.github/scripts/test_ripps2_game_manage.py
 +++ b/.github/scripts/test_ripps2_game_manage.py
 @@ -45,7 +45,8 @@ program = r'''
@@ -115,8 +116,8 @@ index aa29335..4fda4f1 100644
  #include <sys/stat.h>
  #include <errno.h>
 -enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, MODE_COUNT };
-+enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, NES_MODE, SNES_MODE, MODE_COUNT };
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, NES_MODE, SNES_MODE, GENESIS_MODE, MODE_COUNT };
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
  enum { LIB_VIEW_ISO = 0, LIB_VIEW_PS1, LIB_VIEW_ELF, LIB_VIEW_PS1_ELF };
  enum { FAV_KIND_ISO = 0, FAV_KIND_VCD, FAV_KIND_CUE, FAV_KIND_ELF };
  enum { GAME_FORMAT_ISO = 1, GAME_FORMAT_FOLDER = 3 };
@@ -134,38 +135,40 @@ index 7d2e368..838c06e 100644
      // A PS1 row's own folder, which holds its dedicated VMCs, for the 3D save icon: 1 with directory
      // set, *ember = 1 for an Ember row, and partition = the APA partition to mount on pfs1: first
 diff --git a/include/iosupport.h b/include/iosupport.h
-index 89756ac..a73fcc7 100644
+index 89756ac..d4a7c69 100644
 --- a/include/iosupport.h
 +++ b/include/iosupport.h
-@@ -24,10 +24,15 @@ enum IO_MODES {
+@@ -24,10 +24,16 @@ enum IO_MODES {
      UDPFS_MODE, // reserved (item 6); appended last so existing mode values don't shift
      HTTP_MODE,  // games.csv catalog + byte-range ISO reads; appended for the same reason
      MMCE_MODE1, // mmce1: (Slot 2); appended last so existing mode values don't shift
 +    NES_MODE,   // NES/*.nes from every device (romsupport.h); appended for the same reason
 +    SNES_MODE,  // SNES/*.sfc and *.smc, likewise
++    GENESIS_MODE, // GENESIS/*.md, *.gen, *.smd and *.bin, likewise
  
      MODE_COUNT
  };
  
 +// A console page, gathered from the other devices
-+static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE; }
++static inline int isRomMode(int mode) { return mode == NES_MODE || mode == SNES_MODE || mode == GENESIS_MODE; }
 +
  typedef struct
  {
      int terminalCleanup;
 diff --git a/include/romsupport.h b/include/romsupport.h
-new file mode 100644
-index 0000000..2ab53cc
+new file mode 100755
+index 0000000..ecf20c0
 --- /dev/null
 +++ b/include/romsupport.h
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,80 @@
 +#ifndef __ROM_SUPPORT_H
 +#define __ROM_SUPPORT_H
 +
 +#include "include/gamesource.h"
 +
 +// The console pages. NES: every NES/*.nes on every started device, run by NES/nes.elf from the same device. SNES: the
-+// same with SNES/*.sfc, *.smc and SNES/snes.elf. A page is registered but hidden while there are no games for it, so it
++// same with SNES/*.sfc, *.smc and SNES/snes.elf. Genesis (Mega Drive): GENESIS/*.md, *.gen, *.smd, *.bin and
++// GENESIS/genesis.elf. A page is registered but hidden while there are no games for it, so it
 +// appears and disappears with them.
 +
 +constexpr int ROM_NAME_MAX = 160; // longest file name listed, without its extension: the launch arguments share 256 bytes
@@ -175,12 +178,12 @@ index 0000000..2ab53cc
 +    int mode;           // the page
 +    const char *folder; // at the root of a device
 +    const char *elf;    // the emulator in it
-+    const char *exts[2];
++    const char *exts[4];
 +    const char *saveExt;
 +    const char *label; // media and format on the info page
 +    int title, elfMissing; // strings
 +    bool artByFile;     // art is ART/<file name with its extension>_COV.png, not ART/<name>_COV.png: ART is shared, and
-+                        // many games came out on both consoles
++                        // many games came out on several consoles
 +};
 +
 +typedef struct
@@ -232,17 +235,17 @@ index 0000000..2ab53cc
 +    char dirs_[MODE_COUNT][72] = {}; // each device's folder of games, with its closing separator
 +};
 +
-+// mode: NES_MODE or SNES_MODE (isRomMode)
++// mode: NES_MODE, SNES_MODE or GENESIS_MODE (isRomMode)
 +item_list_t *romGetObject(int mode, int initOnly);
 +int romGameCount(int mode);              // the page is shown only when this is not 0
 +int romIsReadOnly(int mode, int id);     // 1 when the game is on a device that does not keep changes
 +
 +#endif
 diff --git a/lng/tmpl/_base.yml b/lng/tmpl/_base.yml
-index 3433734..1b5169f 100644
+index 3433734..bf6683e 100644
 --- a/lng/tmpl/_base.yml
 +++ b/lng/tmpl/_base.yml
-@@ -3278,3 +3278,15 @@ gui_strings:
+@@ -3278,3 +3278,21 @@ gui_strings:
    string: Ember GameID to MMCE
  - label: HINT_EMBER_MMCE_GAMEID
    string: "Ember games also send their GameID to the MMCE cards chosen under Send GameID on Launch, which then switch to that game's memory card. Not needed while Ember saves to its own card files."
@@ -258,6 +261,12 @@ index 3433734..1b5169f 100644
 +- comment: Shown with the missing file's path.
 +  label: SNES_ELF_MISSING
 +  string: "The SNES emulator is missing. Copy snes.elf into the SNES folder of this device."
++- comment: Page title, the console's name (Mega Drive outside North America).
++  label: GENESIS
++  string: Genesis
++- comment: Shown with the missing file's path.
++  label: GENESIS_ELF_MISSING
++  string: "The Genesis emulator is missing. Copy genesis.elf into the GENESIS folder of this device."
 diff --git a/ps2.yaml b/ps2.yaml
 index de236fd..11161ed 100644
 --- a/ps2.yaml
@@ -272,7 +281,7 @@ index de236fd..11161ed 100644
      headers: [kernel, cdvd, filexio, mc, poweroff, patches, vux, ps2ips, ps2ip, pad, netman, gskit, dmakit, freetype, z, audio, audsrv-compat, ogg, vorbis, debug]
      defines: [GSM_1080P, PADEMU, IGR_MENU]
 diff --git a/src/app/opl.cpp b/src/app/opl.cpp
-index fe7636c..18c7f2c 100644
+index fe7636c..6aadbce 100644
 --- a/src/app/opl.cpp
 +++ b/src/app/opl.cpp
 @@ -44,6 +44,7 @@
@@ -314,7 +323,7 @@ index fe7636c..18c7f2c 100644
  #endif
      initSupport(appGetObject(0), APP_MODE, force_reinit);
      initSupport(favGetObject(0), FAV_MODE, force_reinit);
-+    for (int mode = NES_MODE; mode <= SNES_MODE; mode++) {
++    for (int mode = NES_MODE; mode <= GENESIS_MODE; mode++) {
 +        initSupport(romGetObject(mode, 0), mode, force_reinit);
 +        list_support[mode].menuItem.visible = romGameCount(mode) > 0; // initSupport shows every page it starts
 +    }
@@ -329,7 +338,7 @@ index fe7636c..18c7f2c 100644
 +        if (curMode != APP_MODE && curMode != FAV_MODE && !isRomMode(curMode) && !viewFlip && !ps1RetryOnly) {
              gShouldAppsUpdate = 1;
 +            // The console pages are gathered from the same devices.
-+            for (int romMode = NES_MODE; romMode <= SNES_MODE; romMode++) {
++            for (int romMode = NES_MODE; romMode <= GENESIS_MODE; romMode++) {
 +                opl_io_module_t *romMod = &list_support[romMode];
 +                libViewMarkDirty(romMode);
 +                if (romMod->support != NULL && romMod->support->enabled)
@@ -348,15 +357,16 @@ index fe7636c..18c7f2c 100644
      } else if (libViewPending(mod->support->mode)) {
          // A device can reject a scan before it consumes the view-dirty flag (for example, MMCE with
 diff --git a/src/gfx/grid.cpp b/src/gfx/grid.cpp
-index 764c71a..a7822be 100644
+index 764c71a..b8b972a 100644
 --- a/src/gfx/grid.cpp
 +++ b/src/gfx/grid.cpp
-@@ -499,6 +499,8 @@ static int gridGlyphFor(struct menu_list *m)
+@@ -499,6 +499,9 @@ static int gridGlyphFor(struct menu_list *m)
          case FAV_MODE:
              return gAllGames ? GRID_GLYPH_ALL : GRID_GLYPH_STAR;
          case APP_MODE:
 +        case NES_MODE:
 +        case SNES_MODE:
++        case GENESIS_MODE:
              return GRID_GLYPH_APPS;
          case HDD_MODE:
              return GRID_GLYPH_HDD;
@@ -389,7 +399,7 @@ index ad1f8c4..b4138b0 100644
          int src = appGetArtMode(value, &appArtChosen);
          if (src >= 0)
 diff --git a/src/gfx/themeelems.cpp b/src/gfx/themeelems.cpp
-index bad460f..bda7c82 100644
+index bad460f..6daf29c 100644
 --- a/src/gfx/themeelems.cpp
 +++ b/src/gfx/themeelems.cpp
 @@ -1837,10 +1837,12 @@ static theme_elems_t *thmFavKindFamily(theme_element_t *elem, int isApp)
@@ -402,7 +412,7 @@ index bad460f..bda7c82 100644
         ART_PS1,
 -       ART_APP };
 +       ART_APP,
-+       ART_NES, // a portrait box like a PS2 case, without the logo band that Cover Shape trims
++       ART_NES, // NES and Genesis: a portrait box like a PS2 case, without the logo band that Cover Shape trims
 +       ART_SNES }; // most boxes are wider than high: drawn in the square app box
  static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
  {
@@ -435,13 +445,13 @@ index bad460f..bda7c82 100644
      mutable_image_t *img = (mutable_image_t *)elem->extended;
  
 diff --git a/src/sources/romsupport.cpp b/src/sources/romsupport.cpp
-new file mode 100644
-index 0000000..17669e0
+new file mode 100755
+index 0000000..299d541
 --- /dev/null
 +++ b/src/sources/romsupport.cpp
-@@ -0,0 +1,322 @@
+@@ -0,0 +1,325 @@
 +/*
-+  The NES and SNES pages. See include/romsupport.h.
++  The NES, SNES and Genesis pages. See include/romsupport.h.
 +
 +  The emulators are started the way Ember is: the I/O processor is left running, so the drive stays mounted and any
 +  device OPL can list from can also be played from. Arguments: the game's path, "-k" (keep the I/O processor)
@@ -473,12 +483,15 @@ index 0000000..17669e0
 +    static const rom_console_t consoles[] = {
 +        {NES_MODE, "NES", "nes.elf", {".nes", NULL}, ".sav", "NES", _STR_NES, _STR_NES_ELF_MISSING, false},
 +        {SNES_MODE, "SNES", "snes.elf", {".sfc", ".smc"}, ".srm", "SNES", _STR_SNES, _STR_SNES_ELF_MISSING, true},
++        {GENESIS_MODE, "GENESIS", "genesis.elf", {".md", ".gen", ".smd", ".bin"}, ".srm", "Genesis", _STR_GENESIS, _STR_GENESIS_ELF_MISSING, true},
 +    };
 +    constexpr int COUNT = sizeof(consoles) / sizeof(consoles[0]);
 +    alignas(RomSource) static unsigned char storage[COUNT][sizeof(RomSource)];
 +    static RomSource *instances[COUNT] = {};
-+    int i = mode == SNES_MODE;
++    int i = 0;
 +
++    while (i < COUNT - 1 && consoles[i].mode != mode)
++        i++;
 +    if (instances[i] == NULL)
 +        instances[i] = new (storage[i]) RomSource(&consoles[i]);
 +    return instances[i];

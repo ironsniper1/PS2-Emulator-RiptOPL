@@ -3290,3 +3290,9 @@ gui_strings:
 - comment: Shown with the missing file's path.
   label: SNES_ELF_MISSING
   string: "The SNES emulator is missing. Copy snes.elf into the SNES folder of this device."
+- comment: Page title, the console's name (Mega Drive outside North America).
+  label: GENESIS
+  string: Genesis
+- comment: Shown with the missing file's path.
+  label: GENESIS_ELF_MISSING
+  string: "The Genesis emulator is missing. Copy genesis.elf into the GENESIS folder of this device."

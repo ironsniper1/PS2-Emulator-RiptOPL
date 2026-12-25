@@ -1,26 +1,29 @@
-# NES and SNES games in RiptOPL (PlayStation 2)
+# NES, SNES and Genesis games in RiptOPL (PlayStation 2)
 
-Two emulators for the PlayStation 2, one for NES and one for SNES games, plus a version of
-[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) with an **NES tab**, an **SNES tab** and box art. The full source of
-everything is here. It works much like POPS does for PS1 games: put your games in a folder, pick one from the list, and
+Three emulators for the PlayStation 2, for NES, SNES and Sega Genesis (Mega Drive) games, plus a version of
+[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) with an **NES tab**, an **SNES tab**, a **Genesis tab** and box art.
+The full source of everything is here. It works much like POPS does for PS1 games: put your games in a folder, pick one from the list, and
 the emulator starts with that game.
 
 ![The NES tab in RiptOPL, showing the included demo game](docs/nes-tab.png)
 
 ![The SNES tab in RiptOPL, showing the included demo game](docs/snes-tab.png)
 
+![The Genesis tab in RiptOPL, showing the included demo game](docs/genesis-tab.png)
+
 > **Status:** tested in the PCSX2 emulator only. It has not been confirmed on a real PS2 yet, so speed and sound on
 > a console are unknown. Reports are welcome.
 
 **[Download the latest version](https://github.com/ironsniper1/PS2-NES-RiptOPL/releases)**: get the
-`PS2-NES-RiptOPL` zip, which has all three programs, the Windows helpers and a guide.
+`PS2-NES-RiptOPL` zip, which has the programs, the Windows helpers and a guide. Its notes say which consoles that version
+includes; for anything newer, [build it](#building).
 
 No games, covers or BIOS files are included. Use games you have the right to use.
 
 ## Features
 
-**NES and SNES tabs in RiptOPL**
-- List the games in the `NES` and `SNES` folders of your drive; each tab hides itself when it has none
+**A tab for each console in RiptOPL**
+- They list the games in the `NES`, `SNES` and `GENESIS` folders of your drive; each tab hides itself when it has none
 - Box art in the list and in the larger cover view, flat or 3D-style
 - Leaving a game returns you to RiptOPL
 
@@ -32,7 +35,12 @@ No games, covers or BIOS files are included. Use games you have the right to use
 - Battery saves as `.srm` files, which Snes9x and RetroArch can also use
 - About 1.6 times as fast as the plain port in a heavy test scene ([details](#speed-of-the-snes-emulator))
 
-**Both emulators**
+**Genesis emulator (`genesis.elf`)**, a port of PicoDrive with its slow parts rewritten for the PS2
+- `.md`, `.gen`, `.smd` and `.bin` games, NTSC at 60 Hz and PAL at 50 Hz, two 6-button controllers, stereo sound
+- Battery saves as `.srm` files, in the form RetroArch's PicoDrive core uses
+- About 1.45 times as fast as the plain port in a heavy test scene ([details](#speed-of-the-genesis-emulator))
+
+**All the emulators**
 - The pixel shape of the real console on a 4:3 screen
 - If a frame runs late they skip drawing, not game time, so games and music keep their speed
 - Can also be used without RiptOPL
@@ -54,8 +62,12 @@ USB drive
   SNES/snes.elf                  the SNES emulator
   SNES/Other Game.sfc            or .smc
   SNES/SAVES/Other Game.srm      made by the emulator
+  GENESIS/genesis.elf            the Genesis emulator
+  GENESIS/Third Game.md          or .gen, .smd, .bin
+  GENESIS/SAVES/Third Game.srm   made by the emulator
   ART/Some Game_COV.png          optional cover for an NES game
   ART/Other Game.sfc_COV.png     optional cover for an SNES game
+  ART/Third Game.md_COV.png      optional cover for a Genesis game
 ```
 
 Start `riptopl-packed.elf` the way you normally start RiptOPL. If USB games do not show up, turn on USB in RiptOPL's
@@ -65,17 +77,17 @@ settings.
 
 ### Controls
 
-| PS2 | NES | SNES |
-|---|---|---|
-| D-pad or left stick | D-pad | D-pad |
-| Cross | A | B |
-| Circle | A | A |
-| Square | B | Y |
-| Triangle | B | X |
-| L1 or L2, R1 or R2 | | L, R |
-| START, SELECT | START, SELECT | START, SELECT |
-| L3 + R3 | Reset | Reset |
-| L1 + L2 + R1 + R2 + SELECT + START | Save and leave the game | The same |
+| PS2 | NES | SNES | Genesis |
+|---|---|---|---|
+| D-pad or left stick | D-pad | D-pad | D-pad |
+| Square | B | Y | A |
+| Cross | A | B | B |
+| Circle | A | A | C |
+| Triangle | B | X | Y |
+| L1 or L2, R1 or R2 | | L, R | X, Z |
+| START, SELECT | START, SELECT | START, SELECT | START, MODE |
+| L3 + R3 | Reset | Reset | Reset |
+| L1 + L2 + R1 + R2 + SELECT + START | Save and leave the game | The same | The same |
 
 ## Compatibility
 
@@ -129,6 +141,31 @@ to be heavy: every layer filled with random tiles, transparency, many sprites an
 
 PCSX2 does not imitate the PS2's memory caches, so a real console will be slower than this by an unknown amount.
 
+### Genesis
+
+Tested only with test programs written for this project, **not with commercial games**. In those, the picture and sound of
+every frame match PicoDrive before the changes, except for one frame when a program starts drawing without a palette.
+
+Known limits:
+- Cartridges only: no Sega CD, 32X, Master System or Game Gear
+- Virtua Racing's extra chip uses PicoDrive's code for it, untested here and probably slow
+- No light guns, mouse or multitap
+- Games up to 10 MB
+
+### Speed of the Genesis emulator
+
+Measured the same way as for the SNES. The demo fills both layers and the sprites with small tiles and plays all the sound
+channels.
+
+| Test | Plain port | This version |
+|---|---|---|
+| Demo, drawing the picture | 113% | 78% |
+| Demo, picture skipped | 58% | 41% |
+| Processor test (68000) | 40% | 23% |
+| Second processor test (Z80) | 49% | 28% |
+| Picture test | 70% | 47% |
+| Sound test | 87% | 62% |
+
 ## Building
 
 You only need this to change the code. All of it needs Linux or WSL.
@@ -141,6 +178,7 @@ Needs the [ps2dev](https://github.com/ps2dev/ps2dev) toolchain with PS2SDK and g
 ```sh
 make -C nes-emu       # writes nes-emu/build/nes.elf
 make -C snes-emu      # writes snes-emu/build/snes.elf
+make -C genesis-emu   # writes genesis-emu/build/genesis.elf (takes a few minutes)
 ```
 
 The NES tests run on the PC and need only `gcc`:
@@ -149,19 +187,21 @@ The NES tests run on the PC and need only `gcc`:
 make -C nes-emu test
 ```
 
-These write small original programs for trying things out, a demo for each console and the SNES test programs:
+These write small original programs for trying things out, a demo for each console and the SNES and Genesis test programs:
 
 ```sh
 python3 nes-emu/tests/make_demo.py demo.nes
 python3 snes-emu/tests/make_roms.py roms
+python3 genesis-emu/tests/make_roms.py roms
 ```
 
-`snes-emu/tests/run.c` runs a game on the PC and prints checksums of each frame, for comparing two versions of the core.
+`snes-emu/tests/run.c` and `genesis-emu/tests/run.c` run a game on the PC and print checksums of each frame, for comparing
+two versions of the core.
 
 ### RiptOPL with the tabs
 
-The `RiptOPL` folder is the complete source of RiptOPL at commit `8596171` with the NES and SNES tabs already added. It uses its
-own SDK, [ps2build](https://github.com/ps2build), which the first command downloads.
+The `RiptOPL` folder is the complete source of RiptOPL at commit `8596171` with the three tabs already added. It uses its own
+SDK, [ps2build](https://github.com/ps2build), which the first command downloads.
 
 ```sh
 cd RiptOPL
@@ -181,8 +221,8 @@ newer RiptOPL, run `python3 riptopl-nes/apply.py <RiptOPL folder>`; it stops if 
 
 ### Testing on a PC
 
-Copy `nes.elf` to `release/NES/`, `snes.elf` to `release/SNES/` and `riptopl-packed.elf` to `release/`, add games to those
-two folders, then double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 already set up with your own
+Copy `nes.elf` to `release/NES/`, `snes.elf` to `release/SNES/`, `genesis.elf` to `release/GENESIS/` and
+`riptopl-packed.elf` to `release/`, add games to those folders, then double-click `release/pc-test/Test on PC.cmd`. It needs Windows and PCSX2 already set up with your own
 BIOS.
 
 ## How it works
@@ -194,7 +234,9 @@ BIOS.
 | `nes-emu/tests` | Tests for the core, a demo game generator and a command-line runner |
 | `snes-emu/core` | Snes9x 2005, with drawing, sound mixing, memory access and timing reworked for speed |
 | `snes-emu/ps2`, `snes-emu/tests` | The PS2 side and the speed test; the test programs and a command-line runner |
-| `RiptOPL` | The full source of RiptOPL with the NES and SNES tabs in it |
+| `genesis-emu/core` | PicoDrive without the parts for other consoles, with its processors, drawing and sound reworked for speed |
+| `genesis-emu/ps2`, `genesis-emu/tests` | The PS2 side and the speed test; the test programs and a command-line runner |
+| `RiptOPL` | The full source of RiptOPL with the three tabs in it |
 | `riptopl-nes` | Only the changes to RiptOPL, as a patch and as a script, for adding them to newer versions |
 | `release` | The player's guide, cover downloader and PC test |
 
@@ -205,9 +247,11 @@ stays mounted, and `-r` names the program to return to.
 
 - [RiptOPL](https://github.com/NathanNeurotic/RiptOPL) by NathanNeurotic, a fork of
   [Open PS2 Loader](https://github.com/ps2homebrew/Open-PS2-Loader) by Ifcaro, jimmikaelkael and many others.
-  The `RiptOPL` folder is their work, modified here to add the NES and SNES tabs. See its [credits](RiptOPL/CREDITS).
+  The `RiptOPL` folder is their work, modified here to add the three tabs. See its [credits](RiptOPL/CREDITS).
 - [Snes9x](https://www.snes9x.com/) by Gary Henderson, Jerremy Koot and many others, through libretro's
   [Snes9x 2005](https://github.com/libretro/snes9x2005) (commit `a79dfe9`), modified here for the PS2
+- [PicoDrive](https://github.com/irixxxx/picodrive) by fDave, notaz, irixxxx and others (commit `ea492cc`), modified here for
+  the PS2, with the FAME/C and CZ80 processor cores and MAME's sound chips. See its [authors](genesis-emu/AUTHORS).
 - [PS2SDK, gsKit and the ps2dev toolchain](https://github.com/ps2dev)
 - Covers are downloaded from the
   [libretro thumbnails](https://github.com/libretro-thumbnails) collection and belong to their owners.
@@ -215,8 +259,11 @@ stays mounted, and `-r` names the program to return to.
 Licensed under the Academic Free License version 3.0, the license RiptOPL uses. See [LICENSE](LICENSE). Third-party parts
 inside `RiptOPL` keep their own licenses, which are next to their files.
 
-**The exception is `snes-emu` and `snes.elf`: they are Snes9x and derived from it, free for non-commercial use only.** They
-may not be sold or put in anything that is. Their terms are in [snes-emu/copyright](snes-emu/copyright), which has to go
-with every copy.
+**The exceptions are the SNES and Genesis emulators, which are free for non-commercial use only.** They may not be sold or put
+in anything that is.
+- `snes-emu` and `snes.elf` are Snes9x and derived from it. Their terms are in [snes-emu/copyright](snes-emu/copyright),
+  which has to go with every copy.
+- `genesis-emu` and `genesis.elf` are PicoDrive and derived from it. Their terms are in
+  [genesis-emu/COPYING](genesis-emu/COPYING); copies of a changed version also have to include its complete source.
 
-This is an unofficial fan project, not connected to or endorsed by Nintendo, Sony or the RiptOPL project.
+This is an unofficial fan project, not connected to or endorsed by Nintendo, Sega, Sony or the RiptOPL project.

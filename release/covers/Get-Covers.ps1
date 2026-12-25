@@ -1,6 +1,6 @@
 <#
-Finds box art for the games in <drive>\NES and <drive>\SNES and saves it in <drive>\ART, sized for the PS2:
-"Game.nes" gets "Game_COV.png", "Game.sfc" gets "Game.sfc_COV.png".
+Finds box art for the games in the NES, SNES and GENESIS folders of a drive and saves it in <drive>\ART, sized for the PS2:
+"Game.nes" gets "Game_COV.png", "Game.sfc" gets "Game.sfc_COV.png" and "Game.md" gets "Game.md_COV.png".
 The pictures come from the libretro thumbnails collection on GitHub.
 
   Get-Covers.ps1                       asks for what it needs
@@ -19,18 +19,19 @@ param(
 $consoles = @(
     @{ Name = 'NES'; Match = '\.nes$'; Art = 'Nintendo_-_Nintendo_Entertainment_System' }
     @{ Name = 'SNES'; Match = '\.(sfc|smc)$'; Art = 'Nintendo_-_Super_Nintendo_Entertainment_System' }
+    @{ Name = 'GENESIS'; Match = '\.(md|gen|smd|bin)$'; Art = 'Sega_-_Mega_Drive_-_Genesis' }
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $asked = -not $Drive
 
 if (-not $Drive) {
-    $found = @([IO.DriveInfo]::GetDrives() | Where-Object { $_.IsReady -and ((Test-Path -LiteralPath (Join-Path $_.Name 'NES')) -or (Test-Path -LiteralPath (Join-Path $_.Name 'SNES'))) } | ForEach-Object { $_.Name })
+    $found = @([IO.DriveInfo]::GetDrives() | Where-Object { $d = $_; $d.IsReady -and ($consoles | Where-Object { Test-Path -LiteralPath (Join-Path $d.Name $_.Name) }) } | ForEach-Object { $_.Name })
     if ($found.Count -eq 1) {
         $Drive = $found[0]
         Write-Host "Found your games on $Drive"
     } else {
-        $Drive = Read-Host 'Which drive has your NES or SNES folder (for example E:)'
+        $Drive = Read-Host 'Which drive has your NES, SNES or GENESIS folder (for example E:)'
     }
 }
 if ($Drive -match '^[A-Za-z]:?$') { $Drive = $Drive.Substring(0, 1) + ':\' }
@@ -38,7 +39,7 @@ foreach ($c in $consoles) {
     $folder = Join-Path $Drive $c.Name
     $c.Games = @(if (Test-Path -LiteralPath $folder) { [IO.Directory]::GetFiles($folder) | Where-Object { $_ -match $c.Match } | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object })
 }
-if (-not ($consoles | Where-Object { $_.Games.Count })) { Write-Host "There are no .nes, .sfc or .smc files in the NES and SNES folders of $Drive"; exit 1 }
+if (-not ($consoles | Where-Object { $_.Games.Count })) { Write-Host "There are no games in the NES, SNES and GENESIS folders of $Drive (.nes; .sfc, .smc; .md, .gen, .smd, .bin)"; exit 1 }
 
 if (-not $Style) {
     $Style = 'Flat'
@@ -197,7 +198,7 @@ foreach ($c in $consoles) {
 
     foreach ($file in $c.Games) {
         $game = [IO.Path]::GetFileNameWithoutExtension($file)
-        $out = Join-Path $artDir ($(if ($c.Name -eq 'SNES') { $file } else { $game }) + '_COV.png')
+        $out = Join-Path $artDir ($(if ($c.Name -eq 'NES') { $game } else { $file }) + '_COV.png')
         if (-not $Replace -and -not $List -and [IO.File]::Exists($out)) { $kept++; continue }
 
         $art = $exact[($game -replace '[&*/:`<>?\\|"]', '_')]

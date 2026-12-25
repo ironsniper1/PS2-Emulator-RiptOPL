@@ -1,5 +1,5 @@
 /*
-  The NES and SNES pages. See include/romsupport.h.
+  The NES, SNES and Genesis pages. See include/romsupport.h.
 
   The emulators are started the way Ember is: the I/O processor is left running, so the drive stays mounted and any
   device OPL can list from can also be played from. Arguments: the game's path, "-k" (keep the I/O processor)
@@ -31,12 +31,15 @@ static RomSource *romInstance(int mode)
     static const rom_console_t consoles[] = {
         {NES_MODE, "NES", "nes.elf", {".nes", NULL}, ".sav", "NES", _STR_NES, _STR_NES_ELF_MISSING, false},
         {SNES_MODE, "SNES", "snes.elf", {".sfc", ".smc"}, ".srm", "SNES", _STR_SNES, _STR_SNES_ELF_MISSING, true},
+        {GENESIS_MODE, "GENESIS", "genesis.elf", {".md", ".gen", ".smd", ".bin"}, ".srm", "Genesis", _STR_GENESIS, _STR_GENESIS_ELF_MISSING, true},
     };
     constexpr int COUNT = sizeof(consoles) / sizeof(consoles[0]);
     alignas(RomSource) static unsigned char storage[COUNT][sizeof(RomSource)];
     static RomSource *instances[COUNT] = {};
-    int i = mode == SNES_MODE;
+    int i = 0;
 
+    while (i < COUNT - 1 && consoles[i].mode != mode)
+        i++;
     if (instances[i] == NULL)
         instances[i] = new (storage[i]) RomSource(&consoles[i]);
     return instances[i];

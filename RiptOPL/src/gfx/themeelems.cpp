@@ -1841,7 +1841,7 @@ static theme_elems_t *thmFavKindFamily(theme_element_t *elem, int isApp)
 enum { ART_PS2 = 0,
        ART_PS1,
        ART_APP,
-       ART_NES, // a portrait box like a PS2 case, without the logo band that Cover Shape trims
+       ART_NES, // NES and Genesis: a portrait box like a PS2 case, without the logo band that Cover Shape trims
        ART_SNES }; // most boxes are wider than high: drawn in the square app box
 static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
 {
