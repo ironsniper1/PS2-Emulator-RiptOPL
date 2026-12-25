@@ -1,0 +1,14 @@
+# Built files
+build/
+*.elf
+*.ELF
+*.o
+__pycache__/
+
+# Games, covers and saves are never part of this repository
+*.nes
+*.NES
+*.sav
+release/NES/
+release/ART/
+release/pc-test/work/

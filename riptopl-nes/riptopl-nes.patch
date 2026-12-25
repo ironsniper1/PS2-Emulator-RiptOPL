@@ -1,0 +1,783 @@
+diff --git a/.github/scripts/test_auto_vmc.py b/.github/scripts/test_auto_vmc.py
+index 491bb88..c624965 100644
+--- a/.github/scripts/test_auto_vmc.py
++++ b/.github/scripts/test_auto_vmc.py
+@@ -209,7 +209,7 @@ run('auto_vmc_launch', r'''
+ #include <cstring>
+ #include <initializer_list>
+ #include "include/raii.h"
+-enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,IO_MENU_UPDATE_DEFFERED};
++enum {SFX_CONFIRM,BDM_MODE,BDM_MODE_LAST=7,MMCE_MODE=13,MMCE_MODE1,NES_MODE=16,IO_MENU_UPDATE_DEFFERED};
+ enum {IO_ERR_IO_BLOCKED=-5,IO_OK=0};
+ #define LOG(...) ((void)0)
+ @STARTUP_LIMIT@
+diff --git a/.github/scripts/test_cfg_titles.py b/.github/scripts/test_cfg_titles.py
+index 7acab17..eaf775e 100644
+--- a/.github/scripts/test_cfg_titles.py
++++ b/.github/scripts/test_cfg_titles.py
+@@ -22,7 +22,7 @@ harness = r'''
+ #include <string>
+ #include <errno.h>
+ #include <new>
+-enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, MODE_COUNT };
++enum { BDM_MODE, BDM_MODE_LAST, ETH_MODE, HDD_MODE, APP_MODE, FAV_MODE, UDPFS_MODE, MMCE_MODE, MMCE_MODE1, HTTP_MODE, NES_MODE, MODE_COUNT };
+ #define GAME_FORMAT_FOLDER 9
+ 
+ struct config_set_t { const char *title; int present; bool missing; bool readMissing() const { return missing; } };
+diff --git a/.github/scripts/test_explicit_art_refresh.py b/.github/scripts/test_explicit_art_refresh.py
+index 50c796d..89fd6a5 100644
+--- a/.github/scripts/test_explicit_art_refresh.py
++++ b/.github/scripts/test_explicit_art_refresh.py
+@@ -11,7 +11,7 @@ function = source[start:end]
+ 
+ harness = r'''
+ #include <cassert>
+-enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE };
++enum { FAV_MODE, ETH_MODE, HDD_MODE, OTHER_MODE, NES_MODE };
+ enum { LIB_VIEW_PS1, LIB_VIEW_PS2, LIB_VIEW_MIXED };
+ enum { IO_MENU_UPDATE_DEFFERED, SFX_CONFIRM };
+ struct item_list_t { int mode, enabled; };
+diff --git a/.github/scripts/test_favorites_parity.py b/.github/scripts/test_favorites_parity.py
+index ed55012..a6445ea 100644
+--- a/.github/scripts/test_favorites_parity.py
++++ b/.github/scripts/test_favorites_parity.py
+@@ -78,7 +78,7 @@ menu = read("src/ui/menuitems.cpp")
+ run("fav_action", r'''
+ #include <cassert>
+ #include <vector>
+-enum { FAV_MODE = 5, FAV_KIND_VCD = 1, FAV_KIND_CUE = 2, SFX_CONFIRM = 10, IO_CUSTOM_SIMPLEACTION = 11 };
++enum { FAV_MODE = 5, NES_MODE = 16, FAV_KIND_VCD = 1, FAV_KIND_CUE = 2, SFX_CONFIRM = 10, IO_CUSTOM_SIMPLEACTION = 11 };
+ enum { _STR_FAV_REMOVE_FAILED, _STR_FAV_REMOVED, _STR_FAV_SAVING, _STR_FAV_SAVE_FAILED, _STR_FAV_SAVED };
+ struct item_list_t { int mode; };
+ struct submenu_item_t { int id, icon_id, text_id; const char *text; bool isFolder, favourited; };
+diff --git a/.github/scripts/test_io_queue_trims.py b/.github/scripts/test_io_queue_trims.py
+index 559e04c..49cda64 100644
+--- a/.github/scripts/test_io_queue_trims.py
++++ b/.github/scripts/test_io_queue_trims.py
+@@ -226,7 +226,8 @@ DEFERRED_HARNESS = r'''
+ #define IO_MENU_UPDATE_DEFFERED 2
+ #define APP_MODE 10
+ #define FAV_MODE 11
+-#define MODE_COUNT 12
++#define NES_MODE 12
++#define MODE_COUNT 13
+ #define BDM_MODE 2
+ #define BDM_MODE_LAST 9
+ 
+@@ -243,6 +244,7 @@ static int needs, pendingView, appsQueued, favLoads, rebuilds;
+ static int needsUpdate(item_list_t *l) { (void)l; return needs; }
+ static void updateMenuFromGameList(opl_io_module_t *m) { (void)m; rebuilds++; pendingView = 0; }
+ static int libViewPending(int mode) { (void)mode; return pendingView; }
++static void libViewMarkDirty(int mode) { (void)mode; }
+ static int ps1RetryPass; /* the BDM pass that just ran was only the PS1 retry */
+ static int bdmLastPassWasPs1Retry(const item_list_t *l) { (void)l; return ps1RetryPass; }
+ static int ioPutRequestUnlessWaiting(int type, void *data) { if (type == IO_MENU_UPDATE_DEFFERED && data == &list_support[APP_MODE].support->mode) appsQueued++; return 0; }
+diff --git a/.github/scripts/test_legacy_parity_885_898.py b/.github/scripts/test_legacy_parity_885_898.py
+index cc8e907..27213bd 100644
+--- a/.github/scripts/test_legacy_parity_885_898.py
++++ b/.github/scripts/test_legacy_parity_885_898.py
+@@ -180,7 +180,7 @@ run('smb_refresh', r'''
+ #include <ctime>
+ #include <cstddef>
+ enum { NET_PROTO_OFF, NET_PROTO_SMB, NET_PROTO_UDPFS, NET_PROTO_UDPFSBD, NET_PROTO_UDPBD, NET_PROTO_HTTP, NET_PROTO_NFS,
+-       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
++       START_MODE_DISABLED = 0, ETH_MODE = 7, FAV_MODE, HDD_MODE, NES_MODE, LIB_VIEW_PS1, LIB_VIEW_MIXED,
+        IO_CUSTOM_SIMPLEACTION, IO_MENU_UPDATE_DEFFERED, IO_OK = 0, SMB_DEVCTL_ECHO = 20, SFX_CONFIRM };
+ struct base_game_info_t { int id; };
+ struct item_list_t { int mode = ETH_MODE, enabled = 1, delay = 0; };
+diff --git a/.github/scripts/test_ripps2_all_games.py b/.github/scripts/test_ripps2_all_games.py
+index 2370793..cd999e7 100644
+--- a/.github/scripts/test_ripps2_all_games.py
++++ b/.github/scripts/test_ripps2_all_games.py
+@@ -493,7 +493,7 @@ assert 'if (gAllGames)\n        return LIB_VIEW_MIXED;' in libview, 'device page
+ print('ok   L3: All -> PS2 -> PS1 -> APP -> Favourites -> Recent; devices read PS2 and PS1')
+ 
+ opl = (root / 'src/app/opl.cpp').read_text()
+-assert 'if (gFAVStartMode || gAllGames)\n            menuAddHint(&mod->menuItem, _STR_FAV_HINT, R3_ICON);' in opl, 'the R3 hint must show with All Games on'
++assert 'if ((gFAVStartMode || gAllGames) && mod->support->mode != NES_MODE)\n            menuAddHint(&mod->menuItem, _STR_FAV_HINT, R3_ICON);' in opl, 'the R3 hint must show with All Games on'
+ assert 'if (!gFAVStartMode && !gAllGames) // Favourites and All Games both off' in (root / 'src/ui/menuitems.cpp').read_text(), 'R3 must work with All Games on and Favourites off'
+ assert 'startMode = gAllGames ? START_MODE_AUTO : gFAVStartMode;' in opl
+ assert 'if (gAllGames && list_support[FAV_MODE].support != NULL)\n        bootMode = FAV_MODE;' in opl
+diff --git a/.github/scripts/test_ripps2_game_manage.py b/.github/scripts/test_ripps2_game_manage.py
+index aa29335..249a695 100644
+--- a/.github/scripts/test_ripps2_game_manage.py
++++ b/.github/scripts/test_ripps2_game_manage.py
+@@ -45,7 +45,7 @@ program = r'''
+ #include <strings.h>
+ #include <sys/stat.h>
+ #include <errno.h>
+-enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, MODE_COUNT };
++enum { HDD_MODE = 0, ETH_MODE, APP_MODE, FAV_MODE, HTTP_MODE, MMCE_MODE, NES_MODE, MODE_COUNT };
+ enum { LIB_VIEW_ISO = 0, LIB_VIEW_PS1, LIB_VIEW_ELF, LIB_VIEW_PS1_ELF };
+ enum { FAV_KIND_ISO = 0, FAV_KIND_VCD, FAV_KIND_CUE, FAV_KIND_ELF };
+ enum { GAME_FORMAT_ISO = 1, GAME_FORMAT_FOLDER = 3 };
+diff --git a/include/gamesource.h b/include/gamesource.h
+index 7d2e368..838c06e 100644
+--- a/include/gamesource.h
++++ b/include/gamesource.h
+@@ -63,6 +63,8 @@ public:
+     virtual void launchCue(item_list_t *itemList, const char *cueName, config_set_t *configSet);
+     virtual int rowView(item_list_t *itemList, int id);
+     virtual int sourceId(item_list_t *itemList, int id);
++    // For a page gathered from other devices: the page whose storage holds this row's art, or -1.
++    virtual int rowArtMode(const char *) { return -1; }
+     virtual int saveCueSettings(item_list_t *itemList, int id, const char *name, config_set_t *configSet);
+     // A PS1 row's own folder, which holds its dedicated VMCs, for the 3D save icon: 1 with directory
+     // set, *ember = 1 for an Ember row, and partition = the APA partition to mount on pfs1: first
+diff --git a/include/iosupport.h b/include/iosupport.h
+index 89756ac..42925e4 100644
+--- a/include/iosupport.h
++++ b/include/iosupport.h
+@@ -24,6 +24,7 @@ enum IO_MODES {
+     UDPFS_MODE, // reserved (item 6); appended last so existing mode values don't shift
+     HTTP_MODE,  // games.csv catalog + byte-range ISO reads; appended for the same reason
+     MMCE_MODE1, // mmce1: (Slot 2); appended last so existing mode values don't shift
++    NES_MODE,   // NES/*.nes from every device (nessupport.h); appended for the same reason
+ 
+     MODE_COUNT
+ };
+diff --git a/include/nessupport.h b/include/nessupport.h
+new file mode 100755
+index 0000000..c5fdc22
+--- /dev/null
++++ b/include/nessupport.h
+@@ -0,0 +1,63 @@
++#ifndef __NES_SUPPORT_H
++#define __NES_SUPPORT_H
++
++#include "include/gamesource.h"
++
++// The NES page: every NES/*.nes on every started device, run by NES/nes.elf from the same device. The page is
++// registered but hidden while there are no games, so it appears and disappears with them.
++
++constexpr int NES_NAME_MAX = 160; // longest file name listed, without ".nes": the launch arguments share 256 bytes
++#define NES_FOLDER   "NES"
++#define NES_ELF_NAME "nes.elf"
++
++typedef struct
++{
++    char name[NES_NAME_MAX + 1]; // file name without its extension: title, art key and identity
++    char ext[5];                 // ".nes" as the file spells it
++    short int mode;              // the device page it was found through
++} nes_game_t;
++
++class NesSource: public GameSource
++{
++public:
++    NesSource();
++
++    void init(item_list_t *itemList) override;
++    int needsUpdate(item_list_t *itemList) override;
++    int update(item_list_t *itemList) override;
++    int count(item_list_t *itemList) override;
++    char *name(item_list_t *itemList, int id) override;
++    int nameLength(item_list_t *itemList, int id) override;
++    char *startup(item_list_t *itemList, int id) override;
++    void deleteGame(item_list_t *itemList, int id) override;
++    void rename(item_list_t *itemList, int id, char *newName) override;
++    void launch(item_list_t *itemList, int id, config_set_t *configSet) override;
++    config_set_t *config(item_list_t *itemList, int id) override;
++    int image(item_list_t *itemList, char *folder, int isRelative, char *value, char *suffix, GSTEXTURE *resultTex, short psm) override;
++    int textId(item_list_t *itemList) override;
++    int iconId(item_list_t *itemList) override;
++    int rowView(item_list_t *itemList, int id) override;
++    int rowArtMode(const char *startup) override;
++    void cleanUp(item_list_t *itemList, int exception) override;
++    void shutdown(item_list_t *itemList) override;
++
++    int gameCount() const { return count_; }
++    int isReadOnly(int id) const;
++
++private:
++    void freeList();
++    void scanDevice(int mode);
++    int filePath(int id, char *out, int size) const;
++
++    nes_game_t *games_ = NULL;
++    int count_ = 0;
++    int room_ = 0;
++    volatile int dirty_ = 1;
++    char dirs_[MODE_COUNT][72] = {}; // each device's NES folder, with its closing separator
++};
++
++item_list_t *nesGetObject(int initOnly);
++int nesGameCount(void);                  // the page is shown only when this is not 0
++int nesIsReadOnly(int id);               // 1 when the game is on a device that does not keep changes
++
++#endif
+diff --git a/lng/tmpl/_base.yml b/lng/tmpl/_base.yml
+index 3433734..be61ba7 100644
+--- a/lng/tmpl/_base.yml
++++ b/lng/tmpl/_base.yml
+@@ -3278,3 +3278,9 @@ gui_strings:
+   string: Ember GameID to MMCE
+ - label: HINT_EMBER_MMCE_GAMEID
+   string: "Ember games also send their GameID to the MMCE cards chosen under Send GameID on Launch, which then switch to that game's memory card. Not needed while Ember saves to its own card files."
++- comment: Page title, the console's name.
++  label: NES
++  string: NES
++- comment: Shown with the missing file's path.
++  label: NES_ELF_MISSING
++  string: "The NES emulator is missing. Copy nes.elf into the NES folder of this device."
+diff --git a/ps2.yaml b/ps2.yaml
+index de236fd..6c91442 100644
+--- a/ps2.yaml
++++ b/ps2.yaml
+@@ -643,7 +643,7 @@ targets:
+   # ---- main loader ----
+   - name: riptopl
+     type: ee
+-    sources: [src/platform/diaglog.cpp, src/ui/menuwatch.cpp, src/core/pad.cpp, src/core/xparam.cpp, src/gfx/fntsys.cpp, src/gfx/textshape.cpp, src/core/diagsave.cpp, src/ui/drivestatus.cpp, src/core/filemgr.cpp, src/ui/guifilemgr.cpp, src/gfx/renderman.cpp, src/gfx/texmanager.cpp, src/ui/menusys.cpp, src/core/OSDHistory.cpp, src/platform/system.cpp, src/platform/sysvmc.cpp, src/platform/sysneutrino.cpp, src/platform/drivefile.cpp, src/platform/sysdisc.cpp, src/platform/elfldr_noreset.cpp, src/platform/igrhdd.cpp, src/core/lang.cpp, src/core/lang_internal.c, src/core/config.cpp, src/platform/hdd.cpp, src/ui/dialogs.cpp, src/sources/favsupport.cpp, src/sources/gamemanage.cpp, src/ui/dia.cpp, src/ui/diaeditors.cpp, src/ui/diaitems.cpp, src/platform/ioman.cpp, src/gfx/texcache.cpp, src/gfx/artload.cpp, src/gfx/artqueue.cpp, src/gfx/artworker.cpp, src/gfx/themes.cpp, src/gfx/themeviews.cpp, src/gfx/themeelems.cpp, src/gfx/coverflow.cpp, src/gfx/psbbnflow.cpp, src/gfx/grid.cpp, src/gfx/coverglide.cpp, src/gfx/saveicon.cpp, src/sources/supportbase.cpp, src/sources/bdmsupport.cpp, src/sources/bdmlaunch.cpp, src/sources/retroplore.cpp, src/sources/bdmdevices.cpp, src/sources/bdmboot.cpp, src/sources/netsupport.cpp, src/sources/ethsupport.cpp, src/sources/nettime.cpp, src/sources/clocksync.cpp, src/platform/httpcatalog.cpp, src/sources/httpsupport.cpp, src/sources/gamesource.cpp, src/sources/udpfssupport.cpp, src/sources/hddsupport.cpp, src/sources/vmcrebuild.cpp, src/platform/zso.c, src/platform/lz4.c, src/platform/launchdiag.cpp, src/sources/appsupport.cpp, src/sources/mmcesupport.cpp, src/gfx/artindex.cpp, src/sources/vcdsupport.cpp, src/sources/cuesupport.cpp, src/ui/libview.cpp, src/ui/cfgtitle.cpp, src/sources/retrogem.cpp, src/sources/folderbrowse.cpp, src/ui/gui.cpp, src/ui/guilaunch.cpp, src/ui/guisettings.cpp, src/ui/settingsnav.cpp, src/ui/guiqueue.cpp, src/ui/guiboot.cpp, src/ui/guinotify.cpp, src/ui/guiscreens.cpp, src/ui/guiframe.cpp, src/ui/guioverlay.cpp, src/ui/guisplash.cpp, src/ui/guimodal.cpp, src/ui/guiwait.cpp, src/ui/guigameid.cpp, src/gfx/plasma.cpp, src/gfx/ambient.cpp, src/gfx/uidraw.cpp, src/ui/guigame.cpp, src/core/vmc_groups.cpp, src/core/vmcsaves.cpp, src/gfx/textures.cpp, src/platform/new.cpp, src/app/opl.cpp, src/ui/menuitems.cpp, src/sources/appscan.cpp, src/app/settingsio.cpp, src/app/lwnbdctl.cpp, src/app/autolaunch.cpp, src/core/settings.cpp, src/core/riptlite.cpp, src/app/host.cpp, src/gfx/atlas.cpp, src/platform/nbns.cpp, src/platform/httpclient.cpp, src/core/gsm.cpp, src/core/cheatman.cpp, src/core/pnach.cpp, src/sources/pnachload.cpp, src/core/cheatconfig.cpp, src/core/sound.cpp, src/core/sfx.cpp, src/core/bgm.cpp, src/platform/ps2cnf.cpp, src/platform/tar.cpp, src/platform/ioprp.cpp, src/platform/util.cpp, modules/network/ps2ips/ps2ipc.c, "asm/*.c"]
++    sources: [src/platform/diaglog.cpp, src/ui/menuwatch.cpp, src/core/pad.cpp, src/core/xparam.cpp, src/gfx/fntsys.cpp, src/gfx/textshape.cpp, src/core/diagsave.cpp, src/ui/drivestatus.cpp, src/core/filemgr.cpp, src/ui/guifilemgr.cpp, src/gfx/renderman.cpp, src/gfx/texmanager.cpp, src/ui/menusys.cpp, src/core/OSDHistory.cpp, src/platform/system.cpp, src/platform/sysvmc.cpp, src/platform/sysneutrino.cpp, src/platform/drivefile.cpp, src/platform/sysdisc.cpp, src/platform/elfldr_noreset.cpp, src/platform/igrhdd.cpp, src/core/lang.cpp, src/core/lang_internal.c, src/core/config.cpp, src/platform/hdd.cpp, src/ui/dialogs.cpp, src/sources/favsupport.cpp, src/sources/gamemanage.cpp, src/ui/dia.cpp, src/ui/diaeditors.cpp, src/ui/diaitems.cpp, src/platform/ioman.cpp, src/gfx/texcache.cpp, src/gfx/artload.cpp, src/gfx/artqueue.cpp, src/gfx/artworker.cpp, src/gfx/themes.cpp, src/gfx/themeviews.cpp, src/gfx/themeelems.cpp, src/gfx/coverflow.cpp, src/gfx/psbbnflow.cpp, src/gfx/grid.cpp, src/gfx/coverglide.cpp, src/gfx/saveicon.cpp, src/sources/supportbase.cpp, src/sources/bdmsupport.cpp, src/sources/bdmlaunch.cpp, src/sources/retroplore.cpp, src/sources/bdmdevices.cpp, src/sources/bdmboot.cpp, src/sources/netsupport.cpp, src/sources/ethsupport.cpp, src/sources/nettime.cpp, src/sources/clocksync.cpp, src/platform/httpcatalog.cpp, src/sources/httpsupport.cpp, src/sources/gamesource.cpp, src/sources/udpfssupport.cpp, src/sources/hddsupport.cpp, src/sources/vmcrebuild.cpp, src/platform/zso.c, src/platform/lz4.c, src/platform/launchdiag.cpp, src/sources/appsupport.cpp, src/sources/nessupport.cpp, src/sources/mmcesupport.cpp, src/gfx/artindex.cpp, src/sources/vcdsupport.cpp, src/sources/cuesupport.cpp, src/ui/libview.cpp, src/ui/cfgtitle.cpp, src/sources/retrogem.cpp, src/sources/folderbrowse.cpp, src/ui/gui.cpp, src/ui/guilaunch.cpp, src/ui/guisettings.cpp, src/ui/settingsnav.cpp, src/ui/guiqueue.cpp, src/ui/guiboot.cpp, src/ui/guinotify.cpp, src/ui/guiscreens.cpp, src/ui/guiframe.cpp, src/ui/guioverlay.cpp, src/ui/guisplash.cpp, src/ui/guimodal.cpp, src/ui/guiwait.cpp, src/ui/guigameid.cpp, src/gfx/plasma.cpp, src/gfx/ambient.cpp, src/gfx/uidraw.cpp, src/ui/guigame.cpp, src/core/vmc_groups.cpp, src/core/vmcsaves.cpp, src/gfx/textures.cpp, src/platform/new.cpp, src/app/opl.cpp, src/ui/menuitems.cpp, src/sources/appscan.cpp, src/app/settingsio.cpp, src/app/lwnbdctl.cpp, src/app/autolaunch.cpp, src/core/settings.cpp, src/core/riptlite.cpp, src/app/host.cpp, src/gfx/atlas.cpp, src/platform/nbns.cpp, src/platform/httpclient.cpp, src/core/gsm.cpp, src/core/cheatman.cpp, src/core/pnach.cpp, src/sources/pnachload.cpp, src/core/cheatconfig.cpp, src/core/sound.cpp, src/core/sfx.cpp, src/core/bgm.cpp, src/platform/ps2cnf.cpp, src/platform/tar.cpp, src/platform/ioprp.cpp, src/platform/util.cpp, modules/network/ps2ips/ps2ipc.c, "asm/*.c"]
+     include_dirs: [., asm, include, modules/iopcore/common, modules/network/common, modules/hdd/common, modules/ds34bt/ee, modules/ds34usb/ee]
+     headers: [kernel, cdvd, filexio, mc, poweroff, patches, vux, ps2ips, ps2ip, pad, netman, gskit, dmakit, freetype, z, audio, audsrv-compat, ogg, vorbis, debug]
+     defines: [GSM_1080P, PADEMU, IGR_MENU]
+diff --git a/src/app/opl.cpp b/src/app/opl.cpp
+index fe7636c..2a27e57 100644
+--- a/src/app/opl.cpp
++++ b/src/app/opl.cpp
+@@ -44,6 +44,7 @@
+ #include "include/clocksync.h"
+ #include "include/hddsupport.h"
+ #include "include/appsupport.h"
++#include "include/nessupport.h"
+ #include "include/favsupport.h"
+ #include "include/gamemanage.h"   // Hide Game and Delete everything (RIPPS2)
+ #include "include/folderbrowse.h" // folderDepth -- favourites suppression inside subfolders
+@@ -422,7 +423,7 @@ void moduleUpdateMenuInternal(opl_io_module_t *mod, int themeChanged, int langCh
+ 
+         menuAddHint(&mod->menuItem, _STR_REFRESH, SELECT_ICON);
+ 
+-        if (gFAVStartMode || gAllGames)
++        if ((gFAVStartMode || gAllGames) && mod->support->mode != NES_MODE)
+             menuAddHint(&mod->menuItem, _STR_FAV_HINT, R3_ICON);
+ 
+         if (libViewRingUsable(mod->support->mode) || thmCanCycleView())
+@@ -520,6 +521,8 @@ void initSupport(item_list_t *itemList, int mode, int force_reinit)
+         startMode = gHDDStartMode;
+     else if (mode == APP_MODE)
+         startMode = gAPPStartMode;
++    else if (mode == NES_MODE)
++        startMode = START_MODE_AUTO; // reads only devices that are started, and stays hidden without games
+     else if (mode == FAV_MODE)
+         startMode = gAllGames ? START_MODE_AUTO : gFAVStartMode; // All Games lives on this page
+     else if (mode == UDPFS_MODE)
+@@ -545,7 +548,7 @@ void initSupport(item_list_t *itemList, int mode, int force_reinit)
+             // just the thing that returned them to the tab screen). Boot is unaffected:
+             // deferredInit's default-device select queues AFTER this one and wins; multi-mode
+             // enables land on the last registered tab.
+-            if (!menuHasRegisteredItems()) {
++            if (mode != NES_MODE && !menuHasRegisteredItems()) { // never land on the hidden NES page
+                 struct gui_update_t *sel = guiOpCreate(GUI_OP_SELECT_MENU);
+                 if (sel) {
+                     sel->menu.menu = &mod->menuItem;
+@@ -620,6 +623,8 @@ void initAllSupport(int force_reinit)
+ #endif
+     initSupport(appGetObject(0), APP_MODE, force_reinit);
+     initSupport(favGetObject(0), FAV_MODE, force_reinit);
++    initSupport(nesGetObject(0), NES_MODE, force_reinit);
++    list_support[NES_MODE].menuItem.visible = nesGameCount() > 0; // initSupport shows every page it starts
+     if (gBootInProgress)
+         diagLog("boot: HDD, apps and favourites start stage done (enabled drivers may still be loading in the background)");
+ 
+@@ -995,8 +1000,13 @@ void menuDeferredUpdate(void *data)
+         // A BDM PS1 retry pass (only the PS1 folders re-read) cannot change APPS either. Without this,
+         // each retry -- up to BDM_PS1_SCAN_RETRY_MAX per device -- re-walked every device's APPS folder.
+         int ps1RetryOnly = (curMode >= BDM_MODE && curMode <= BDM_MODE_LAST && bdmLastPassWasPs1Retry(mod->support));
+-        if (curMode != APP_MODE && curMode != FAV_MODE && !viewFlip && !ps1RetryOnly) {
++        if (curMode != APP_MODE && curMode != FAV_MODE && curMode != NES_MODE && !viewFlip && !ps1RetryOnly) {
+             gShouldAppsUpdate = 1;
++            // The NES page is gathered from the same devices.
++            libViewMarkDirty(NES_MODE);
++            opl_io_module_t *nesMod = &list_support[NES_MODE];
++            if (nesMod->support != NULL && nesMod->support->enabled)
++                ioPutRequestUnlessWaiting(IO_MENU_UPDATE_DEFFERED, &nesMod->support->mode);
+ 
+             // ...and SCHEDULE the pass that consumes that flag. Raising it is not enough: APPS has
+             // updateDelay > 0, so the only thing that ever queued an APP_MODE deferred update in the
+@@ -1027,7 +1037,7 @@ void menuDeferredUpdate(void *data)
+         // against. Re-sync the FAV tab (cheap/idempotent; skipped when FAV is disabled).
+         // An L3 flip still counts: favourites resolve against a device's PS1 or PS2 list
+         // (favResolveStoredId), and a flip can fill one that was never scanned.
+-        if ((gFAVStartMode || gAllGames) && mod->support->mode != FAV_MODE)
++        if ((gFAVStartMode || gAllGames) && mod->support->mode != FAV_MODE && mod->support->mode != NES_MODE)
+             loadFavourites();
+     } else if (libViewPending(mod->support->mode)) {
+         // A device can reject a scan before it consumes the view-dirty flag (for example, MMCE with
+diff --git a/src/gfx/grid.cpp b/src/gfx/grid.cpp
+index 764c71a..c6045da 100644
+--- a/src/gfx/grid.cpp
++++ b/src/gfx/grid.cpp
+@@ -499,6 +499,7 @@ static int gridGlyphFor(struct menu_list *m)
+         case FAV_MODE:
+             return gAllGames ? GRID_GLYPH_ALL : GRID_GLYPH_STAR;
+         case APP_MODE:
++        case NES_MODE:
+             return GRID_GLYPH_APPS;
+         case HDD_MODE:
+             return GRID_GLYPH_HDD;
+diff --git a/src/gfx/texcache.cpp b/src/gfx/texcache.cpp
+index ad1f8c4..7f0b199 100644
+--- a/src/gfx/texcache.cpp
++++ b/src/gfx/texcache.cpp
+@@ -264,6 +264,11 @@ int cacheRequestIsSIO2(item_list_t *list, const char *value)
+         if (src >= 0)
+             mode = src;
+     }
++    if (mode == NES_MODE && value != NULL) {
++        int src = gsOf(list)->rowArtMode(value);
++        if (src >= 0)
++            mode = src;
++    }
+     if (mode == APP_MODE && value != NULL) {
+         int src = appGetArtMode(value);
+         if (src >= 0)
+@@ -302,6 +307,11 @@ static int cacheResolveArtArchive(item_list_t *list, const char *value, char *pa
+             mode = src;
+     }
+     int appArtChosen = 0;
++    if (mode == NES_MODE && value != NULL) {
++        int src = gsOf(list)->rowArtMode(value);
++        if (src >= 0)
++            mode = src;
++    }
+     if (mode == APP_MODE && value != NULL) {
+         int src = appGetArtMode(value, &appArtChosen);
+         if (src >= 0)
+diff --git a/src/gfx/themeelems.cpp b/src/gfx/themeelems.cpp
+index bad460f..2d0b38d 100644
+--- a/src/gfx/themeelems.cpp
++++ b/src/gfx/themeelems.cpp
+@@ -1837,10 +1837,11 @@ static theme_elems_t *thmFavKindFamily(theme_element_t *elem, int isApp)
+     return family->first != NULL ? family : NULL;
+ }
+ 
+-// The art a row's cover is: ART_PS2, ART_PS1 or ART_APP, or -1 for a folder or no list.
++// The art a row's cover is: ART_PS2, ART_PS1, ART_APP or ART_NES, or -1 for a folder or no list.
+ enum { ART_PS2 = 0,
+        ART_PS1,
+-       ART_APP };
++       ART_APP,
++       ART_NES }; // a portrait box like a PS2 case, without the logo band that Cover Shape trims
+ static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
+ {
+     if (item == NULL || item->item.isFolder)
+@@ -1848,6 +1849,8 @@ static int thmRowArt(struct menu_list *menu, struct submenu_list *item)
+     item_list_t *menuList = (item_list_t *)menu->item->userdata;
+     if (menuList == NULL)
+         return -1;
++    if (menuList->mode == NES_MODE)
++        return ART_NES;
+     // Favourites also consults the record's SOURCE device: an app favourite stored before the ELF
+     // shelf existed still resolves to the apps box, exactly as it did when this hook was apps-only.
+     int rowView = libListRowView(menuList, item->item.id);
+@@ -1916,6 +1919,8 @@ theme_element_t *thmGetElemForItem(struct menu_list *menu, struct submenu_list *
+         shape = -1; // Cover Shape moves covers only: a disc icon, logo or screenshot keeps its row kind's element
+     if (shape >= 0)
+         art = shape;
++    if (art == ART_NES) // Mixed: the page draws with the PS2 family, whose box fits
++        return elem;
+     if (art == ART_PS2) {
+         theme_elems_t *ps2 = shape >= 0 ? thmPs2Family(elem) : NULL; // Mixed: a PS2 row keeps the page's element
+         mutable_image_t *pimg = (mutable_image_t *)elem->extended;
+diff --git a/src/sources/nessupport.cpp b/src/sources/nessupport.cpp
+new file mode 100755
+index 0000000..091be9a
+--- /dev/null
++++ b/src/sources/nessupport.cpp
+@@ -0,0 +1,300 @@
++/*
++  The NES page. See include/nessupport.h.
++
++  nes.elf is started the way Ember is: the I/O processor is left running, so the drive stays mounted and any
++  device OPL can list from can also be played from. Arguments: the game's path, "-k" (keep the I/O processor)
++  and "-r=<elf>", the program to return to.
++*/
++
++#include "include/opl.h"
++#include "include/oplint.h" // gBootElfName
++#include "include/ioman.h"
++#include "include/lang.h"
++#include "include/system.h"
++#include "include/host.h"
++#include "include/textures.h"
++#include "include/libview.h" // LIB_VIEW_ELF
++#include "include/texcache.h"
++#include "include/bdmsupport.h" // bdmIsReadOnlyPath
++#include "include/supportbase.h"
++#include "include/elfldr_args.h"
++#include "include/nessupport.h"
++
++#include <new>
++#include <dirent.h>
++#include <fcntl.h>
++#include <unistd.h>
++
++// Built on first use, like every source: nothing may run before main on the EE.
++static NesSource *nesInstance(void)
++{
++    alignas(NesSource) static unsigned char storage[sizeof(NesSource)];
++    static NesSource *instance = NULL;
++
++    if (instance == NULL)
++        instance = new (storage) NesSource();
++    return instance;
++}
++
++item_list_t *nesGetObject(int initOnly)
++{
++    if (initOnly && !nesInstance()->enabled)
++        return NULL;
++    return nesInstance();
++}
++int nesGameCount(void) { return nesInstance()->gameCount(); }
++int nesIsReadOnly(int id) { return nesInstance()->isReadOnly(id); }
++
++// Rescans follow the other devices' (menuDeferredUpdate marks this page dirty), so there is no refresh delay of its own.
++NesSource::NesSource()
++    : GameSource(NES_MODE, -1, MODE_FLAG_NO_COMPAT | MODE_FLAG_NO_UPDATE, MENU_MIN_INACTIVE_FRAMES, MENU_UPD_DELAY_NOUPDATE, GameSource::OMIT_PREFIX | GameSource::OMIT_GAME | GameSource::OMIT_CHECK_VMC | GameSource::CAP_ROW_VIEW)
++{
++}
++
++void NesSource::init(item_list_t *itemList)
++{
++    LOG("NESSUPPORT Init\n");
++    delay = gArtDelay;
++    dirty_ = 1;
++    enabled = 1;
++}
++
++int NesSource::needsUpdate(item_list_t *itemList)
++{
++    int update = dirty_;
++
++    dirty_ = 0;
++    if (host::library().consumeDirty(NES_MODE))
++        update = 1;
++    return update;
++}
++
++void NesSource::freeList()
++{
++    free(games_);
++    games_ = NULL;
++    count_ = room_ = 0;
++}
++
++void NesSource::scanDevice(int mode)
++{
++    item_list_t *device = host::app().page(mode);
++    char path[sizeof(dirs_[0])];
++    struct dirent *entry;
++    DIR *dir;
++
++    dirs_[mode][0] = '\0';
++    // HTTP is a catalogue without a file system; its prefix is another device's
++    if (mode == NES_MODE || mode == HTTP_MODE || device == NULL || !device->enabled || !gsOf(device)->hasPrefix())
++        return;
++    const char *prefix = gsOf(device)->prefix(device);
++    if (prefix == NULL || prefix[0] == '\0') // no device there: a bare "NES" would name OPL's own folder (#253)
++        return;
++
++    // "mass0:NES" -> "mass0:/NES": nes.elf derives its own folder from this path
++    const char *colon = strchr(prefix, ':');
++    const char *root = (colon != NULL && colon[1] != '/' && colon[1] != '\\') ? "/" : "";
++    int devLen = colon != NULL ? (int)(colon - prefix) + 1 : 0;
++    if ((unsigned int)snprintf(path, sizeof(path), "%.*s%s%s%s", devLen, prefix, root, prefix + devLen, NES_FOLDER) >= sizeof(path) - 1)
++        return;
++    if ((dir = opendir(path)) == NULL)
++        return;
++    snprintf(dirs_[mode], sizeof(dirs_[mode]), "%s%c", path, mode == ETH_MODE ? '\\' : '/');
++
++    while ((entry = readdir(dir)) != NULL) {
++        int len = (int)strlen(entry->d_name) - 4;
++        if (len <= 0 || len > NES_NAME_MAX || entry->d_name[0] == '.' || entry->d_type == DT_DIR ||
++            strcasecmp(entry->d_name + len, ".nes") != 0)
++            continue;
++        if (count_ == room_) {
++            int room = room_ ? room_ * 2 : 64;
++            nes_game_t *grown = static_cast<nes_game_t *>(realloc(games_, room * sizeof(nes_game_t)));
++            if (grown == NULL) {
++                LOG("NESSUPPORT out of memory after %d games\n", count_);
++                break;
++            }
++            games_ = grown;
++            room_ = room;
++        }
++        nes_game_t *game = &games_[count_++];
++        snprintf(game->name, sizeof(game->name), "%.*s", len, entry->d_name);
++        snprintf(game->ext, sizeof(game->ext), "%s", entry->d_name + len);
++        game->mode = mode;
++    }
++    closedir(dir);
++}
++
++int NesSource::update(item_list_t *itemList)
++{
++    // The art worker looks games up in the list that is about to be freed
++    cacheAbortMmceImageLoadsTimed(500);
++    (void)cacheCancelPendingImageLoadsTimed(500);
++
++    freeList();
++    for (int mode = 0; mode < MODE_COUNT; mode++)
++        scanDevice(mode);
++
++    // The page exists only while there is something on it
++    if (owner != NULL)
++        static_cast<opl_io_module_t *>(owner)->menuItem.visible = count_ > 0;
++    LOG("NESSUPPORT %d games\n", count_);
++    return count_;
++}
++
++int NesSource::count(item_list_t *itemList) { return count_; }
++
++char *NesSource::name(item_list_t *itemList, int id)
++{
++    return id >= 0 && id < count_ ? games_[id].name : const_cast<char *>("");
++}
++int NesSource::nameLength(item_list_t *itemList, int id) { return NES_NAME_MAX + 1; }
++char *NesSource::startup(item_list_t *itemList, int id) { return name(itemList, id); }
++
++int NesSource::filePath(int id, char *out, int size) const
++{
++    if (id < 0 || id >= count_)
++        return 0;
++    const nes_game_t *game = &games_[id];
++    return snprintf(out, size, "%s%s%s", dirs_[game->mode], game->name, game->ext) < size;
++}
++
++int NesSource::isReadOnly(int id) const
++{
++    char path[256];
++    return filePath(id, path, sizeof(path)) && bdmIsReadOnlyPath(path);
++}
++
++void NesSource::deleteGame(item_list_t *itemList, int id)
++{
++    char path[256];
++
++    // The save in NES/SAVES stays: it is the player's, and a new copy of the game picks it up again
++    if (filePath(id, path, sizeof(path)))
++        unlink(path);
++    dirty_ = 1;
++}
++
++void NesSource::rename(item_list_t *itemList, int id, char *newName)
++{
++    char from[256], to[256];
++
++    if (!filePath(id, from, sizeof(from)) || newName[0] == '\0' || strlen(newName) > (size_t)NES_NAME_MAX)
++        return;
++    const nes_game_t *game = &games_[id];
++    const char *dir = dirs_[game->mode];
++    const char sep = game->mode == ETH_MODE ? '\\' : '/';
++
++    if (snprintf(to, sizeof(to), "%s%s%s", dir, newName, game->ext) >= (int)sizeof(to))
++        return;
++    if (::rename(from, to) == 0) {
++        // The save is named after the game
++        snprintf(from, sizeof(from), "%sSAVES%c%s.sav", dir, sep, game->name);
++        snprintf(to, sizeof(to), "%sSAVES%c%s.sav", dir, sep, newName);
++        ::rename(from, to);
++    }
++    dirty_ = 1;
++}
++
++void NesSource::launch(item_list_t *itemList, int id, config_set_t *configSet)
++{
++    char game[256], elf[128], back[8 + sizeof(gBootDir) + sizeof(gBootElfName)];
++    char keep[] = "-k";
++    char *argv[4];
++    int argc = 0;
++
++    if (!filePath(id, game, sizeof(game))) {
++        host::ui().msgBox(_l(_STR_ERR_FILE_INVALID), 0, NULL);
++        return;
++    }
++    snprintf(elf, sizeof(elf), "%s%s", dirs_[games_[id].mode], NES_ELF_NAME);
++    int fd = open(elf, O_RDONLY);
++    if (fd < 0) {
++        host::ui().missingFile(_l(_STR_NES_ELF_MISSING), elf);
++        return;
++    }
++    close(fd);
++
++    argv[argc++] = elf;
++    argv[argc++] = game;
++    argv[argc++] = keep;
++    if (!elfldrArgsFit(elf, argc, argv, NULL, NULL)) {
++        host::ui().msgBox(_l(_STR_ERR_FILE_INVALID), 0, NULL);
++        return;
++    }
++    // Return to OPL on exit when its path is known and still fits. pfs: is a mount, not a lasting name.
++    if (gBootElfName[0] != '\0' && gBootDir[0] != '\0' && strncasecmp(gBootDir, "pfs", 3) != 0) {
++        const char last = gBootDir[strlen(gBootDir) - 1];
++        const char *join = (last == '/' || last == '\\') ? "" : (strchr(gBootDir, '\\') != NULL ? "\\" : "/");
++        snprintf(back, sizeof(back), "-r=%s%s%s", gBootDir, join, gBootElfName);
++        argv[argc] = back;
++        if (elfldrArgsFit(elf, argc + 1, argv, NULL, NULL))
++            argc++;
++    }
++
++    // Everything used below is on the stack: deinit frees the list. The mounts stay, the controller
++    // session ends (nes.elf opens its own), as for an ordinary app that keeps the I/O processor.
++    host::app().deinit(UNMOUNT_EXCEPTION | KEEPIOP_EXCEPTION | APP_PAD_END_EXCEPTION, IO_MODE_SELECTED_ALL_SPARE);
++    if (sysLoadELFKeepIOP(elf, "", argc, argv) < 0)
++        exit(0); // the menu is already gone
++}
++
++config_set_t *NesSource::config(item_list_t *itemList, int id)
++{
++    char path[256], size[16];
++    config_set_t *config;
++
++    if (!filePath(id, path, sizeof(path)) || (config = configAlloc(0, NULL, NULL)) == NULL)
++        return NULL;
++    configSetStr(config, CONFIG_ITEM_NAME, games_[id].name);
++    configSetStr(config, CONFIG_ITEM_LONGNAME, games_[id].name);
++    configSetStr(config, CONFIG_ITEM_STARTUP, path);
++    configSetStr(config, CONFIG_ITEM_MEDIA, "NES");
++    configSetStr(config, CONFIG_ITEM_FORMAT, "NES");
++    float mb = 0.0f;
++    if (sbConfigStatSizeEnabled()) {
++        int fd = open(path, O_RDONLY);
++        if (fd >= 0) {
++            mb = lseek(fd, 0, SEEK_END) / (1024.0f * 1024.0f);
++            close(fd);
++        }
++    }
++    snprintf(size, sizeof(size), "%.2f", mb);
++    configSetStr(config, CONFIG_ITEM_SIZE, size);
++    return config;
++}
++
++int NesSource::rowArtMode(const char *startup)
++{
++    for (int i = 0; startup != NULL && i < count_; i++)
++        if (!strcmp(games_[i].name, startup))
++            return games_[i].mode;
++    return -1;
++}
++
++// ART/<game name>_COV.png and so on, on the device the game is on
++int NesSource::image(item_list_t *itemList, char *folder, int isRelative, char *value, char *suffix, GSTEXTURE *resultTex, short psm)
++{
++    if (!isRelative) { // a theme's own picture, not a game's
++        char path[256];
++        snprintf(path, sizeof(path), "%s%s_%s", folder, value, suffix);
++        return texDiscoverArt(resultTex, path);
++    }
++    int mode = rowArtMode(value);
++    return mode < 0 ? -1 : oplGetAppImageByMode(mode, folder, isRelative, value, suffix, resultTex, psm);
++}
++
++int NesSource::textId(item_list_t *itemList) { return _STR_NES; }
++int NesSource::iconId(item_list_t *itemList) { return APP_ICON; }
++int NesSource::rowView(item_list_t *itemList, int id) { return LIB_VIEW_ELF; } // neither a PS2 nor a PS1 disc
++
++// These may be called without init()
++void NesSource::cleanUp(item_list_t *itemList, int exception)
++{
++    if (enabled)
++        freeList();
++}
++void NesSource::shutdown(item_list_t *itemList)
++{
++    if (enabled)
++        freeList();
++}
+diff --git a/src/ui/cfgtitle.cpp b/src/ui/cfgtitle.cpp
+index 5623912..a9b7d72 100644
+--- a/src/ui/cfgtitle.cpp
++++ b/src/ui/cfgtitle.cpp
+@@ -482,7 +482,7 @@ int CfgTitles::prefill(item_list_t *support, int count, bool retainOtherViews, u
+ 
+     if (support != NULL)
+         cancel(support->mode);
+-    if (!gCfgTitlesInLists || support == NULL || support->mode == APP_MODE) {
++    if (!gCfgTitlesInLists || support == NULL || support->mode == APP_MODE || support->mode == NES_MODE) {
+         slot = findSlot(support);
+         if (slot != NULL)
+             clearMemo(slot);
+diff --git a/src/ui/menuitems.cpp b/src/ui/menuitems.cpp
+index 42595d7..086af3c 100644
+--- a/src/ui/menuitems.cpp
++++ b/src/ui/menuitems.cpp
+@@ -39,6 +39,7 @@
+ #include "include/httpsupport.h"
+ #include "include/hddsupport.h"
+ #include "include/appsupport.h"
++#include "include/nessupport.h"
+ #include "include/favsupport.h"
+ #include "include/folderbrowse.h" // folderDepth -- favourites suppression inside subfolders
+ #include "include/mmcesupport.h"  // mmceLoadModules() -- MMCE boot branch of resolveBootDirToMass
+@@ -221,7 +222,8 @@ static void itemExecSelect(struct menu_item *curMenu)
+                     return;
+                 }
+                 guiMarkLaunchTransitionPlayed(1);
+-                itemRecordRecent(support, &curMenu->current->item);
++                if (support->mode != NES_MODE)
++                    itemRecordRecent(support, &curMenu->current->item);
+                 gsOf(support)->launch(support, launchId, configSet);
+                 if (ownsConfig)
+                     configFree(configSet); // successful handoff never returns
+@@ -270,6 +272,8 @@ void itemExecRefresh(struct menu_item *curMenu)
+         // again or shows as missing (a removed cover stayed until the console restarted).
+         cacheDropLoadedArt();
+         ps1CacheForceRefresh(support->mode);
++        if (support->mode == NES_MODE)
++            libViewMarkDirty(NES_MODE);
+         // FAV has no device to rescan: loadFavourites() re-reads favourites.bin and schedules its
+         // own rebuild. HDD's VCD view is intentionally cached across ordinary L3 flips, so an
+         // explicit user Refresh must invalidate that cache before posting the deferred update.
+@@ -439,6 +443,9 @@ void itemExecFav(struct menu_item *curMenu)
+     if (!support)
+         return;
+ 
++    if (support->mode == NES_MODE) // not kept in favourites.bin: it knows PS2, PS1 and app rows
++        return;
++
+     submenu_item_t *it = &curMenu->current->item;
+ 
+     // Folder browsing: on a source list a folder row is not favouritable, and a game favourited
+@@ -604,7 +611,8 @@ void itemExecTriangle(struct menu_item *curMenu)
+         } else {
+             // The app menu has only Rename and Delete, which a read-only server would drop
+             if (menuCheckParentalLock() == 0 && itemTriangleSameRow(curMenu, &row) && gEnableWrite &&
+-                !(support->mode == APP_MODE && appIsReadOnly(support, row.id))) {
++                !(support->mode == APP_MODE && appIsReadOnly(support, row.id)) &&
++                !(support->mode == NES_MODE && nesIsReadOnly(row.id))) {
+                 menuInitAppMenu();
+                 guiSwitchScreen(GUI_SCREEN_APP_MENU);
+             }
+diff --git a/src/ui/menusys.cpp b/src/ui/menusys.cpp
+index d04ede4..5b9d22b 100644
+--- a/src/ui/menusys.cpp
++++ b/src/ui/menusys.cpp
+@@ -377,7 +377,7 @@ static int hiddenRowSource(item_list_t *support, int id, item_list_t **source, i
+         p1 = rec->kind == FAV_KIND_VCD || rec->kind == FAV_KIND_CUE;
+         n = rec->text;
+     } else {
+-        if (support->mode == APP_MODE || support->mode == HTTP_MODE)
++        if (support->mode == APP_MODE || support->mode == HTTP_MODE || support->mode == NES_MODE)
+             return 0;
+         GameSource *gs = gsOf(support);
+         if (folderModeSupported(support->mode) && gs->hasGame()) {
+@@ -770,7 +770,7 @@ static void menuDeleteGame(submenu_list_t **submenu)
+     if (support) {
+         if (gsOf(support)->hasDelete()) {
+             if (menuCheckParentalLock() == 0) {
+-                if (support->mode != APP_MODE && menuDeleteEverything(submenu, &row))
++                if (support->mode != APP_MODE && support->mode != NES_MODE && menuDeleteEverything(submenu, &row))
+                     return;
+                 if (guiMsgBox(_l(_STR_DELETE_WARNING), 1, NULL)) {
+                     menuCloseItemMenu(submenu);
+@@ -1997,7 +1997,7 @@ static int menuDevicePageRank(const menu_item_t *item)
+         return 2;
+     if (support->mode == ETH_MODE || support->mode == UDPFS_MODE || support->mode == HTTP_MODE)
+         return 3;
+-    if (support->mode == APP_MODE)
++    if (support->mode == APP_MODE || support->mode == NES_MODE)
+         return 4;
+     if (support->mode == FAV_MODE)
+         return 5;

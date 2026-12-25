@@ -1,0 +1,1231 @@
+/* NES core: 6502 CPU, scanline PPU, APU and the common cartridge mappers.
+ *
+ * Time is counted in PPU dots (3 per CPU cycle) from the start of the current frame. Each scanline is drawn
+ * when it begins; the CPU then runs up to the points inside the line where the PPU does something visible
+ * to a game: sprite-0 hit, the scroll reload at dot 257 and the MMC3 counter at dot 260. */
+#include "nes.h"
+#include <string.h>
+
+typedef uint8_t U8;
+typedef uint16_t U16;
+typedef uint32_t U32;
+
+uint8_t nes_fb[NES_H][NES_W] __attribute__((aligned(64)));
+uint8_t nes_pad[2];
+int16_t nes_audio[NES_AUDIO_MAX] __attribute__((aligned(64)));
+int nes_audio_count;
+uint8_t nes_wram[0x2000];
+int nes_battery, nes_wram_dirty, nes_mapper;
+
+const uint8_t nes_palette[64][3] = {
+    {84, 84, 84}, {0, 30, 116}, {8, 16, 144}, {48, 0, 136}, {68, 0, 100}, {92, 0, 48}, {84, 4, 0}, {60, 24, 0},
+    {32, 42, 0}, {8, 58, 0}, {0, 64, 0}, {0, 60, 0}, {0, 50, 60}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
+    {152, 150, 152}, {8, 76, 196}, {48, 50, 236}, {92, 30, 228}, {136, 20, 176}, {160, 20, 100}, {152, 34, 32}, {120, 60, 0},
+    {84, 90, 0}, {40, 114, 0}, {8, 124, 0}, {0, 118, 40}, {0, 102, 120}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
+    {236, 238, 236}, {76, 154, 236}, {120, 124, 236}, {176, 98, 236}, {228, 84, 236}, {236, 88, 180}, {236, 106, 100}, {212, 136, 32},
+    {160, 170, 0}, {116, 196, 0}, {76, 208, 32}, {56, 204, 108}, {56, 180, 204}, {60, 60, 60}, {0, 0, 0}, {0, 0, 0},
+    {236, 238, 236}, {168, 204, 236}, {188, 188, 236}, {212, 178, 236}, {236, 174, 236}, {236, 174, 212}, {236, 180, 176}, {228, 196, 144},
+    {204, 210, 120}, {180, 222, 120}, {168, 226, 144}, {152, 226, 180}, {160, 214, 228}, {160, 162, 160}, {0, 0, 0}, {0, 0, 0},
+};
+
+#define LINE_DOTS  341
+#define FRAME_DOTS (262 * LINE_DOTS)
+
+static int32_t clk; /* dots since the start of the frame */
+
+/* ---- cartridge ---- */
+static const U8 *prg_rom, *chr_rom;
+static int prg_banks8, chr_banks1; /* sizes in 8 KB and 1 KB banks */
+static U8 chr_ram[0x2000];
+static int chr_is_ram, four_screen;
+static const U8 *prg[4];
+static U8 *chr[8];
+static U8 ciram[0x1000];
+static U8 *nt[4];
+
+enum { MIRROR_H, MIRROR_V, MIRROR_A, MIRROR_B };
+
+static U8 m1_shift, m1_count, m1_ctrl, m1_chr0, m1_chr1, m1_prg;
+static U8 m3_sel, m3_reg[8], m3_latch, m3_counter, m3_reload, m3_enable;
+static U8 irq_mapper;
+
+static void set_prg8(int slot, int bank)
+{
+    bank %= prg_banks8;
+    if (bank < 0)
+        bank += prg_banks8;
+    prg[slot] = prg_rom + bank * 0x2000;
+}
+static void set_prg16(int slot, int bank)
+{
+    set_prg8(slot * 2, bank * 2);
+    set_prg8(slot * 2 + 1, bank * 2 + 1);
+}
+static void set_prg32(int bank)
+{
+    set_prg16(0, bank * 2);
+    set_prg16(1, bank * 2 + 1);
+}
+static void set_chr1(int slot, int bank)
+{
+    chr[slot] = chr_is_ram ? chr_ram + (bank & 7) * 0x400 : (U8 *)chr_rom + (bank % chr_banks1) * 0x400;
+}
+static void set_chr4(int slot, int bank)
+{
+    for (int i = 0; i < 4; i++)
+        set_chr1(slot * 4 + i, bank * 4 + i);
+}
+static void set_chr8(int bank)
+{
+    set_chr4(0, bank * 2);
+    set_chr4(1, bank * 2 + 1);
+}
+static void set_mirror(int m)
+{
+    static const U8 map[4][4] = {{0, 0, 1, 1}, {0, 1, 0, 1}, {0, 0, 0, 0}, {1, 1, 1, 1}};
+    for (int i = 0; i < 4; i++)
+        nt[i] = ciram + (four_screen ? i : map[m][i]) * 0x400;
+}
+
+static void mmc1_sync(void)
+{
+    static const U8 mir[4] = {MIRROR_A, MIRROR_B, MIRROR_V, MIRROR_H};
+    /* 512 KB boards (SUROM) take the top PRG bit from the CHR register */
+    int outer = prg_banks8 > 32 ? (m1_chr0 & 0x10) : 0, bank = m1_prg & 15;
+
+    set_mirror(mir[m1_ctrl & 3]);
+    switch ((m1_ctrl >> 2) & 3) {
+        case 2:
+            set_prg16(0, outer);
+            set_prg16(1, outer | bank);
+            break;
+        case 3:
+            set_prg16(0, outer | bank);
+            set_prg16(1, prg_banks8 > 32 ? (outer | 15) : prg_banks8 / 2 - 1);
+            break;
+        default:
+            set_prg32((outer | bank) >> 1);
+    }
+    if (m1_ctrl & 0x10) {
+        set_chr4(0, m1_chr0);
+        set_chr4(1, m1_chr1);
+    } else
+        set_chr8(m1_chr0 >> 1);
+}
+
+static void mmc3_sync(void)
+{
+    int flip = (m3_sel & 0x80) ? 4 : 0, swap = (m3_sel & 0x40) ? 2 : 0;
+
+    set_chr1(0 ^ flip, m3_reg[0] & 0xFE);
+    set_chr1(1 ^ flip, m3_reg[0] | 1);
+    set_chr1(2 ^ flip, m3_reg[1] & 0xFE);
+    set_chr1(3 ^ flip, m3_reg[1] | 1);
+    for (int i = 0; i < 4; i++)
+        set_chr1((4 + i) ^ flip, m3_reg[2 + i]);
+    set_prg8(0 ^ swap, m3_reg[6] & 63);
+    set_prg8(1, m3_reg[7] & 63);
+    set_prg8(2 ^ swap, prg_banks8 - 2);
+    set_prg8(3, prg_banks8 - 1);
+}
+
+static void mmc3_clock(void)
+{
+    if (m3_counter == 0 || m3_reload) {
+        m3_counter = m3_latch;
+        m3_reload = 0;
+    } else
+        m3_counter--;
+    if (m3_counter == 0 && m3_enable)
+        irq_mapper = 1;
+}
+
+static void mapper_write(U16 a, U8 v)
+{
+    switch (nes_mapper) {
+        case 1:
+            if (v & 0x80) {
+                m1_shift = m1_count = 0;
+                m1_ctrl |= 0x0C;
+                mmc1_sync();
+                break;
+            }
+            m1_shift |= (v & 1) << m1_count;
+            if (++m1_count == 5) {
+                switch ((a >> 13) & 3) {
+                    case 0: m1_ctrl = m1_shift; break;
+                    case 1: m1_chr0 = m1_shift; break;
+                    case 2: m1_chr1 = m1_shift; break;
+                    case 3: m1_prg = m1_shift; break;
+                }
+                m1_shift = m1_count = 0;
+                mmc1_sync();
+            }
+            break;
+        case 2: set_prg16(0, v); break;
+        case 3: set_chr8(v); break;
+        case 4:
+            switch (a & 0xE001) {
+                case 0x8000: m3_sel = v; mmc3_sync(); break;
+                case 0x8001: m3_reg[m3_sel & 7] = v; mmc3_sync(); break;
+                case 0xA000: set_mirror((v & 1) ? MIRROR_H : MIRROR_V); break;
+                case 0xC000: m3_latch = v; break;
+                case 0xC001: m3_counter = 0; m3_reload = 1; break;
+                case 0xE000: m3_enable = 0; irq_mapper = 0; break;
+                case 0xE001: m3_enable = 1; break;
+            }
+            break;
+        case 7:
+            set_prg32(v & 7);
+            set_mirror((v & 0x10) ? MIRROR_B : MIRROR_A);
+            break;
+        case 11:
+            set_prg32(v & 3);
+            set_chr8(v >> 4);
+            break;
+        case 66:
+            set_prg32((v >> 4) & 3);
+            set_chr8(v & 3);
+            break;
+        case 71:
+            if (a >= 0xC000)
+                set_prg16(0, v & 15);
+            break;
+    }
+}
+
+/* ---- APU ---- */
+typedef struct
+{
+    U8 start, loop, konst, vol, div, decay; /* envelope */
+    U8 enabled, halt, len;
+} Env;
+typedef struct
+{
+    Env e;
+    U8 duty, pos, sw_en, sw_period, sw_neg, sw_shift, sw_div, sw_reload, ones;
+    U16 timer;
+    int cnt;
+} Pulse;
+
+static Pulse pulse[2];
+static struct
+{
+    U8 enabled, halt, len, linear, reload_val, reload, pos;
+    U16 timer;
+    int cnt;
+} tri;
+static struct
+{
+    Env e;
+    U8 mode;
+    U16 lfsr;
+    int period, cnt;
+} noise;
+static struct
+{
+    U8 irq_en, loop, level, shift, bits, buffer, has_buffer, silent, irq;
+    U16 addr, cur;
+    int len, left, period, cnt;
+} dmc;
+static U8 fc_mode5, fc_inhibit, irq_frame;
+static int fc_time, fc_step;
+static int32_t apu_clk;
+static int samp_step = 38182, samp_acc, samp_cycles; /* 1/1024 CPU cycles per sample */
+static int32_t samp_sum, hp_acc;
+
+static const U8 len_table[32] = {10, 254, 20, 2, 40, 4, 80, 6, 160, 8, 60, 10, 14, 12, 26, 14,
+                                 12, 16, 24, 18, 48, 20, 96, 22, 192, 24, 72, 26, 16, 28, 32, 30};
+static const U8 duty_bits[4] = {0x02, 0x06, 0x1E, 0xF9}; /* bit n = output at step n */
+static const U16 noise_period[16] = {4, 8, 16, 32, 64, 96, 128, 160, 202, 254, 380, 508, 762, 1016, 2034, 4068};
+static const U16 dmc_period[16] = {428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106, 84, 72, 54};
+
+static U8 cpu_read(U16 a);
+
+void nes_set_sample_rate(int hz)
+{
+    samp_step = (int)(1789773LL * 1024 / hz);
+}
+
+static void env_clock(Env *e)
+{
+    if (e->start) {
+        e->start = 0;
+        e->decay = 15;
+        e->div = e->vol;
+    } else if (e->div == 0) {
+        e->div = e->vol;
+        if (e->decay)
+            e->decay--;
+        else if (e->loop)
+            e->decay = 15;
+    } else
+        e->div--;
+}
+static int pulse_target(const Pulse *p)
+{
+    int d = p->timer >> p->sw_shift;
+    return p->sw_neg ? p->timer - d - p->ones : p->timer + d;
+}
+static void quarter_frame(void)
+{
+    env_clock(&pulse[0].e);
+    env_clock(&pulse[1].e);
+    env_clock(&noise.e);
+    if (tri.reload)
+        tri.linear = tri.reload_val;
+    else if (tri.linear)
+        tri.linear--;
+    if (!tri.halt)
+        tri.reload = 0;
+}
+static void half_frame(void)
+{
+    for (int i = 0; i < 2; i++) {
+        Pulse *p = &pulse[i];
+        int t = pulse_target(p);
+        if (p->e.len && !p->e.halt)
+            p->e.len--;
+        if (p->sw_div == 0 && p->sw_en && p->sw_shift && p->timer >= 8 && t <= 0x7FF)
+            p->timer = t < 0 ? 0 : t;
+        if (p->sw_div == 0 || p->sw_reload) {
+            p->sw_div = p->sw_period;
+            p->sw_reload = 0;
+        } else
+            p->sw_div--;
+    }
+    if (noise.e.len && !noise.e.halt)
+        noise.e.len--;
+    if (tri.len && !tri.halt)
+        tri.len--;
+}
+
+static int pulse_run(Pulse *p, int n)
+{
+    int sum = 0, period = (p->timer + 1) * 2, vol = p->e.konst ? p->e.vol : p->e.decay;
+
+    if (!p->e.len || p->timer < 8 || pulse_target(p) > 0x7FF)
+        vol = 0;
+    while (n > 0) {
+        int s = n < p->cnt ? n : p->cnt;
+        if ((duty_bits[p->duty] >> p->pos) & 1)
+            sum += vol * s;
+        n -= s;
+        if ((p->cnt -= s) <= 0) {
+            p->cnt = period;
+            p->pos = (p->pos + 1) & 7;
+        }
+    }
+    return sum;
+}
+static int tri_run(int n)
+{
+    int sum = 0;
+
+    if (!tri.len || !tri.linear || tri.timer < 2) /* below 2 it is far above hearing: hold the level */
+        return (tri.pos < 16 ? 15 - tri.pos : tri.pos - 16) * n;
+    while (n > 0) {
+        int s = n < tri.cnt ? n : tri.cnt;
+        sum += (tri.pos < 16 ? 15 - tri.pos : tri.pos - 16) * s;
+        n -= s;
+        if ((tri.cnt -= s) <= 0) {
+            tri.cnt = tri.timer + 1;
+            tri.pos = (tri.pos + 1) & 31;
+        }
+    }
+    return sum;
+}
+static int noise_run(int n)
+{
+    int sum = 0, vol = noise.e.len ? (noise.e.konst ? noise.e.vol : noise.e.decay) : 0;
+
+    if (!noise.e.len) /* silent, and at its shortest period costly: leave the generator where it is */
+        return 0;
+    while (n > 0) {
+        int s = n < noise.cnt ? n : noise.cnt;
+        if (!(noise.lfsr & 1))
+            sum += vol * s;
+        n -= s;
+        if ((noise.cnt -= s) <= 0) {
+            int fb = (noise.lfsr ^ (noise.lfsr >> (noise.mode ? 6 : 1))) & 1;
+            noise.lfsr = (noise.lfsr >> 1) | (fb << 14);
+            noise.cnt = noise.period;
+        }
+    }
+    return sum;
+}
+static void dmc_fetch(void)
+{
+    if (dmc.has_buffer || !dmc.left)
+        return;
+    dmc.buffer = cpu_read(dmc.cur);
+    dmc.has_buffer = 1;
+    dmc.cur = dmc.cur == 0xFFFF ? 0x8000 : dmc.cur + 1;
+    if (--dmc.left == 0) {
+        if (dmc.loop) {
+            dmc.cur = dmc.addr;
+            dmc.left = dmc.len;
+        } else if (dmc.irq_en)
+            dmc.irq = 1;
+    }
+}
+static int dmc_run(int n)
+{
+    int sum = 0;
+
+    while (n > 0) {
+        int s = n < dmc.cnt ? n : dmc.cnt;
+        sum += dmc.level * s;
+        n -= s;
+        if ((dmc.cnt -= s) <= 0) {
+            dmc.cnt = dmc.period;
+            if (!dmc.silent) {
+                if (dmc.shift & 1) {
+                    if (dmc.level <= 125)
+                        dmc.level += 2;
+                } else if (dmc.level >= 2)
+                    dmc.level -= 2;
+            }
+            dmc.shift >>= 1;
+            if (--dmc.bits == 0) {
+                dmc.bits = 8;
+                dmc.silent = !dmc.has_buffer;
+                if (dmc.has_buffer) {
+                    dmc.shift = dmc.buffer;
+                    dmc.has_buffer = 0;
+                    dmc_fetch();
+                }
+            }
+        }
+    }
+    return sum;
+}
+
+/* Bring the APU up to the CPU's time */
+static void apu_sync(void)
+{
+    static const int seq[2][4] = {{7457, 14913, 22371, 29829}, {7457, 14913, 22371, 37281}};
+    int cycles = (clk - apu_clk) / 3;
+
+    apu_clk += cycles * 3;
+    while (cycles > 0) {
+        int n = (samp_step - samp_acc + 1023) >> 10, to_step = seq[fc_mode5][fc_step] - fc_time;
+        if (n > cycles)
+            n = cycles;
+        if (n > to_step)
+            n = to_step;
+        /* linear mix, weights x100000 */
+        samp_sum += (pulse_run(&pulse[0], n) + pulse_run(&pulse[1], n)) * 752 + tri_run(n) * 851 + noise_run(n) * 494 + dmc_run(n) * 335;
+        samp_cycles += n;
+        samp_acc += n << 10;
+        cycles -= n;
+        if (samp_acc >= samp_step) {
+            int32_t s = samp_sum * 3 / (samp_cycles * 10), out;
+            hp_acc += s - (hp_acc >> 8); /* removes the constant offset */
+            out = s - (hp_acc >> 8);
+            if (nes_audio_count < NES_AUDIO_MAX)
+                nes_audio[nes_audio_count++] = out > 32767 ? 32767 : out < -32768 ? -32768 : out;
+            samp_acc -= samp_step;
+            samp_sum = samp_cycles = 0;
+        }
+        fc_time += n;
+        if (fc_time >= seq[fc_mode5][fc_step]) {
+            quarter_frame();
+            if (fc_step & 1)
+                half_frame();
+            if (++fc_step == 4) {
+                fc_step = 0;
+                fc_time = -1;
+                if (!fc_mode5 && !fc_inhibit)
+                    irq_frame = 1;
+            }
+        }
+    }
+}
+
+static void env_write(Env *e, U8 v)
+{
+    e->loop = e->halt = (v >> 5) & 1;
+    e->konst = (v >> 4) & 1;
+    e->vol = v & 15;
+}
+static void apu_write(U16 a, U8 v)
+{
+    Pulse *p = &pulse[(a >> 2) & 1];
+
+    apu_sync();
+    switch (a) {
+        case 0x4000: case 0x4004:
+            p->duty = v >> 6;
+            env_write(&p->e, v);
+            break;
+        case 0x4001: case 0x4005:
+            p->sw_en = v >> 7;
+            p->sw_period = (v >> 4) & 7;
+            p->sw_neg = (v >> 3) & 1;
+            p->sw_shift = v & 7;
+            p->sw_reload = 1;
+            break;
+        case 0x4002: case 0x4006: p->timer = (p->timer & 0x700) | v; break;
+        case 0x4003: case 0x4007:
+            p->timer = (p->timer & 0xFF) | ((v & 7) << 8);
+            if (p->e.enabled)
+                p->e.len = len_table[v >> 3];
+            p->pos = 0;
+            p->e.start = 1;
+            break;
+        case 0x4008:
+            tri.halt = v >> 7;
+            tri.reload_val = v & 0x7F;
+            break;
+        case 0x400A: tri.timer = (tri.timer & 0x700) | v; break;
+        case 0x400B:
+            tri.timer = (tri.timer & 0xFF) | ((v & 7) << 8);
+            if (tri.enabled)
+                tri.len = len_table[v >> 3];
+            tri.reload = 1;
+            break;
+        case 0x400C: env_write(&noise.e, v); break;
+        case 0x400E:
+            noise.mode = v >> 7;
+            noise.period = noise_period[v & 15];
+            break;
+        case 0x400F:
+            if (noise.e.enabled)
+                noise.e.len = len_table[v >> 3];
+            noise.e.start = 1;
+            break;
+        case 0x4010:
+            dmc.irq_en = v >> 7;
+            dmc.loop = (v >> 6) & 1;
+            dmc.period = dmc_period[v & 15];
+            if (!dmc.irq_en)
+                dmc.irq = 0;
+            break;
+        case 0x4011: dmc.level = v & 0x7F; break;
+        case 0x4012: dmc.addr = 0xC000 + v * 64; break;
+        case 0x4013: dmc.len = v * 16 + 1; break;
+        case 0x4015:
+            for (int i = 0; i < 2; i++)
+                if (!(pulse[i].e.enabled = (v >> i) & 1))
+                    pulse[i].e.len = 0;
+            if (!(tri.enabled = (v >> 2) & 1))
+                tri.len = 0;
+            if (!(noise.e.enabled = (v >> 3) & 1))
+                noise.e.len = 0;
+            dmc.irq = 0;
+            if (!(v & 16))
+                dmc.left = 0;
+            else if (!dmc.left) {
+                dmc.cur = dmc.addr;
+                dmc.left = dmc.len;
+                dmc_fetch();
+            }
+            break;
+        case 0x4017:
+            fc_mode5 = v >> 7;
+            fc_inhibit = (v >> 6) & 1;
+            fc_time = fc_step = 0;
+            if (fc_inhibit)
+                irq_frame = 0;
+            if (fc_mode5) {
+                quarter_frame();
+                half_frame();
+            }
+            break;
+    }
+}
+static U8 apu_status(void)
+{
+    U8 r;
+    apu_sync();
+    r = (pulse[0].e.len > 0) | (pulse[1].e.len > 0) << 1 | (tri.len > 0) << 2 | (noise.e.len > 0) << 3 | (dmc.left > 0) << 4 |
+        irq_frame << 6 | dmc.irq << 7;
+    irq_frame = 0;
+    return r;
+}
+
+/* ---- PPU ---- */
+static U8 ppu_ctrl, ppu_mask, ppu_status, ppu_latch, oam_addr, ppu_buf, ppu_w, ppu_x;
+static U16 ppu_v, ppu_t;
+static U8 oam[256], pal[32];
+static U8 nmi_pending;
+static uint64_t expand[256], expand_flip[256]; /* one bitplane byte -> eight 0/1 bytes */
+
+static void ppu_tables(void)
+{
+    for (int i = 0; i < 256; i++) {
+        U8 a[8], b[8];
+        for (int k = 0; k < 8; k++) {
+            a[k] = (i >> (7 - k)) & 1;
+            b[k] = (i >> k) & 1;
+        }
+        memcpy(&expand[i], a, 8);
+        memcpy(&expand_flip[i], b, 8);
+    }
+}
+
+static U8 ppu_mem_read(U16 a)
+{
+    a &= 0x3FFF;
+    if (a < 0x2000)
+        return chr[a >> 10][a & 0x3FF];
+    return nt[(a >> 10) & 3][a & 0x3FF];
+}
+static int pal_index(U16 a)
+{
+    a &= 31;
+    return (a & 0x13) == 0x10 ? a & 15 : a;
+}
+
+static U8 ppu_read(int reg)
+{
+    U8 r = ppu_latch;
+
+    switch (reg) {
+        case 2:
+            r = (ppu_status & 0xE0) | (ppu_latch & 0x1F);
+            ppu_status &= 0x7F;
+            ppu_w = 0;
+            break;
+        case 4: r = oam[oam_addr]; break;
+        case 7:
+            r = ppu_buf;
+            ppu_buf = ppu_mem_read(ppu_v);
+            if ((ppu_v & 0x3FFF) >= 0x3F00)
+                r = pal[pal_index(ppu_v)];
+            ppu_v = (ppu_v + ((ppu_ctrl & 4) ? 32 : 1)) & 0x7FFF;
+            break;
+    }
+    return ppu_latch = r;
+}
+static void ppu_write(int reg, U8 v)
+{
+    ppu_latch = v;
+    switch (reg) {
+        case 0:
+            if (!(ppu_ctrl & 0x80) && (v & 0x80) && (ppu_status & 0x80))
+                nmi_pending = 1;
+            ppu_ctrl = v;
+            ppu_t = (ppu_t & ~0x0C00) | (v & 3) << 10;
+            break;
+        case 1: ppu_mask = v; break;
+        case 3: oam_addr = v; break;
+        case 4: oam[oam_addr++] = v; break;
+        case 5:
+            if (!ppu_w) {
+                ppu_t = (ppu_t & ~0x001F) | v >> 3;
+                ppu_x = v & 7;
+            } else
+                ppu_t = (ppu_t & ~0x73E0) | (v & 7) << 12 | (v & 0xF8) << 2;
+            ppu_w ^= 1;
+            break;
+        case 6:
+            if (!ppu_w)
+                ppu_t = (ppu_t & 0x00FF) | (v & 0x3F) << 8;
+            else
+                ppu_v = ppu_t = (ppu_t & 0x7F00) | v;
+            ppu_w ^= 1;
+            break;
+        case 7: {
+            U16 a = ppu_v & 0x3FFF;
+            if (a >= 0x3F00)
+                pal[pal_index(a)] = v & 0x3F;
+            else if (a >= 0x2000)
+                nt[(a >> 10) & 3][a & 0x3FF] = v;
+            else if (chr_is_ram)
+                chr[a >> 10][a & 0x3FF] = v;
+            ppu_v = (ppu_v + ((ppu_ctrl & 4) ? 32 : 1)) & 0x7FFF;
+            break;
+        }
+    }
+}
+
+/* Draws line y and returns the x of the sprite-0 hit, or -1 */
+static int render_line(int y, int draw)
+{
+    static uint64_t bg64[34];
+    U8 spr[256], *bg = (U8 *)bg64 + ppu_x;
+    int height = (ppu_ctrl & 0x20) ? 16 : 8, hit = -1, list[8], n = 0, zero = 0;
+    U8 map[32], grey = (ppu_mask & 1) ? 0x30 : 0x3F, *out = nes_fb[y];
+
+    if (!(ppu_mask & 0x18)) {
+        if (draw)
+            memset(out, pal[(ppu_v & 0x3F00) == 0x3F00 ? pal_index(ppu_v) : 0] & grey, 256);
+        return -1;
+    }
+
+    for (int i = 0; i < 64; i++) {
+        int row = y - oam[i * 4] - 1;
+        if (row < 0 || row >= height)
+            continue;
+        if (n == 8) {
+            ppu_status |= 0x20;
+            break;
+        }
+        if (i == 0)
+            zero = 1;
+        list[n++] = i;
+    }
+    if (!draw && !zero)
+        return -1;
+
+    if (ppu_mask & 8) {
+        U16 v = ppu_v;
+        int fine = v >> 12, table = (ppu_ctrl & 0x10) << 8;
+        for (int i = 0; i < 33; i++) {
+            const U8 *name = nt[(v >> 10) & 3];
+            int tile = table + name[v & 0x3FF] * 16 + fine;
+            int attr = name[0x3C0 | ((v >> 4) & 0x38) | ((v >> 2) & 7)] >> (((v >> 4) & 4) | (v & 2));
+            const U8 *c = chr[tile >> 10] + (tile & 0x3FF);
+            bg64[i] = expand[c[0]] | expand[c[8]] << 1 | (uint64_t)((attr & 3) << 2) * 0x0101010101010101ULL;
+            if ((v & 31) == 31)
+                v = (v & ~31) ^ 0x400;
+            else
+                v++;
+        }
+        if (!(ppu_mask & 2))
+            memset(bg, 0, 8);
+    } else
+        memset(bg64, 0, sizeof(bg64));
+
+    for (int i = 0; i < 32; i++)
+        map[i] = pal[(i & 3) ? i : 0] & grey;
+
+    if (!(ppu_mask & 0x10) || n == 0) {
+        if (draw)
+            for (int i = 0; i < 256; i++)
+                out[i] = map[bg[i]];
+        return -1;
+    }
+
+    memset(spr, 0, sizeof(spr));
+    for (int k = 0; k < n; k++) {
+        const U8 *o = &oam[list[k] * 4], *c;
+        int row = y - o[0] - 1, tile, x = o[3], first = (ppu_mask & 4) ? 0 : 8;
+        U8 px[8];
+        uint64_t bits;
+
+        if (o[2] & 0x80)
+            row = height - 1 - row;
+        if (height == 16)
+            tile = ((o[1] & 1) << 12) + ((o[1] & 0xFE) + (row >> 3)) * 16 + (row & 7);
+        else
+            tile = ((ppu_ctrl & 8) << 9) + o[1] * 16 + row;
+        c = chr[tile >> 10] + (tile & 0x3FF);
+        if (!(c[0] | c[8]))
+            continue;
+        bits = (o[2] & 0x40) ? expand_flip[c[0]] | expand_flip[c[8]] << 1 : expand[c[0]] | expand[c[8]] << 1;
+        memcpy(px, &bits, 8);
+        for (int i = 0; i < 8; i++) {
+            int sx = x + i;
+            if (!px[i] || sx > 255 || sx < first)
+                continue;
+            if (list[k] == 0 && hit < 0 && sx < 255 && (bg[sx] & 3))
+                hit = sx;
+            if (!spr[sx])
+                spr[sx] = 0x10 | (o[2] & 3) << 2 | px[i] | (o[2] & 0x20) << 2;
+        }
+    }
+    if (draw)
+        for (int i = 0; i < 256; i++)
+            out[i] = map[(spr[i] && !((spr[i] & 0x80) && (bg[i] & 3))) ? spr[i] & 0x1F : bg[i]];
+    return hit;
+}
+
+static void scroll_next_line(void)
+{
+    if ((ppu_v & 0x7000) != 0x7000)
+        ppu_v += 0x1000;
+    else {
+        int y = (ppu_v >> 5) & 31;
+        ppu_v &= ~0x7000;
+        if (y == 29) {
+            y = 0;
+            ppu_v ^= 0x800;
+        } else
+            y = (y + 1) & 31;
+        ppu_v = (ppu_v & ~0x03E0) | y << 5;
+    }
+}
+static void scroll_reload_x(void) { ppu_v = (ppu_v & ~0x041F) | (ppu_t & 0x041F); }
+
+/* ---- CPU ---- */
+static U8 ram[0x800];
+static U8 A, X, Y, S, P;
+static U16 PC;
+static U8 pad_shift[2], pad_strobe;
+
+enum { FC = 1, FZ = 2, FI = 4, FD = 8, FB = 16, FU = 32, FV = 64, FN = 128 };
+
+static U8 io_read(U16 a)
+{
+    if (a < 0x4000)
+        return ppu_read(a & 7);
+    if (a >= 0x6000)
+        return nes_wram[a & 0x1FFF];
+    if (a == 0x4015)
+        return apu_status();
+    if (a == 0x4016 || a == 0x4017) {
+        int i = a & 1;
+        U8 r;
+        if (pad_strobe)
+            pad_shift[i] = nes_pad[i];
+        r = 0x40 | (pad_shift[i] & 1);
+        pad_shift[i] = (pad_shift[i] >> 1) | 0x80;
+        return r;
+    }
+    return a >> 8; /* open bus */
+}
+static inline U8 rd(U16 a)
+{
+    if (a < 0x2000)
+        return ram[a & 0x7FF];
+    if (a & 0x8000)
+        return prg[(a >> 13) & 3][a & 0x1FFF];
+    return io_read(a);
+}
+static U8 cpu_read(U16 a) { return rd(a); }
+
+static void io_write(U16 a, U8 v)
+{
+    if (a & 0x8000)
+        mapper_write(a, v);
+    else if (a >= 0x6000) {
+        nes_wram[a & 0x1FFF] = v;
+        nes_wram_dirty = 1;
+    } else if (a < 0x4000)
+        ppu_write(a & 7, v);
+    else if (a == 0x4014) {
+        for (int i = 0; i < 256; i++)
+            oam[(U8)(oam_addr + i)] = rd(v << 8 | i);
+        clk += 513 * 3;
+    } else if (a == 0x4016) {
+        if (pad_strobe && !(v & 1)) {
+            pad_shift[0] = nes_pad[0];
+            pad_shift[1] = nes_pad[1];
+        }
+        pad_strobe = v & 1;
+    } else if (a <= 0x4017)
+        apu_write(a, v);
+}
+static inline void wr(U16 a, U8 v)
+{
+    if (a < 0x2000)
+        ram[a & 0x7FF] = v;
+    else
+        io_write(a, v);
+}
+
+#define PUSH(v) (ram[0x100 | S--] = (U8)(v))
+#define POP()   (ram[0x100 | ++S])
+#define NZ(v)   (P = (P & ~(FN | FZ)) | ((v) & 0x80) | ((v) ? 0 : FZ))
+#define CARRY(c) (P = (P & ~FC) | ((c) ? FC : 0))
+
+static void interrupt(U16 vector, U8 flags)
+{
+    PUSH(PC >> 8);
+    PUSH(PC);
+    PUSH(flags);
+    P |= FI;
+    PC = rd(vector) | rd(vector + 1) << 8;
+}
+
+static inline void op_adc(U8 m)
+{
+    int r = A + m + (P & FC);
+    P = (P & ~(FC | FV)) | (r > 255 ? FC : 0) | ((~(A ^ m) & (A ^ r) & 0x80) ? FV : 0);
+    A = r;
+    NZ(A);
+}
+static inline void op_sbc(U8 m) { op_adc(m ^ 0xFF); }
+static inline void op_cmp(U8 r, U8 m) { U8 d = r - m; CARRY(r >= m); NZ(d); }
+static inline void op_ora(U8 m) { A |= m; NZ(A); }
+static inline void op_and(U8 m) { A &= m; NZ(A); }
+static inline void op_eor(U8 m) { A ^= m; NZ(A); }
+static inline void op_lda(U8 m) { A = m; NZ(A); }
+static inline void op_cpa(U8 m) { op_cmp(A, m); }
+static inline U8 op_asl(U8 m) { CARRY(m & 0x80); m <<= 1; NZ(m); return m; }
+static inline U8 op_lsr(U8 m) { CARRY(m & 1); m >>= 1; NZ(m); return m; }
+static inline U8 op_rol(U8 m) { U8 c = P & FC; CARRY(m & 0x80); m = m << 1 | c; NZ(m); return m; }
+static inline U8 op_ror(U8 m) { U8 c = P & FC; CARRY(m & 1); m = m >> 1 | c << 7; NZ(m); return m; }
+static inline U8 op_inc(U8 m) { m++; NZ(m); return m; }
+static inline U8 op_dec(U8 m) { m--; NZ(m); return m; }
+/* unofficial read-modify-write pairs */
+static inline U8 op_slo(U8 m) { m = op_asl(m); op_ora(m); return m; }
+static inline U8 op_rla(U8 m) { m = op_rol(m); op_and(m); return m; }
+static inline U8 op_sre(U8 m) { m = op_lsr(m); op_eor(m); return m; }
+static inline U8 op_rra(U8 m) { m = op_ror(m); op_adc(m); return m; }
+static inline U8 op_dcp(U8 m) { m--; op_cmp(A, m); return m; }
+static inline U8 op_isb(U8 m) { m++; op_sbc(m); return m; }
+
+static const U8 cycles_of[256] = {
+    7, 6, 2, 8, 3, 3, 5, 5, 3, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+    6, 6, 2, 8, 3, 3, 5, 5, 4, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+    6, 6, 2, 8, 3, 3, 5, 5, 3, 2, 2, 2, 3, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+    6, 6, 2, 8, 3, 3, 5, 5, 4, 2, 2, 2, 5, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+    2, 6, 2, 6, 3, 3, 3, 3, 2, 2, 2, 2, 4, 4, 4, 4, 2, 6, 2, 6, 4, 4, 4, 4, 2, 5, 2, 5, 5, 5, 5, 5,
+    2, 6, 2, 6, 3, 3, 3, 3, 2, 2, 2, 2, 4, 4, 4, 4, 2, 5, 2, 5, 4, 4, 4, 4, 2, 4, 2, 4, 4, 4, 4, 4,
+    2, 6, 2, 8, 3, 3, 5, 5, 2, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+    2, 6, 2, 8, 3, 3, 5, 5, 2, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
+};
+
+/* Addressing modes: each yields the effective address */
+static inline U16 a_abs(void) { U16 a = rd(PC) | rd(PC + 1) << 8; PC += 2; return a; }
+static inline U16 a_izx(void) { U8 z = rd(PC++) + X; return ram[z] | ram[(U8)(z + 1)] << 8; }
+static inline U16 a_izy(void) { U8 z = rd(PC++); return ram[z] | ram[(U8)(z + 1)] << 8; }
+static inline U16 idx(U16 base, U8 i) { return base + i; }
+/* indexed reads take one more cycle when they cross a page */
+static inline U16 idx_r(U16 base, U8 i) { U16 a = base + i; if ((a ^ base) & 0xFF00) clk += 3; return a; }
+#define ZP    rd(PC++)
+#define ZPX   (U8)(rd(PC++) + X)
+#define ZPY   (U8)(rd(PC++) + Y)
+#define ABS   a_abs()
+#define ABX   idx(a_abs(), X)
+#define ABY   idx(a_abs(), Y)
+#define ABX_R idx_r(a_abs(), X)
+#define ABY_R idx_r(a_abs(), Y)
+#define IZX   a_izx()
+#define IZY   idx(a_izy(), Y)
+#define IZY_R idx_r(a_izy(), Y)
+
+#define ALU(base, op)                              \
+    case base + 0x01: op(rd(IZX)); break;          \
+    case base + 0x05: op(rd(ZP)); break;           \
+    case base + 0x09: op(rd(PC++)); break;         \
+    case base + 0x0D: op(rd(ABS)); break;          \
+    case base + 0x11: op(rd(IZY_R)); break;        \
+    case base + 0x15: op(rd(ZPX)); break;          \
+    case base + 0x19: op(rd(ABY_R)); break;        \
+    case base + 0x1D: op(rd(ABX_R)); break;
+#define RMW(code, op, mode) case code: { U16 a = mode; wr(a, op(rd(a))); break; }
+#define SHIFT(base, op)                            \
+    RMW(base + 0x06, op, ZP) RMW(base + 0x0E, op, ABS) RMW(base + 0x16, op, ZPX) RMW(base + 0x1E, op, ABX)
+#define COMBO(base, op)                            \
+    RMW(base + 0x03, op, IZX) RMW(base + 0x07, op, ZP) RMW(base + 0x0F, op, ABS) RMW(base + 0x13, op, IZY) \
+    RMW(base + 0x17, op, ZPX) RMW(base + 0x1B, op, ABY) RMW(base + 0x1F, op, ABX)
+#define BRANCH(code, cond)                         \
+    case code: {                                   \
+        int8_t d = rd(PC++);                       \
+        if (cond) {                                \
+            U16 to = PC + d;                       \
+            clk += ((to ^ PC) & 0xFF00) ? 6 : 3;   \
+            PC = to;                               \
+        }                                          \
+        break;                                     \
+    }
+
+static void cpu_run(int32_t until)
+{
+    while (clk < until) {
+        U8 op;
+
+        if (nmi_pending) {
+            nmi_pending = 0;
+            interrupt(0xFFFA, (P & ~FB) | FU);
+            clk += 21;
+            continue;
+        }
+        if ((irq_mapper | irq_frame | dmc.irq) && !(P & FI)) {
+            interrupt(0xFFFE, (P & ~FB) | FU);
+            clk += 21;
+            continue;
+        }
+        op = rd(PC++);
+        clk += cycles_of[op] * 3;
+        switch (op) {
+            ALU(0x00, op_ora)
+            ALU(0x20, op_and)
+            ALU(0x40, op_eor)
+            ALU(0x60, op_adc)
+            ALU(0xA0, op_lda)
+            ALU(0xC0, op_cpa)
+            ALU(0xE0, op_sbc)
+            case 0xEB: op_sbc(rd(PC++)); break;
+            SHIFT(0x00, op_asl)
+            SHIFT(0x20, op_rol)
+            SHIFT(0x40, op_lsr)
+            SHIFT(0x60, op_ror)
+            SHIFT(0xC0, op_dec)
+            SHIFT(0xE0, op_inc)
+            COMBO(0x00, op_slo)
+            COMBO(0x20, op_rla)
+            COMBO(0x40, op_sre)
+            COMBO(0x60, op_rra)
+            COMBO(0xC0, op_dcp)
+            COMBO(0xE0, op_isb)
+            case 0x0A: A = op_asl(A); break;
+            case 0x2A: A = op_rol(A); break;
+            case 0x4A: A = op_lsr(A); break;
+            case 0x6A: A = op_ror(A); break;
+
+            BRANCH(0x10, !(P & FN))
+            BRANCH(0x30, P & FN)
+            BRANCH(0x50, !(P & FV))
+            BRANCH(0x70, P & FV)
+            BRANCH(0x90, !(P & FC))
+            BRANCH(0xB0, P & FC)
+            BRANCH(0xD0, !(P & FZ))
+            BRANCH(0xF0, P & FZ)
+
+            case 0x81: wr(IZX, A); break;
+            case 0x85: wr(ZP, A); break;
+            case 0x8D: wr(ABS, A); break;
+            case 0x91: wr(IZY, A); break;
+            case 0x95: wr(ZPX, A); break;
+            case 0x99: wr(ABY, A); break;
+            case 0x9D: wr(ABX, A); break;
+            case 0x84: wr(ZP, Y); break;
+            case 0x8C: wr(ABS, Y); break;
+            case 0x94: wr(ZPX, Y); break;
+            case 0x86: wr(ZP, X); break;
+            case 0x8E: wr(ABS, X); break;
+            case 0x96: wr(ZPY, X); break;
+            case 0x83: wr(IZX, A & X); break; /* SAX */
+            case 0x87: wr(ZP, A & X); break;
+            case 0x8F: wr(ABS, A & X); break;
+            case 0x97: wr(ZPY, A & X); break;
+
+            case 0xA2: X = rd(PC++); NZ(X); break;
+            case 0xA6: X = rd(ZP); NZ(X); break;
+            case 0xAE: X = rd(ABS); NZ(X); break;
+            case 0xB6: X = rd(ZPY); NZ(X); break;
+            case 0xBE: X = rd(ABY_R); NZ(X); break;
+            case 0xA0: Y = rd(PC++); NZ(Y); break;
+            case 0xA4: Y = rd(ZP); NZ(Y); break;
+            case 0xAC: Y = rd(ABS); NZ(Y); break;
+            case 0xB4: Y = rd(ZPX); NZ(Y); break;
+            case 0xBC: Y = rd(ABX_R); NZ(Y); break;
+            case 0xA3: A = X = rd(IZX); NZ(A); break; /* LAX */
+            case 0xA7: A = X = rd(ZP); NZ(A); break;
+            case 0xAB: A = X = rd(PC++); NZ(A); break;
+            case 0xAF: A = X = rd(ABS); NZ(A); break;
+            case 0xB3: A = X = rd(IZY_R); NZ(A); break;
+            case 0xB7: A = X = rd(ZPY); NZ(A); break;
+            case 0xBF: A = X = rd(ABY_R); NZ(A); break;
+
+            case 0xE0: op_cmp(X, rd(PC++)); break;
+            case 0xE4: op_cmp(X, rd(ZP)); break;
+            case 0xEC: op_cmp(X, rd(ABS)); break;
+            case 0xC0: op_cmp(Y, rd(PC++)); break;
+            case 0xC4: op_cmp(Y, rd(ZP)); break;
+            case 0xCC: op_cmp(Y, rd(ABS)); break;
+            case 0x24: { U8 m = rd(ZP); P = (P & 0x3D) | (m & 0xC0) | ((A & m) ? 0 : FZ); break; }
+            case 0x2C: { U8 m = rd(ABS); P = (P & 0x3D) | (m & 0xC0) | ((A & m) ? 0 : FZ); break; }
+
+            case 0xAA: X = A; NZ(X); break;
+            case 0xA8: Y = A; NZ(Y); break;
+            case 0x8A: A = X; NZ(A); break;
+            case 0x98: A = Y; NZ(A); break;
+            case 0xBA: X = S; NZ(X); break;
+            case 0x9A: S = X; break;
+            case 0xE8: X++; NZ(X); break;
+            case 0xC8: Y++; NZ(Y); break;
+            case 0xCA: X--; NZ(X); break;
+            case 0x88: Y--; NZ(Y); break;
+
+            case 0x18: P &= ~FC; break;
+            case 0x38: P |= FC; break;
+            case 0x58: P &= ~FI; break;
+            case 0x78: P |= FI; break;
+            case 0xB8: P &= ~FV; break;
+            case 0xD8: P &= ~FD; break;
+            case 0xF8: P |= FD; break;
+
+            case 0x48: PUSH(A); break;
+            case 0x68: A = POP(); NZ(A); break;
+            case 0x08: PUSH(P | FB | FU); break;
+            case 0x28: P = (POP() & ~FB) | FU; break;
+
+            case 0x4C: PC = ABS; break;
+            case 0x6C: { /* the high byte is read from the same page */
+                U16 a = ABS;
+                PC = rd(a) | rd((a & 0xFF00) | (U8)(a + 1)) << 8;
+                break;
+            }
+            case 0x20: {
+                U16 to = ABS, ret = PC - 1;
+                PUSH(ret >> 8);
+                PUSH(ret);
+                PC = to;
+                break;
+            }
+            case 0x60: PC = POP(); PC |= POP() << 8; PC++; break;
+            case 0x40: P = (POP() & ~FB) | FU; PC = POP(); PC |= POP() << 8; break;
+            case 0x00: PC++; interrupt(0xFFFE, P | FB | FU); break;
+
+            case 0x0B: case 0x2B: op_and(rd(PC++)); CARRY(A & 0x80); break; /* ANC */
+            case 0x4B: op_and(rd(PC++)); A = op_lsr(A); break;              /* ALR */
+            case 0x6B:                                                      /* ARR */
+                op_and(rd(PC++));
+                A = A >> 1 | (P & FC) << 7;
+                NZ(A);
+                P = (P & ~(FC | FV)) | ((A >> 6) & 1) | (((A >> 6) ^ (A >> 5)) & 1) << 6;
+                break;
+            case 0xCB: { U8 m = rd(PC++), t = A & X; CARRY(t >= m); X = t - m; NZ(X); break; } /* AXS */
+
+            case 0x80: case 0x82: case 0x89: case 0xC2: case 0xE2: PC++; break;
+            case 0x04: case 0x44: case 0x64: case 0x14: case 0x34: case 0x54: case 0x74: case 0xD4: case 0xF4: PC++; break;
+            case 0x0C: PC += 2; break;
+            case 0x1C: case 0x3C: case 0x5C: case 0x7C: case 0xDC: case 0xFC: (void)ABX_R; break;
+            case 0xEA: case 0x1A: case 0x3A: case 0x5A: case 0x7A: case 0xDA: case 0xFA: break;
+            /* The rest halt a real CPU (x2) or are unstable stores no game relies on */
+            case 0x9B: case 0x9C: case 0x9E: case 0x9F: case 0xBB: PC += 2; break;
+            case 0x8B: case 0x93: PC++; break;
+            default: PC--; clk = until; break;
+        }
+    }
+}
+
+/* ---- machine ---- */
+int nes_load(const uint8_t *rom, size_t size)
+{
+    size_t prg_size, chr_size, off = 16;
+    int mapper;
+
+    if (size < 16 || memcmp(rom, "NES\x1A", 4) != 0 || rom[4] == 0)
+        return NES_ERR_FORMAT;
+    prg_size = (size_t)rom[4] * 0x4000;
+    chr_size = (size_t)rom[5] * 0x2000;
+    if (rom[6] & 4)
+        off += 512;
+    if (off + prg_size + chr_size > size)
+        return NES_ERR_FORMAT;
+
+    mapper = rom[6] >> 4 | (rom[7] & 0xF0);
+    /* Old dumps have text in bytes 7-15, which would be read as a high mapper number */
+    if ((rom[7] & 0x0C) != 0x08 && (rom[12] | rom[13] | rom[14] | rom[15]))
+        mapper &= 15;
+    switch (mapper) {
+        case 0: case 1: case 2: case 3: case 4: case 7: case 11: case 66: case 71: break;
+        default: nes_mapper = mapper; return NES_ERR_MAPPER;
+    }
+
+    nes_mapper = mapper;
+    prg_rom = rom + off;
+    chr_rom = prg_rom + prg_size;
+    prg_banks8 = rom[4] * 2;
+    chr_banks1 = rom[5] * 8;
+    chr_is_ram = rom[5] == 0;
+    four_screen = (rom[6] >> 3) & 1;
+    nes_battery = (rom[6] >> 1) & 1;
+
+    memset(ram, 0, sizeof(ram));
+    memset(nes_wram, 0, sizeof(nes_wram));
+    memset(chr_ram, 0, sizeof(chr_ram));
+    memset(ciram, 0, sizeof(ciram));
+    memset(oam, 0xFF, sizeof(oam));
+    memset(pal, 0, sizeof(pal));
+    memset(nes_fb, 0x0F, sizeof(nes_fb));
+    nes_wram_dirty = 0;
+    ppu_tables();
+
+    set_mirror((rom[6] & 1) ? MIRROR_V : MIRROR_H);
+    A = X = Y = 0;
+    S = 0;
+    nes_reset();
+    return NES_OK;
+}
+
+void nes_reset(void)
+{
+    static const U8 m3_init[8] = {0, 2, 4, 5, 6, 7, 0, 1};
+
+    m1_shift = m1_count = m1_chr0 = m1_chr1 = m1_prg = 0;
+    m1_ctrl = 0x0C;
+    m3_sel = m3_latch = m3_counter = m3_reload = m3_enable = 0;
+    memcpy(m3_reg, m3_init, 8);
+    irq_mapper = irq_frame = nmi_pending = 0;
+
+    set_chr8(0);
+    if (nes_mapper == 1)
+        mmc1_sync();
+    else if (nes_mapper == 4)
+        mmc3_sync();
+    else if (nes_mapper == 2 || nes_mapper == 71) {
+        set_prg16(0, 0);
+        set_prg16(1, prg_banks8 / 2 - 1);
+    } else {
+        set_prg32(0);
+        if (nes_mapper == 7)
+            set_mirror(MIRROR_A);
+    }
+
+    memset(pulse, 0, sizeof(pulse));
+    memset(&tri, 0, sizeof(tri));
+    memset(&noise, 0, sizeof(noise));
+    memset(&dmc, 0, sizeof(dmc));
+    pulse[0].ones = 1; /* pulse 1 sweeps down with one's complement */
+    pulse[0].cnt = pulse[1].cnt = tri.cnt = 1;
+    noise.lfsr = 1;
+    noise.period = noise.cnt = 4;
+    dmc.period = dmc.cnt = 428;
+    dmc.bits = 8;
+    dmc.silent = 1;
+    dmc.addr = 0xC000;
+    dmc.len = 1;
+    fc_mode5 = fc_inhibit = 0;
+    fc_time = fc_step = 0;
+    samp_acc = samp_cycles = 0;
+    samp_sum = hp_acc = 0;
+
+    ppu_ctrl = ppu_mask = ppu_status = ppu_latch = oam_addr = ppu_buf = ppu_w = ppu_x = 0;
+    ppu_v = ppu_t = 0;
+    pad_strobe = pad_shift[0] = pad_shift[1] = 0;
+    clk = apu_clk = 0;
+    S -= 3;
+    P = FI | FU;
+    PC = rd(0xFFFC) | rd(0xFFFD) << 8;
+}
+
+#define RENDERING (ppu_mask & 0x18)
+
+void nes_frame(int draw)
+{
+    int y, base;
+
+    nes_audio_count = 0;
+    for (y = 0; y < 240; y++) {
+        int hit = render_line(y, draw);
+        base = y * LINE_DOTS;
+        if (hit >= 0) {
+            cpu_run(base + hit + 2);
+            ppu_status |= 0x40;
+        }
+        cpu_run(base + 257);
+        if (RENDERING) {
+            scroll_next_line();
+            scroll_reload_x();
+        }
+        cpu_run(base + 260);
+        if (nes_mapper == 4 && RENDERING)
+            mmc3_clock();
+        cpu_run(base + LINE_DOTS);
+        apu_sync(); /* once a line, so sound interrupts arrive on time */
+    }
+
+    cpu_run(241 * LINE_DOTS + 1);
+    ppu_status |= 0x80;
+    if (ppu_ctrl & 0x80)
+        nmi_pending = 1;
+    for (y = 242; y <= 261; y++) {
+        cpu_run(y * LINE_DOTS + 1);
+        apu_sync();
+    }
+
+    base = 261 * LINE_DOTS;
+    ppu_status &= ~0xE0;
+    cpu_run(base + 260);
+    if (nes_mapper == 4 && RENDERING)
+        mmc3_clock();
+    cpu_run(base + 304);
+    if (RENDERING)
+        ppu_v = ppu_t;
+    cpu_run(FRAME_DOTS);
+    apu_sync();
+    clk -= FRAME_DOTS;
+    apu_clk -= FRAME_DOTS;
+}
+
+uint8_t nes_peek(uint16_t addr) { return rd(addr); }
+void nes_poke(uint16_t addr, uint8_t value) { wr(addr, value); }
