@@ -233,9 +233,19 @@ program starts drawing without a palette.
 
 ## Speed
 
-The SNES and Genesis emulators are ports of existing ones, with their slow parts rewritten for the PS2. These tables show the time
-the PS2's main processor needs for one frame, where 100% is all of a 1/60 second. Lower is better. The demos are made to be heavy:
-layers filled with small tiles, many sprites and all the sound channels.
+These tables show the time the PS2's main processor needs for one frame, where 100% is all of a 1/60 second. Lower is better.
+
+**NES**, compared with v0.2.0
+
+| Test | v0.2.0 | v0.2.1 |
+|---|---|---|
+| Super Mario Bros., average | 61% | 36% |
+| Super Mario Bros. 3, average | 62% | 37% |
+| Super Mario Bros. 3, heaviest frame | 78% | 43% |
+| Demo, average | 63% | 40% |
+
+The SNES and Genesis emulators are ports of existing ones, with their slow parts rewritten for the PS2. Their demos are made to be
+heavy: layers filled with small tiles, many sprites and all the sound channels.
 
 **SNES**
 
@@ -272,6 +282,7 @@ unknown amount.**
 | "the game file is empty or too large" | The copy may be damaged; copy it again. The size limits are in the [table above](#features). |
 | "this is not a valid ... game" | The file may be a zip that was renamed, a damaged copy, or a game for another console. |
 | "the save could not be written" | The drive may be full or write-protected. |
+| Torn or jumping lines, or crackling sound, in NES games | Update `nes.elf`. Versions before v0.2.1 could do this when a frame took too long. |
 | No cover is shown | Compare the picture's name with the [examples](#box-art). SNES and Genesis covers need the `.sfc`, `.md` and so on. |
 | No games in PCSX2 | Start it with `Test on PC.cmd`, not by opening `riptopl-packed.elf`. |
 

@@ -38,7 +38,7 @@
 #define PATH_LEN     300
 #define ROM_MAX      (4 * 1024 * 1024)
 #define AUDIO_RATE   48000
-#define AUDIO_TARGET 3200 /* bytes kept queued: 2 frames */
+#define AUDIO_TARGET 4800 /* bytes kept queued: 3 frames */
 
 #define IRX(name) extern unsigned char name##_irx[]; extern unsigned int size_##name##_irx
 IRX(iomanX); IRX(fileXio); IRX(sio2man); IRX(mcman); IRX(mcserv); IRX(padman);
@@ -274,13 +274,18 @@ static int save_store(void)
 /* ---- video ---- */
 static GSGLOBAL *gs;
 static GSTEXTURE tex;
-static volatile int vblanks;
+static volatile int vblanks, flip;
+static u64 flip_to; /* the finished picture, shown at the next blank */
 static int vsync_sema;
 
 static int on_vsync(int cause)
 {
     (void)cause;
     vblanks++;
+    if (flip) {
+        *GS_DISPFB2 = flip_to;
+        flip = 0;
+    }
     iSignalSema(vsync_sema);
     ExitHandler();
     return 0;
@@ -323,6 +328,7 @@ static void video_start(void)
         const u8 *c = nes_palette[i & 63];
         clut[at] = 0x80000000 | c[2] << 16 | c[1] << 8 | c[0];
     }
+    SyncDCache(clut, clut + 256);
     tex.Clut = clut;
     tex.Vram = gsKit_vram_alloc(gs, gsKit_texture_size(tex.Width, tex.Height, tex.PSM), GSKIT_ALLOC_USERBUFFER);
     tex.VramClut = gsKit_vram_alloc(gs, gsKit_texture_size(16, 16, GS_PSM_CT32), GSKIT_ALLOC_USERBUFFER);
@@ -331,6 +337,8 @@ static void video_start(void)
 
 static void video_draw(void)
 {
+    while (flip) /* the other buffer is still on screen */
+        WaitSema(vsync_sema);
     gsKit_clear(gs, GS_SETREG_RGBAQ(0, 0, 0, 0x80, 0));
     SyncDCache(nes_fb, (u8 *)nes_fb + sizeof(nes_fb));
     gsKit_texture_upload(gs, &tex);
@@ -338,6 +346,11 @@ static void video_draw(void)
     gsKit_prim_sprite_texture(gs, &tex, 28.0f, 0.0f, 0.0f, 8.0f, 612.0f, 448.0f, 256.0f, 232.0f, 1, GS_SETREG_RGBAQ(0x80, 0x80, 0x80, 0x80, 0));
     gsKit_queue_exec(gs);
     gsKit_finish();
+    /* Shown by on_vsync: changing it while the TV is drawing would tear the picture */
+    flip_to = (u64)(gs->ScreenBuffer[gs->ActiveBuffer & 1] / 8192) | (u64)(gs->Width / 64) << 9 | (u64)gs->PSM << 15;
+    flip = 1;
+    gs->ActiveBuffer ^= 1;
+    gsKit_setactive(gs);
 }
 
 static void wait_vblank(int target)
@@ -351,12 +364,14 @@ static int audio_ok;
 
 static void audio_start(void)
 {
+    static char silence[AUDIO_TARGET] __attribute__((aligned(64)));
     struct audsrv_fmt_t fmt = {AUDIO_RATE, 16, 1};
     audio_ok = audsrv_init() == 0;
     if (!audio_ok)
         return;
     audsrv_set_format(&fmt);
     audsrv_set_volume(MAX_VOLUME);
+    audsrv_play_audio(silence, sizeof(silence)); /* the queue is full from the first frame on */
 }
 
 static void audio_push(void)
@@ -379,7 +394,7 @@ static void audio_push(void)
 
 int main(int argc, char *argv[])
 {
-    int size, err, next, quiet = 0, late = 0, combo = 0;
+    int size, err, next, quiet = 0, skipped = 0, draw = 1, combo = 0;
     const int LEAVE = PAD_L1 | PAD_L2 | PAD_R1 | PAD_R2 | PAD_SELECT | PAD_START;
 
     parse_args(argc, argv);
@@ -399,13 +414,13 @@ int main(int argc, char *argv[])
         nes_wram_dirty = 0;
     }
     pads_open();
+    video_start();
     audio_start();
     nes_set_sample_rate(AUDIO_RATE);
-    video_start();
 
     next = vblanks + 1;
     for (;;) {
-        int held = pad_held(0), draw = late == 0;
+        int held = pad_held(0), late;
 
         if ((held & LEAVE) == LEAVE)
             break;
@@ -423,17 +438,14 @@ int main(int argc, char *argv[])
         if (draw)
             video_draw();
 
-        /* When a frame ran late, up to 3 pictures are left out so the game and its sound keep their speed */
-        if (vblanks - next > 0 && late < 3)
-            late++;
-        else {
-            if (vblanks - next > 0)
-                next = vblanks;
-            late = 0;
-        }
+        /* A frame may end up to 2 blanks late: a slow one is made up for by the faster ones after it. When that is not
+         * enough, up to 3 pictures in a row are left out, so the game and its sound keep their speed. */
+        late = vblanks - next;
+        draw = late < 2 || skipped == 3;
+        skipped = draw ? 0 : skipped + 1;
+        if (late > 6)
+            next = vblanks;
         wait_vblank(next);
-        if (draw)
-            gsKit_switch_context(gs), gsKit_setactive(gs);
         next++;
 
         /* Save once the game has left its RAM alone for 2 seconds. Some games never do; those save on exit. */
