@@ -90,7 +90,7 @@ it, but none have been tried here, and Super FX and SA-1 games will probably be 
 pictures are left out so the game and its music keep their speed.
 
 **Genesis:** ordinary cartridges up to 10 MB, NTSC and PAL. No Sega CD, 32X, Master System or Game Gear games, no light
-guns or mouse. Only test programs have been tried here so far, not commercial games.
+guns or mouse. Sonic The Hedgehog has been tried in PCSX2 and played well.
 
 ## Without RiptOPL
 
