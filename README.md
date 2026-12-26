@@ -64,8 +64,8 @@ not game time, so games and music keep their speed.
 
 ## Download
 
-Ready-to-use files are on the **[Releases page](https://github.com/ironsniper1/PS2-NES-RiptOPL/releases)**. Get the zip
-whose name starts with `PS2-NES-RiptOPL`; it has the programs, the Windows helpers and a guide.
+Ready-to-use files are on the **[Releases page](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/releases)**. Get the zip
+from the latest one; it has the programs, the Windows helpers and a guide.
 
 The release notes say which consoles that version includes. The source here can be newer than the latest release; to use
 something that is not released yet, [build it](#building-from-source). The compiled programs are not stored in the
@@ -288,7 +288,7 @@ unknown amount.**
 
 ### Reporting a problem
 
-[Open an issue](https://github.com/ironsniper1/PS2-NES-RiptOPL/issues) and say:
+[Open an issue](https://github.com/ironsniper1/PS2-Emulator-RiptOPL/issues) and say:
 - which console and which game (its name only, please do not attach games)
 - what you saw or heard, with a photo or screenshot if you can
 - whether it was on a real PS2, and which model, or in PCSX2

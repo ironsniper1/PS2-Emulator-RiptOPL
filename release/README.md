@@ -102,4 +102,4 @@ the same for their kinds of files. Started this way they read USB drives and mem
 
 `snes.elf` is based on Snes9x and `genesis.elf` on PicoDrive. Both are for **non-commercial use only**. Their terms are in
 `SNES/copyright.txt` and `GENESIS/copyright.txt`, which must stay with them. The changed source of both is at
-https://github.com/ironsniper1/PS2-NES-RiptOPL.
+https://github.com/ironsniper1/PS2-Emulator-RiptOPL.
