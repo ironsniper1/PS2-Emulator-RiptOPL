@@ -1,5 +1,5 @@
 <#
-Tries RiptOPL and the emulators in PCSX2. The NES, SNES, GENESIS and ART folders next to pc-test are packed into a disk
+Tries RiptOPL and the emulators in PCSX2. The NES, SNES, GENESIS, GB and ART folders next to pc-test are packed into a disk
 image that PCSX2 plugs in as a USB stick. PCSX2 gets its own settings folder here, copied from yours, so
 your normal PCSX2 settings are only read.
 #>
@@ -16,23 +16,34 @@ $work = Join-Path $here 'work'
 $image = Join-Path $work 'usb.img'
 $sigFile = Join-Path $work 'usb.txt'
 $userIni = Join-Path $Settings 'inis\PCSX2.ini'
+$consoles = @(
+    @{ Name = 'NES'; Match = '\.nes$'; Elf = 'nes.elf' }
+    @{ Name = 'SNES'; Match = '\.(sfc|smc)$'; Elf = 'snes.elf' }
+    @{ Name = 'GENESIS'; Match = '\.(md|gen|smd|bin)$'; Elf = 'genesis.elf' }
+    @{ Name = 'GB'; Match = '\.gbc?$'; Elf = 'gb.elf' }
+)
+$packed = @($consoles.Name) + 'ART'
 
 foreach ($need in $Pcsx2, $userIni) {
     if (-not (Test-Path -LiteralPath $need)) { Write-Host "Not found: $need"; Write-Host 'PCSX2 has to be installed and set up with your BIOS first.'; exit 1 }
 }
-foreach ($d in "$release\NES", "$release\SNES", "$release\GENESIS", "$release\ART", "$work\opl", "$work\data\PCSX2\inis") { [void][IO.Directory]::CreateDirectory($d) }
+foreach ($d in @($packed | ForEach-Object { "$release\$_" }) + "$work\opl" + "$work\data\PCSX2\inis") { [void][IO.Directory]::CreateDirectory($d) }
 Copy-Item -LiteralPath "$release\riptopl-packed.elf" "$work\opl\riptopl.elf" -Force
 if (-not (Test-Path "$work\opl\settings_riptopl.cfg")) { [IO.File]::WriteAllText("$work\opl\settings_riptopl.cfg", "usb_mode=2`r`nenable_usb=1`r`n") }
 
-$nes = @([IO.Directory]::GetFiles("$release\NES") | Where-Object { $_ -like '*.nes' })
-$snes = @([IO.Directory]::GetFiles("$release\SNES") | Where-Object { $_ -match '\.(sfc|smc)$' })
-$gen = @([IO.Directory]::GetFiles("$release\GENESIS") | Where-Object { $_ -match '\.(md|gen|smd|bin)$' })
-Write-Host "$($nes.Count) NES, $($snes.Count) SNES and $($gen.Count) Genesis game(s) in $release"
-if (-not ($nes.Count + $snes.Count + $gen.Count)) { Write-Host 'Put .nes files in the NES folder, .sfc or .smc files in SNES, or .md, .gen, .smd or .bin files in GENESIS, then start this again.'; exit 1 }
-foreach ($need in $(if ($nes.Count) { 'NES\nes.elf' }), $(if ($snes.Count) { 'SNES\snes.elf' }), $(if ($gen.Count) { 'GENESIS\genesis.elf' })) {
-    if ($need -and -not (Test-Path -LiteralPath "$release\$need")) { Write-Host "$need is missing from $release"; exit 1 }
+$art = @()
+foreach ($c in $consoles) {
+    $games = @([IO.Directory]::GetFiles("$release\$($c.Name)") | Where-Object { $_ -match $c.Match })
+    if (-not $games.Count) { continue }
+    Write-Host "$($c.Name): $($games.Count) game(s)"
+    if (-not (Test-Path -LiteralPath "$release\$($c.Name)\$($c.Elf)")) { Write-Host "$($c.Name)\$($c.Elf) is missing from $release"; exit 1 }
+    $art += $games | ForEach-Object { if ($c.Name -eq 'NES') { [IO.Path]::GetFileNameWithoutExtension($_) } else { [IO.Path]::GetFileName($_) } }
 }
-$art = @($nes | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) }) + @($snes + $gen | ForEach-Object { [IO.Path]::GetFileName($_) })
+if (-not $art.Count) {
+    Write-Host "There are no games in $release yet. Put .nes files in the NES folder, .sfc or .smc in SNES, .md, .gen, .smd or .bin in GENESIS,"
+    Write-Host '.gb or .gbc in GB, then start this again.'
+    exit 1
+}
 $bare = @($art | Where-Object { -not (Test-Path -LiteralPath "$release\ART\$($_)_COV.png") })
 if (-not $NoCovers -and $bare.Count -and (Read-Host "$($bare.Count) without a cover. Look for covers first? Type Y or N") -match '^\s*y') {
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$release\covers\Get-Covers.ps1" -Drive $release
@@ -139,12 +150,13 @@ public static class UsbImage {
 '@
 
 # The image is only rebuilt when the folders changed, because saves made in PCSX2 live inside it
-$sig = (Get-ChildItem -LiteralPath "$release\NES", "$release\SNES", "$release\GENESIS", "$release\ART" -Recurse -File | Where-Object { $_.Name -notin 'nes.elf', 'snes.elf', 'genesis.elf' } | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
-foreach ($elf in "$release\NES\nes.elf", "$release\SNES\snes.elf", "$release\GENESIS\genesis.elf") { if (Test-Path -LiteralPath $elf) { $sig += "`n" + (Get-FileHash -LiteralPath $elf).Hash } }
+$elfs = @($consoles | ForEach-Object { "$release\$($_.Name)\$($_.Elf)" })
+$sig = (Get-ChildItem -LiteralPath @($packed | ForEach-Object { "$release\$_" }) -Recurse -File | Where-Object { $_.FullName -notin $elfs } | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
+foreach ($elf in $elfs) { if (Test-Path -LiteralPath $elf) { $sig += "`n" + (Get-FileHash -LiteralPath $elf).Hash } }
 if (-not (Test-Path $image) -or -not (Test-Path $sigFile) -or [IO.File]::ReadAllText($sigFile) -ne $sig) {
-    Write-Host 'Packing the NES, SNES, GENESIS and ART folders...'
+    Write-Host 'Packing the games and covers...'
     if (Test-Path $sigFile) { Remove-Item $sigFile }
-    try { [void][UsbImage]::Make($release, @('NES', 'SNES', 'GENESIS', 'ART'), $image) } catch { Write-Host "Could not write the USB image. Is the test already running? ($($_.Exception.GetBaseException().Message))"; exit 1 }
+    try { [void][UsbImage]::Make($release, $packed, $image) } catch { Write-Host "Could not write the USB image. Is the test already running? ($($_.Exception.GetBaseException().Message))"; exit 1 }
     [IO.File]::WriteAllText($sigFile, $sig)
 }
 

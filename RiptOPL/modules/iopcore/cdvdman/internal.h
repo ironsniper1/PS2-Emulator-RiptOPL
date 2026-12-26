@@ -110,6 +110,16 @@ struct dirTocEntry
     char filename[128];  // 33
 } __attribute__((packed));
 
+// ISO 9660 path table record. The next one follows the name, padded to an even length.
+struct pathTableEntry
+{
+    u8 nameLength;    // 0, 0 after the last record
+    u8 extAttrLength; // 1
+    u32 dirLBA;       // 2
+    u16 parent;       // 6, number of the parent directory's record, counted from 1
+    char name[];      // 8
+} __attribute__((packed));
+
 typedef void (*StmCallback_t)(int failed); // failed: the fill's read ended in SCECdErREAD
 
 // Internal (common) function prototypes
@@ -124,9 +134,6 @@ extern void cdvdman_cb_event(int reason);
 // VMC page I/O through the oplutils exports MCEMU calls, so oplShutdown can let a save finish.
 extern void cdvdman_vmc_io_begin(int is_write);
 extern void cdvdman_vmc_io_end(void);
-
-// Resets the USB host controller if it is still running (OHCI UsbOperational). See cdvdman.c.
-extern void cdvdman_usb_host_stop(void);
 
 extern int cdvdman_init(void);
 extern int cdvdman_fs_init(void);

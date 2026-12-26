@@ -25,10 +25,11 @@ typedef struct
     u32 check;
 } game_patch_t;
 
+// ee_core has to fit below 0x97000 with its stack: 24 bytes an entry, no pointer to a string of its own.
 typedef struct
 {
-    char *game;
-    int mode;
+    char game[11] __attribute__((nonstring)); // the disc's ID, without a terminator
+    s8 mode;
     game_patch_t patch;
 } patchlist_t;
 
@@ -102,8 +103,10 @@ static const patchlist_t patch_list[] = {
     {"SLES_553.46", ALL_MODE, {0x0035414C, 0x2402FFFF, 0x0C0EE74E}},               // Rugby League 2: World Cup Edition PAL
     {"SLPS_251.03", ALL_MODE, {PATCH_SRW_IMPACT, 0x00000000, 0x00000000}},         // Super Robot Wars IMPACT Limited Edition
     {"SLPS_251.04", ALL_MODE, {PATCH_SRW_IMPACT, 0x00000000, 0x00000000}},         // Super Robot Wars IMPACT
-    {"SCUS_973.53", ALL_MODE, {PATCH_RNC_UYA, 0x0084c645, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal
-    {"SCES_524.56", ALL_MODE, {PATCH_RNC_UYA, 0x0084c726, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal
+    {"SCUS_973.53", ALL_MODE, {PATCH_RNC_UYA, 0x0084c645, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal NTSC
+    {"SCES_524.56", ALL_MODE, {PATCH_RNC_UYA, 0x0084c726, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal PAL
+    {"SCPS_150.84", ALL_MODE, {PATCH_RNC_UYA, 0x00851883, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal JAP
+    {"SCKA_200.37", ALL_MODE, {PATCH_RNC_UYA, 0x0086cf08, 0x00000000}},            // Ratchet and Clank: Up Your Arsenal KOR
     {"SLES_533.98", ALL_MODE, {PATCH_ZOMBIE_ZONE, 0x001b2c08, 0x00000000}},        // Zombie Zone
     {"SLES_544.61", ALL_MODE, {PATCH_ZOMBIE_ZONE, 0x001b3e20, 0x00000000}},        // Zombie Hunters
     {"SLPM_625.25", ALL_MODE, {PATCH_ZOMBIE_ZONE, 0x001b1dc0, 0x00000000}},        // Simple 2000 Series Vol. 61: The Oneechanbara
@@ -153,7 +156,7 @@ static const patchlist_t patch_list[] = {
     {"SLUS_211.71", ALL_MODE, {PATCH_HARVEST_MOON_AWL, 0x00000001, 0x00000000}},   // Harvest Moon: A Wonderful Life (NTSC-U/C)
     {"SLES_534.80", ALL_MODE, {PATCH_HARVEST_MOON_AWL, 0x00000002, 0x00000000}},   // Harvest Moon: A Wonderful Life (NTSC-PAL)
     {"SLPS_254.78", ALL_MODE, {0x00365BC0, 0x1040FFFD, 0x1440FFFD}},               // Kidou Senshi Gundam Ichinen Sensou sceSifSyncIop() != 0 to == 0 return check fix.
-    {NULL, 0, {0x00000000, 0x00000000, 0x00000000}}                                // terminator
+    {"", 0, {0x00000000, 0x00000000, 0x00000000}}                                  // terminator
 };
 
 #define JAL(addr)      (0x0c000000 | (((addr)&0x03ffffff) >> 2))
@@ -989,8 +992,8 @@ void apply_patches(const char *path)
         mode = BDM_MODE;
 
     // if there are patches matching game name/mode then fill the patch table
-    for (p = patch_list; p->game; p++) {
-        if ((!_strcmp(config->GameID, p->game)) && ((p->mode == ALL_MODE) || (mode == p->mode))) {
+    for (p = patch_list; p->game[0]; p++) {
+        if (!_strncmp(config->GameID, p->game, sizeof(p->game)) && config->GameID[sizeof(p->game)] == '\0' && ((p->mode == ALL_MODE) || (mode == p->mode))) {
 #if defined(RETROACHIEVEMENTS) || defined(PADEMU)
             // Disc launches retain OPL's thread/pad hooks, but not its emulated
             // storage. Keep only the fixes needed by those hooks.

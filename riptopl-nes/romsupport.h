@@ -5,8 +5,8 @@
 
 // The console pages. NES: every NES/*.nes on every started device, run by NES/nes.elf from the same device. SNES: the
 // same with SNES/*.sfc, *.smc and SNES/snes.elf. Genesis (Mega Drive): GENESIS/*.md, *.gen, *.smd, *.bin and
-// GENESIS/genesis.elf. A page is registered but hidden while there are no games for it, so it
-// appears and disappears with them.
+// GENESIS/genesis.elf. GameBoy: GB/*.gb and *.gbc (Color games) and GB/gb.elf.
+// A page is registered but hidden while there are no games for it, so it appears and disappears with them.
 
 constexpr int ROM_NAME_MAX = 160; // longest file name listed, without its extension: the launch arguments share 256 bytes
 
@@ -17,10 +17,10 @@ struct rom_console_t
     const char *elf;    // the emulator in it
     const char *exts[4];
     const char *saveExt;
-    const char *label; // media and format on the info page
+    const char *label;     // media and format on the info page
     int title, elfMissing; // strings
-    bool artByFile;     // art is ART/<file name with its extension>_COV.png, not ART/<name>_COV.png: ART is shared, and
-                        // many games came out on several consoles
+    bool artByFile;        // art is ART/<file name with its extension>_COV.png, not ART/<name>_COV.png: ART is shared, and
+                           // many games came out on several consoles
 };
 
 typedef struct
@@ -74,7 +74,7 @@ private:
 
 // mode: NES_MODE, SNES_MODE or GENESIS_MODE (isRomMode)
 item_list_t *romGetObject(int mode, int initOnly);
-int romGameCount(int mode);              // the page is shown only when this is not 0
-int romIsReadOnly(int mode, int id);     // 1 when the game is on a device that does not keep changes
+int romGameCount(int mode);          // the page is shown only when this is not 0
+int romIsReadOnly(int mode, int id); // 1 when the game is on a device that does not keep changes
 
 #endif

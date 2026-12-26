@@ -1,6 +1,6 @@
 <#
-Finds box art for the games in the NES, SNES and GENESIS folders of a drive and saves it in <drive>\ART, sized for the PS2:
-"Game.nes" gets "Game_COV.png", "Game.sfc" gets "Game.sfc_COV.png" and "Game.md" gets "Game.md_COV.png".
+Finds box art for the games in the NES, SNES, GENESIS and GB folders of a drive and saves it in <drive>\ART, sized for the PS2:
+"Game.nes" gets "Game_COV.png"; the others keep their ending: "Game.sfc" gets "Game.sfc_COV.png", "Game.gb" gets "Game.gb_COV.png".
 The pictures come from the libretro thumbnails collection on GitHub.
 
   Get-Covers.ps1                       asks for what it needs
@@ -17,9 +17,10 @@ param(
     [string]$ImageUrl = 'https://raw.githubusercontent.com/libretro-thumbnails/{0}/master/Named_Boxarts/'
 )
 $consoles = @(
-    @{ Name = 'NES'; Match = '\.nes$'; Art = 'Nintendo_-_Nintendo_Entertainment_System' }
-    @{ Name = 'SNES'; Match = '\.(sfc|smc)$'; Art = 'Nintendo_-_Super_Nintendo_Entertainment_System' }
-    @{ Name = 'GENESIS'; Match = '\.(md|gen|smd|bin)$'; Art = 'Sega_-_Mega_Drive_-_Genesis' }
+    @{ Name = 'NES'; Match = '\.nes$'; Art = @('Nintendo_-_Nintendo_Entertainment_System') }
+    @{ Name = 'SNES'; Match = '\.(sfc|smc)$'; Art = @('Nintendo_-_Super_Nintendo_Entertainment_System') }
+    @{ Name = 'GENESIS'; Match = '\.(md|gen|smd|bin)$'; Art = @('Sega_-_Mega_Drive_-_Genesis') }
+    @{ Name = 'GB'; Match = '\.gbc?$'; Art = @('Nintendo_-_Game_Boy', 'Nintendo_-_Game_Boy_Color') }
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -31,7 +32,7 @@ if (-not $Drive) {
         $Drive = $found[0]
         Write-Host "Found your games on $Drive"
     } else {
-        $Drive = Read-Host 'Which drive has your NES, SNES or GENESIS folder (for example E:)'
+        $Drive = Read-Host "Which drive has your $($consoles.Name -join ', ') folders (for example E:)"
     }
 }
 if ($Drive -match '^[A-Za-z]:?$') { $Drive = $Drive.Substring(0, 1) + ':\' }
@@ -39,7 +40,7 @@ foreach ($c in $consoles) {
     $folder = Join-Path $Drive $c.Name
     $c.Games = @(if (Test-Path -LiteralPath $folder) { [IO.Directory]::GetFiles($folder) | Where-Object { $_ -match $c.Match } | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object })
 }
-if (-not ($consoles | Where-Object { $_.Games.Count })) { Write-Host "There are no games in the NES, SNES and GENESIS folders of $Drive (.nes; .sfc, .smc; .md, .gen, .smd, .bin)"; exit 1 }
+if (-not ($consoles | Where-Object { $_.Games.Count })) { Write-Host "There are no games in the $($consoles.Name -join ', ') folders of $Drive (.nes; .sfc, .smc; .md, .gen, .smd, .bin; .gb, .gbc)"; exit 1 }
 
 if (-not $Style) {
     $Style = 'Flat'
@@ -109,7 +110,7 @@ public static class GameCover {
             Put(g, src, new RectangleF(x, (height - h) / 2, 1, h), new RectangleF(at, 0, step, src.Height), light0 + (light1 - light0) * t);
         }
     }
-    // SNES boxes are mostly wider than high, and RiptOPL draws them in a square: the rest of it is left clear
+    // SNES boxes are mostly wider than high and Game Boy ones about square. RiptOPL draws them in a square: the rest of it is left clear
     static byte[] Save(Bitmap b, bool square) {
         using (MemoryStream result = new MemoryStream()) {
             if (!square) b.Save(result, ImageFormat.Png);
@@ -180,11 +181,13 @@ if (-not $List) { [void][IO.Directory]::CreateDirectory($artDir) }
 $made = 0; $kept = 0; $missing = @(); $failed = @()
 $web = New-Object Net.WebClient
 $web.Encoding = [Text.Encoding]::UTF8
-foreach ($c in $consoles) {
-    if (-not $c.Games.Count) { continue }
-    Write-Host "Reading the list of $($c.Name) covers..."
+
+$indexes = @{}
+function Get-Index([string]$collection) {
+    if ($indexes[$collection]) { return $indexes[$collection] }
+    Write-Host "Reading the list of $($collection -replace '^.*_-_' -replace '_', ' ') covers..."
     $web.Headers['User-Agent'] = 'covers'
-    try { $json = $web.DownloadString(($ListUrl -f $c.Art)) } catch { Write-Host "Could not reach the cover collection: $($_.Exception.GetBaseException().Message)"; exit 1 }
+    try { $json = $web.DownloadString(($ListUrl -f $collection)) } catch { Write-Host "Could not reach the cover collection: $($_.Exception.GetBaseException().Message)"; exit 1 }
     $exact = @{}
     $byKey = @{}
     foreach ($m in [regex]::Matches($json, '"path"\s*:\s*"Named_Boxarts/((?:[^"\\]|\\.)+)\.png"')) {
@@ -195,16 +198,24 @@ foreach ($c in $consoles) {
         if ($key) { if (-not $byKey.ContainsKey($key)) { $byKey[$key] = New-Object Collections.ArrayList }; [void]$byKey[$key].Add($art) }
     }
     if (-not $exact.Count) { Write-Host 'The cover collection sent no list. Try again later.'; exit 1 }
+    $indexes[$collection] = @{ Exact = $exact; ByKey = $byKey }
+    $indexes[$collection]
+}
 
+foreach ($c in $consoles) {
     foreach ($file in $c.Games) {
         $game = [IO.Path]::GetFileNameWithoutExtension($file)
         $out = Join-Path $artDir ($(if ($c.Name -eq 'NES') { $game } else { $file }) + '_COV.png')
         if (-not $Replace -and -not $List -and [IO.File]::Exists($out)) { $kept++; continue }
 
-        $art = $exact[($game -replace '[&*/:`<>?\\|"]', '_')]
-        if (-not $art) {
-            $region = Get-Region $game
-            $art = $byKey[(Get-Key $game)] | Sort-Object { Get-Rank $_ $region } | Select-Object -First 1
+        $region = Get-Region $game
+        $collections = $c.Art
+        if ($file -like '*.gbc') { [array]::Reverse(($collections = @($c.Art))) } # Color games are mostly in the second one
+        foreach ($collection in $collections) {
+            $index = Get-Index $collection
+            $art = $index.Exact[($game -replace '[&*/:`<>?\\|"]', '_')]
+            if (-not $art) { $art = $index.ByKey[(Get-Key $game)] | Sort-Object { Get-Rank $_ $region } | Select-Object -First 1 }
+            if ($art) { break }
         }
         if (-not $art) { $missing += $game; continue }
         if ($List) { Write-Host "$game  ->  $art"; continue }
@@ -212,12 +223,12 @@ foreach ($c in $consoles) {
             $picture = $art + '.png'
             for ($hop = 0; ; $hop++) {
                 $web.Headers['User-Agent'] = 'covers'
-                $data = $web.DownloadData(($ImageUrl -f $c.Art) + [Uri]::EscapeDataString($picture))
+                $data = $web.DownloadData(($ImageUrl -f $collection) + [Uri]::EscapeDataString($picture))
                 if ($data.Length -gt 8 -and $data[0] -eq 0x89 -and $data[1] -eq 0x50) { break }
                 if ($hop -ge 3 -or $data.Length -gt 300) { throw 'the file is not a picture' }
                 $picture = ([Text.Encoding]::UTF8.GetString($data).Trim() -split '/')[-1] # an entry that names another one
             }
-            $png = [GameCover]::Make($data, $Style -eq '3D', (Get-Title $game), $c.Name -eq 'SNES')
+            $png = [GameCover]::Make($data, $Style -eq '3D', (Get-Title $game), ($c.Name -in 'SNES', 'GB'))
             [IO.File]::WriteAllBytes($out + '.tmp', $png)
             if ([IO.File]::Exists($out)) { [IO.File]::Delete($out) }
             [IO.File]::Move($out + '.tmp', $out)

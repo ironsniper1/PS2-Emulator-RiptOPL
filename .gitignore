@@ -14,9 +14,12 @@ __pycache__/
 *.srm
 *.gen
 *.smd
+*.gb
+*.gbc
 /roms/
 release/NES/
 release/SNES/
 release/GENESIS/
+release/GB/
 release/ART/
 release/pc-test/work/
