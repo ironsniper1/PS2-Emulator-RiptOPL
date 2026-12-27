@@ -38,16 +38,16 @@ void S9xInitDisplay(void)
     const int guard = 64; /* the tile drawers may start just before the first line */
 
     GFX.Pitch = SNES_PITCH * 2;
-    GFX.Screen_buffer = zeroed(pixels * 2 + 2 * guard);
-    GFX.SubScreen_buffer = zeroed(pixels * 2 + 2 * guard);
-    GFX.ZBuffer_buffer = zeroed(pixels + 2 * guard);
-    GFX.SubZBuffer_buffer = zeroed(pixels + 2 * guard);
-    if (!GFX.Screen_buffer || !GFX.SubScreen_buffer || !GFX.ZBuffer_buffer || !GFX.SubZBuffer_buffer)
+    /* The same pixel of a screen and its sub-screen half a cache way apart, so that they do not push each other out */
+    const size_t screen = ((pixels * 2 + 2 * guard + 4095) & ~4095) + 2048, depth = ((pixels + 2 * guard + 4095) & ~4095) + 2048;
+
+    GFX.Screen_buffer = zeroed(2 * screen + 2 * depth);
+    if (!GFX.Screen_buffer)
         return;
     GFX.Screen = GFX.Screen_buffer + guard;
-    GFX.SubScreen = GFX.SubScreen_buffer + guard;
-    GFX.ZBuffer = GFX.ZBuffer_buffer + guard;
-    GFX.SubZBuffer = GFX.SubZBuffer_buffer + guard;
+    GFX.SubScreen = GFX.Screen + screen;
+    GFX.ZBuffer = GFX.SubScreen + screen;
+    GFX.SubZBuffer = GFX.ZBuffer + depth;
     GFX.Delta = (GFX.SubScreen - GFX.Screen) >> 1;
 }
 

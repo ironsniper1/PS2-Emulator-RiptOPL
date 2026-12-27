@@ -9,6 +9,26 @@
 #include "seta.h"
 
 
+uintptr_t S9xReadMap  [MEMMAP_NUM_BLOCKS] __attribute__((aligned(64)));
+uintptr_t S9xWriteMap [MEMMAP_NUM_BLOCKS] __attribute__((aligned(64)));
+
+static uintptr_t Pack(const uint8_t* base, uint32_t block)
+{
+   uintptr_t p = (uintptr_t) base;
+   if (p < MAP_LAST || p >> PACKED_SPEED)
+      return 0;
+   return p | (uintptr_t) (Memory.MemorySpeed [block] & 31) << PACKED_SPEED | (uintptr_t) (Memory.BlockIsRAM [block] != 0) << PACKED_RAM;
+}
+
+void S9xPackMaps(uint32_t block, uint32_t count)
+{
+   for (; count; count--, block++)
+   {
+      S9xReadMap [block] = Pack(Memory.Map [block], block);
+      S9xWriteMap [block] = Pack(Memory.WriteMap [block], block);
+   }
+}
+
 /* The second CPU of the SA-1 chip may be waiting for this byte to change */
 static void __attribute__((noinline)) SA1Written(const uint8_t* SetAddress)
 {
@@ -24,6 +44,8 @@ static uint8_t __attribute__((noinline)) S9xGetByteSlow(uint32_t Address, uint8_
 {
    if ((intptr_t) GetAddress != MAP_CPU || !CPU.InDMA)
       CPU.Cycles += Memory.MemorySpeed [block];
+   if (GetAddress >= (uint8_t*) MAP_LAST) /* its address did not fit in S9xReadMap */
+      return GetAddress [Address & 0xffff];
 
    switch ((intptr_t) GetAddress)
    {
@@ -64,15 +86,15 @@ static uint8_t __attribute__((noinline)) S9xGetByteSlow(uint32_t Address, uint8_
 
 uint8_t S9xGetByte(uint32_t Address)
 {
-   int32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
-   uint8_t* GetAddress = Memory.Map [block];
+   uint32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
+   uintptr_t e = S9xReadMap [block];
 
-   if (GetAddress < (uint8_t*) MAP_LAST)
-      return S9xGetByteSlow(Address, GetAddress, block);
-   CPU.Cycles += Memory.MemorySpeed [block];
-   if (Memory.BlockIsRAM [block])
+   if (__builtin_expect(!e, 0))
+      return S9xGetByteSlow(Address, Memory.Map [block], block);
+   CPU.Cycles += PACKED_CYCLES(e);
+   if (e >> PACKED_RAM & 1)
       CPU.WaitAddress = CPU.PCAtOpcodeStart;
-   return GetAddress [Address & 0xffff];
+   return PACKED_BASE(e) [Address & 0xffff];
 }
 
 static uint16_t __attribute__((noinline)) S9xGetWordSlow(uint32_t Address, uint8_t* GetAddress, int32_t block)
@@ -85,6 +107,8 @@ static uint16_t __attribute__((noinline)) S9xGetWordSlow(uint32_t Address, uint8
 
    if ((intptr_t) GetAddress != MAP_CPU || !CPU.InDMA)
       CPU.Cycles += (Memory.MemorySpeed [block] << 1);
+   if (GetAddress >= (uint8_t*) MAP_LAST)
+      return GetAddress [Address & 0xffff] | GetAddress [(Address & 0xffff) + 1] << 8;
 
    switch ((intptr_t) GetAddress)
    {
@@ -133,15 +157,16 @@ static uint16_t __attribute__((noinline)) S9xGetWordSlow(uint32_t Address, uint8
 
 uint16_t S9xGetWord(uint32_t Address)
 {
-   int32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
-   uint8_t* GetAddress = Memory.Map [block];
+   uint32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
+   uintptr_t e = S9xReadMap [block];
+   uint8_t* GetAddress;
 
-   if ((Address & 0x0fff) == 0x0fff || GetAddress < (uint8_t*) MAP_LAST)
-      return S9xGetWordSlow(Address, GetAddress, block);
-   CPU.Cycles += Memory.MemorySpeed [block] << 1;
-   if (Memory.BlockIsRAM [block])
+   if (__builtin_expect((Address & 0x0fff) == 0x0fff || !e, 0))
+      return S9xGetWordSlow(Address, Memory.Map [block], block);
+   CPU.Cycles += PACKED_CYCLES(e) << 1;
+   if (e >> PACKED_RAM & 1)
       CPU.WaitAddress = CPU.PCAtOpcodeStart;
-   GetAddress += Address & 0xffff;
+   GetAddress = PACKED_BASE(e) + (Address & 0xffff);
 #ifdef FAST_LSB_WORD_ACCESS
    return *(uint16_t*) GetAddress;
 #else
@@ -153,6 +178,11 @@ static void __attribute__((noinline)) S9xSetByteSlow(uint8_t Byte, uint32_t Addr
 {
    if ((intptr_t) SetAddress != MAP_CPU || !CPU.InDMA)
       CPU.Cycles += Memory.MemorySpeed [block];
+   if (SetAddress >= (uint8_t*) MAP_LAST)
+   {
+      SetAddress [Address & 0xffff] = Byte;
+      return;
+   }
 
    switch ((intptr_t) SetAddress)
    {
@@ -206,17 +236,18 @@ static void __attribute__((noinline)) S9xSetByteSlow(uint8_t Byte, uint32_t Addr
 
 void S9xSetByte(uint8_t Byte, uint32_t Address)
 {
-   int32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
-   uint8_t* SetAddress = Memory.WriteMap [block];
+   uint32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
+   uintptr_t e = S9xWriteMap [block];
+   uint8_t* SetAddress;
 
    CPU.WaitAddress = NULL;
-   if (SetAddress < (uint8_t*) MAP_LAST)
+   if (__builtin_expect(!e, 0))
    {
-      S9xSetByteSlow(Byte, Address, SetAddress, block);
+      S9xSetByteSlow(Byte, Address, Memory.WriteMap [block], block);
       return;
    }
-   CPU.Cycles += Memory.MemorySpeed [block];
-   SetAddress += Address & 0xffff;
+   CPU.Cycles += PACKED_CYCLES(e);
+   SetAddress = PACKED_BASE(e) + (Address & 0xffff);
    if (Settings.SA1)
       SA1Written(SetAddress);
    *SetAddress = Byte;
@@ -234,6 +265,12 @@ static void __attribute__((noinline)) S9xSetWordSlow(uint16_t Word, uint32_t Add
    CPU.WaitAddress = NULL;
    if ((intptr_t) SetAddress != MAP_CPU || !CPU.InDMA)
       CPU.Cycles += Memory.MemorySpeed [block] << 1;
+   if (SetAddress >= (uint8_t*) MAP_LAST)
+   {
+      SetAddress [Address & 0xffff] = (uint8_t) Word;
+      SetAddress [(Address & 0xffff) + 1] = Word >> 8;
+      return;
+   }
 
    switch ((intptr_t) SetAddress)
    {
@@ -306,17 +343,18 @@ static void __attribute__((noinline)) S9xSetWordSlow(uint16_t Word, uint32_t Add
 
 void S9xSetWord(uint16_t Word, uint32_t Address)
 {
-   int32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
-   uint8_t* SetAddress = Memory.WriteMap [block];
+   uint32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
+   uintptr_t e = S9xWriteMap [block];
+   uint8_t* SetAddress;
 
-   if ((Address & 0x0fff) == 0x0fff || SetAddress < (uint8_t*) MAP_LAST)
+   if (__builtin_expect((Address & 0x0fff) == 0x0fff || !e, 0))
    {
-      S9xSetWordSlow(Word, Address, SetAddress, block);
+      S9xSetWordSlow(Word, Address, Memory.WriteMap [block], block);
       return;
    }
    CPU.WaitAddress = NULL;
-   CPU.Cycles += Memory.MemorySpeed [block] << 1;
-   SetAddress += Address & 0xffff;
+   CPU.Cycles += PACKED_CYCLES(e) << 1;
+   SetAddress = PACKED_BASE(e) + (Address & 0xffff);
    if (Settings.SA1)
       SA1Written(SetAddress);
 #ifdef FAST_LSB_WORD_ACCESS
@@ -400,8 +438,19 @@ uint8_t* S9xGetMemPointer(uint32_t Address)
 
 void S9xSetPCBase(uint32_t Address)
 {
-   int32_t block;
-   uint8_t* GetAddress = Memory.Map [block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK];
+   uint32_t block = (Address >> MEMMAP_SHIFT) & MEMMAP_MASK;
+   uintptr_t e = S9xReadMap [block];
+   uint8_t* GetAddress;
+
+   if (__builtin_expect(e != 0, 1))
+   {
+      CPU.MemSpeed = PACKED_CYCLES(e);
+      CPU.MemSpeedx2 = CPU.MemSpeed << 1;
+      CPU.PCBase = PACKED_BASE(e);
+      CPU.PC = CPU.PCBase + (Address & 0xffff);
+      return;
+   }
+   GetAddress = Memory.Map [block];
    CPU.MemSpeed = Memory.MemorySpeed [block];
    CPU.MemSpeedx2 = CPU.MemSpeed << 1;
 

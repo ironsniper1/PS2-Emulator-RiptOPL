@@ -19,6 +19,7 @@ void S9xSetSDD1MemoryMap(uint32_t bank, uint32_t value)
       for (i = c; i < c + 16; i++)
          Memory.Map [i + bank] = block;
    }
+   S9xPackMaps(bank, 0x100);
 }
 
 void S9xResetSDD1()

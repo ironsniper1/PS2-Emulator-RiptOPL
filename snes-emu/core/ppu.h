@@ -54,7 +54,6 @@ typedef struct
    uint32_t Green        [256];
    uint32_t Blue         [256];
    uint8_t* XB;
-   uint16_t ScreenColors [256];
    int32_t  PreviousLine;
    int32_t  CurrentLine;
    int32_t  Controller;
@@ -225,6 +224,11 @@ uint8_t S9xGetC4RAM(uint16_t Address);
 extern HOT SPPU PPU;
 extern SDMA DMA [8];
 extern HOT InternalPPU IPPU;
+#ifdef _EE
+#define ScreenColors FastTables.Colors
+#else
+extern uint16_t ScreenColors [256];
+#endif
 
 #include "memmap.h"
 
@@ -442,7 +446,7 @@ static INLINE void REGISTER_2122(uint8_t Byte)
          IPPU.ColorsChanged = true;
          IPPU.Blue [PPU.CGADD] = IPPU.XB [(Byte >> 2) & 0x1f];
          IPPU.Green [PPU.CGADD] = IPPU.XB [(PPU.CGDATA[PPU.CGADD] >> 5) & 0x1f];
-         IPPU.ScreenColors [PPU.CGADD] = (uint16_t) BUILD_PIXEL(IPPU.Red [PPU.CGADD], IPPU.Green [PPU.CGADD], IPPU.Blue [PPU.CGADD]);
+         ScreenColors [PPU.CGADD] = (uint16_t) BUILD_PIXEL(IPPU.Red [PPU.CGADD], IPPU.Green [PPU.CGADD], IPPU.Blue [PPU.CGADD]);
       }
       PPU.CGADD++;
    }
@@ -454,7 +458,7 @@ static INLINE void REGISTER_2122(uint8_t Byte)
       IPPU.ColorsChanged = true;
       IPPU.Red [PPU.CGADD] = IPPU.XB [Byte & 0x1f];
       IPPU.Green [PPU.CGADD] = IPPU.XB [(PPU.CGDATA[PPU.CGADD] >> 5) & 0x1f];
-      IPPU.ScreenColors [PPU.CGADD] = (uint16_t) BUILD_PIXEL(IPPU.Red [PPU.CGADD], IPPU.Green [PPU.CGADD], IPPU.Blue [PPU.CGADD]);
+      ScreenColors [PPU.CGADD] = (uint16_t) BUILD_PIXEL(IPPU.Red [PPU.CGADD], IPPU.Green [PPU.CGADD], IPPU.Blue [PPU.CGADD]);
    }
    PPU.CGFLIP = !PPU.CGFLIP;
 }

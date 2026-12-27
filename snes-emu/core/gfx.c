@@ -32,7 +32,6 @@ extern LargePixelRenderer  DrawLargePixelPtr;
 
 extern SBG BG;
 
-extern SLineData LineData[240];
 extern SLineMatrixData LineMatrixData [240];
 
 extern uint8_t  Mode7Depths [2];
@@ -1763,7 +1762,7 @@ static void DrawBackground(uint32_t BGMode, uint32_t bg, uint8_t Z1, uint8_t Z2)
 ALWAYS_INLINE void Mode7Lines(const int mode, int32_t bg)
 {
    const uint8_t* const vram = Memory.VRAM;
-   const uint16_t* colours = IPPU.ScreenColors;
+   const uint16_t* colours = ScreenColors;
    const uint32_t mask = GFX.Mode7Mask, priority = GFX.Mode7PriorityMask;
    const uint32_t low = Mode7Depths[0], high = Mode7Depths[1], top = high > low ? high : low;
    const uint32_t fixed = GFX.FixedColour, repeat = PPU.Mode7Repeat;
@@ -1974,12 +1973,7 @@ static void RenderScreen(uint8_t* Screen, bool sub, bool force_no_add, uint8_t D
 
 static void FillLine(uint8_t* line, uint32_t colour)
 {
-   uint64_t* p = (uint64_t*) line;
-   uint64_t* const end = p + IPPU.RenderedScreenWidth / 4;
-   const uint64_t v = FOUR((uint16_t) colour);
-
-   for (; p != end; p += 4)
-      p[0] = p[1] = p[2] = p[3] = v;
+   Fill64(line, FOUR((uint16_t) colour), IPPU.RenderedScreenWidth * 2);
 }
 
 /* Puts the backdrop colour where no layer has drawn, from x up to end */
@@ -1989,6 +1983,9 @@ static void FillBackdrop(uint32_t y, uint32_t x, uint32_t end, uint32_t back)
    const uint8_t* d = GFX.ZBuffer + y * GFX.ZPitch;
    const uint64_t four = (uint64_t) (uint16_t) back * 0x0001000100010001ull;
 
+#ifdef _EE
+   ((uint64_t*) FastTables.Row)[0] = ((uint64_t*) FastTables.Row)[1] = four;
+#endif
    while (x < end)
    {
       if (!(x & 7) && end - x >= 8)
@@ -2006,6 +2003,11 @@ static void FillBackdrop(uint32_t y, uint32_t x, uint32_t end, uint32_t back)
             x += 8;
             continue;
          }
+#ifdef _EE
+         Merge8(&p[x], FastTables.Row, ~NonzeroMask(depths));
+         x += 8;
+         continue;
+#endif
       }
       do
       {
@@ -2025,6 +2027,10 @@ ALWAYS_INLINE void BlendBackdropAs(const int mode, uint32_t y, uint32_t x, uint3
    const int32_t delta = GFX.Delta;
    const uint32_t back_fixed = Blend(mode, back, NULL, 1, GFX.FixedColour);
 
+#ifdef _EE
+   const uint64_t fixed4 = FOUR(GFX.FixedColour);
+   ((uint64_t*) FastTables.Row)[0] = ((uint64_t*) FastTables.Row)[1] = FOUR(back);
+#endif
    while (x < end)
    {
       if (!(x & 7) && end - x >= 8)
@@ -2054,6 +2060,11 @@ ALWAYS_INLINE void BlendBackdropAs(const int mode, uint32_t y, uint32_t x, uint3
                continue;
             }
          }
+#ifdef _EE
+         Blend8(mode, &p[x], FastTables.Row, &p[(int32_t) x + delta], *(const Eight*) &s[x], fixed4, ~NonzeroMask(depths));
+         x += 8;
+         continue;
+#endif
       }
       do
       {
@@ -2193,8 +2204,8 @@ void S9xUpdateScreen(void)
          {
             uint32_t c;
 
-            memset(GFX.SubZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
-            memset(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
+            Fill64(GFX.SubZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
+            Fill64(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
 
             if (IPPU.Clip [0].Count [5])
             {
@@ -2230,8 +2241,8 @@ void S9xUpdateScreen(void)
          uint32_t y;
          for (y = starty; y <= endy; y++)
          {
-            memset(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
-            memset(GFX.SubZBuffer + y * GFX.ZPitch, 1, IPPU.RenderedScreenWidth);
+            Fill64(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
+            Fill64(GFX.SubZBuffer + y * GFX.ZPitch, EACH8(1), IPPU.RenderedScreenWidth);
 
             if (IPPU.Clip [0].Count [5])
             {
@@ -2278,7 +2289,7 @@ void S9xUpdateScreen(void)
       if (SUB_OR_ADD(5))
       {
          uint32_t y;
-         uint32_t back = IPPU.ScreenColors [0];
+         uint32_t back = ScreenColors [0];
          uint32_t Left = 0;
          uint32_t Right = 256;
          uint32_t Count;
@@ -2314,7 +2325,7 @@ void S9xUpdateScreen(void)
       {
          uint32_t y;
          /* Subscreen not being added to back */
-         uint32_t back = IPPU.ScreenColors [0] | (IPPU.ScreenColors [0] << 16);
+         uint32_t back = ScreenColors [0] | (ScreenColors [0] << 16);
          pClip = &IPPU.Clip [0];
 
          if (pClip->Count [5])
@@ -2344,7 +2355,7 @@ void S9xUpdateScreen(void)
       /* 16bit and transparency but currently no transparency effects in
        * operation. */
 
-      uint32_t back = IPPU.ScreenColors [0] | (IPPU.ScreenColors [0] << 16);
+      uint32_t back = ScreenColors [0] | (ScreenColors [0] << 16);
 
       if (PPU.ForcedBlanking)
          back = black;
@@ -2384,7 +2395,7 @@ void S9xUpdateScreen(void)
       {
          uint32_t y;
          for (y = starty; y <= endy; y++)
-            memset(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
+            Fill64(GFX.ZBuffer + y * GFX.ZPitch, 0, IPPU.RenderedScreenWidth);
          GFX.DB = GFX.ZBuffer;
          RenderScreen(GFX.Screen, false, true, SUB_SCREEN_DEPTH);
       }

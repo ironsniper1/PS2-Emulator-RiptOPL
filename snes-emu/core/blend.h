@@ -90,6 +90,36 @@ ALWAYS_INLINE void Widen(uint64_t m, uint64_t* left, uint64_t* right)
 #endif
 }
 
+#ifdef _EE
+/* Stores those of 8 colours (at a multiple of 16) that the mask lets through; s can be at any pixel */
+ALWAYS_INLINE void Merge8(uint16_t* s, const uint16_t* colours, uint64_t mask)
+{
+   uint64_t a, b, t, u;
+   __asm__ volatile(
+      "lq     %[a], 0(%[c])\n\tpextlb %[u], %[mask], %[mask]\n\t"
+      "ldl    %[b], 7(%[s])\n\tldr    %[b], 0(%[s])\n\tldl    %[t], 15(%[s])\n\tldr    %[t], 8(%[s])\n\t"
+      "pcpyld %[b], %[t], %[b]\n\tpxor   %[a], %[a], %[b]\n\tpand   %[a], %[a], %[u]\n\tpxor   %[a], %[a], %[b]\n\t"
+      "pcpyud %[t], %[a], %[a]\n\t"
+      "sdl    %[a], 7(%[s])\n\tsdr    %[a], 0(%[s])\n\tsdl    %[t], 15(%[s])\n\tsdr    %[t], 8(%[s])"
+      : [a] "=&r"(a), [b] "=&r"(b), [t] "=&r"(t), [u] "=&r"(u) : [c] "r"(colours), [mask] "r"(mask), [s] "r"(s) : "memory");
+}
+#endif
+
+/* Fills whole blocks of 64 bytes, from an address that is a multiple of 16 */
+ALWAYS_INLINE void Fill64(void* at, uint64_t v, uint32_t bytes)
+{
+   uint64_t* p = (uint64_t*) at;
+   uint64_t* const end = p + bytes / 8;
+#ifdef _EE
+   __asm__("pcpyld %0, %0, %0" : "+r"(v));
+   for (; p != end; p += 8)
+      __asm__ volatile("sq %1, 0(%0)\n\tsq %1, 16(%0)\n\tsq %1, 32(%0)\n\tsq %1, 48(%0)" :: "r"(p), "r"(v) : "memory");
+#else
+   for (; p != end; p += 8)
+      p[0] = p[1] = p[2] = p[3] = p[4] = p[5] = p[6] = p[7] = v;
+#endif
+}
+
 ALWAYS_INLINE uint64_t Reverse8(uint64_t x)
 {
 #ifdef _EE

@@ -121,7 +121,6 @@ static void start_iop(void)
 
 static void leave(void)
 {
-    audsrv_stop_audio();
     padEnd();
     if (return_elf[0]) {
         char *args[1] = {return_elf};
@@ -186,6 +185,27 @@ static void fail(const char *what, const char *detail)
     while (!(pad_held() & PAD_START))
         DelayThread(20000);
     leave();
+}
+
+/* ---- threads ---- */
+/* The game runs at 40: sound (30) goes before it, writing saves (100) uses what time it leaves */
+static int new_sema(int count)
+{
+    ee_sema_t sema = {0};
+    sema.init_count = count;
+    sema.max_count = 1;
+    return CreateSema(&sema);
+}
+
+static void start_thread(void *func, void *stack, int size, int priority)
+{
+    ee_thread_t thread = {0};
+    thread.func = func;
+    thread.stack = stack;
+    thread.stack_size = size;
+    thread.gp_reg = &_gp;
+    thread.initial_priority = priority;
+    StartThread(CreateThread(&thread), NULL);
 }
 
 /* ---- files ---- */
@@ -344,20 +364,8 @@ static void save_thread(void *arg)
 static void save_start(void)
 {
     static u8 stack[16 * 1024] __attribute__((aligned(16)));
-    ee_sema_t sema = {0};
-    ee_thread_t thread = {0};
-    int id;
-
-    sema.max_count = 1;
-    save_wake = CreateSema(&sema);
-    thread.func = save_thread;
-    thread.stack = stack;
-    thread.stack_size = sizeof(stack);
-    thread.gp_reg = &_gp;
-    thread.initial_priority = 100;
-    ChangeThreadPriority(GetThreadId(), 40); /* the game goes first */
-    id = CreateThread(&thread);
-    StartThread(id, NULL);
+    save_wake = new_sema(0);
+    start_thread(save_thread, stack, sizeof(stack), 100);
 }
 
 /* Copy what is to be written. leaving: also when only the time has changed. */
@@ -451,11 +459,11 @@ static void video_draw(void)
     while (flip) /* the other buffer is still on screen */
         WaitSema(vsync_sema);
     gsKit_clear(gs, GS_SETREG_RGBAQ(0, 0, 0, 0x80, 0));
-    SyncDCache(gb_fb, (u8 *)gb_fb + sizeof(gb_fb));
+    FlushCache(0); /* quicker than looking for each line of the picture */
     gsKit_texture_upload(gs, &tex);
     gsKit_prim_sprite_texture(gs, &tex, x, y, 0.0f, 0.0f, x + w, y + h, GB_W, GB_H, 1, GS_SETREG_RGBAQ(0x80, 0x80, 0x80, 0x80, 0));
     gsKit_queue_exec(gs);
-    gsKit_finish();
+    dmaKit_wait_fast(); /* the game may draw again; the graphics chip is done well before the TV starts on this picture */
     /* Shown by on_vsync: changing it while the TV is drawing would tear the picture */
     flip_to = (u64)(gs->ScreenBuffer[gs->ActiveBuffer & 1] / 8192) | (u64)(gs->Width / 64) << 9 | (u64)gs->PSM << 15;
     flip = 1;
@@ -470,10 +478,46 @@ static void wait_vblank(int target)
 }
 
 /* ---- sound ---- */
-static int audio_ok;
+/* A call to the I/O processor takes a while, and there are two for every frame. A thread of its own waits for them while
+ * the game goes on. */
+static int audio_ok, audio_room, audio_free, audio_wake, audio_bytes;
+static volatile int audio_queued = AUDIO_TARGET; /* what was still to be played, one frame ago */
+static char audio_data[GB_AUDIO_MAX * 4] __attribute__((aligned(64)));
+
+static void audio_thread(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        int queued;
+        WaitSema(audio_wake);
+        queued = audsrv_queued();
+        if (audio_room - queued >= audio_bytes)
+            audsrv_play_audio(audio_data, audio_bytes);
+        audio_queued = queued;
+        SignalSema(audio_free);
+    }
+}
+
+static void audio_send(const void *data, int bytes)
+{
+    WaitSema(audio_free);
+    memcpy(audio_data, data, bytes);
+    audio_bytes = bytes;
+    SignalSema(audio_wake);
+}
+
+static void audio_stop(void)
+{
+    if (!audio_ok)
+        return;
+    WaitSema(audio_free); /* the last call is over, and there will be no more */
+    audio_ok = 0;
+    audsrv_stop_audio();
+}
 
 static void audio_start(void)
 {
+    static u8 stack[8 * 1024] __attribute__((aligned(16)));
     static char silence[AUDIO_TARGET] __attribute__((aligned(64)));
     struct audsrv_fmt_t fmt = {AUDIO_RATE, 16, 2};
     audio_ok = audsrv_init() == 0;
@@ -481,7 +525,12 @@ static void audio_start(void)
         return;
     audsrv_set_format(&fmt);
     audsrv_set_volume(MAX_VOLUME);
+    audio_room = audsrv_queued();
+    audio_room += audsrv_available();
     audsrv_play_audio(silence, sizeof(silence)); /* the queue is full from the first frame on */
+    audio_free = new_sema(1);
+    audio_wake = new_sema(0);
+    start_thread(audio_thread, stack, sizeof(stack), 30);
 }
 
 static void audio_push(void)
@@ -491,9 +540,8 @@ static void audio_push(void)
 
     if (!audio_ok)
         return;
-    queued = audsrv_queued();
-    if (audsrv_available() >= gb_audio_count * 4)
-        audsrv_play_audio((char *)gb_audio, gb_audio_count * 4);
+    queued = audio_queued;
+    audio_send(gb_audio, gb_audio_count * 4);
     /* The TV and the sound chip run on different clocks: stretch by up to 0.5% to keep the queue level */
     want = GAME_RATE + (AUDIO_TARGET - queued) / 26;
     if (want > GAME_RATE + 240) want = GAME_RATE + 240;
@@ -526,6 +574,7 @@ int main(int argc, char *argv[])
         gb_ram_dirty = 0;
         save_start();
     }
+    ChangeThreadPriority(GetThreadId(), 40);
     pads_open();
     video_start();
     audio_start();
@@ -574,7 +623,7 @@ int main(int argc, char *argv[])
                 quiet = 0;
         }
     }
-    audsrv_stop_audio();
+    audio_stop();
     if (gb_battery && !save_now())
         fail("the save could not be written", save_path);
     leave();

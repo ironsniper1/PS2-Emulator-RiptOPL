@@ -137,6 +137,16 @@ void ResetSpeedMap(void);
 extern CMemory Memory;
 void S9xDeinterleaveMode2(void);
 
+/* What reading and writing memory needs, in one word for each block: the address, the speed and whether it is RAM. In
+ * separate tables they cost the PS2 up to three cache misses at every access. 0 where it takes more than memory. */
+#define PACKED_SPEED (sizeof(void*) == 8 ? 56 : 25)
+#define PACKED_RAM   (PACKED_SPEED + 5)
+#define PACKED_BASE(e)  ((uint8_t*) ((e) & (((uintptr_t) 1 << PACKED_SPEED) - 1)))
+#define PACKED_CYCLES(e) ((int32_t) ((e) >> PACKED_SPEED) & 31)
+extern uintptr_t S9xReadMap  [MEMMAP_NUM_BLOCKS];
+extern uintptr_t S9xWriteMap [MEMMAP_NUM_BLOCKS];
+void S9xPackMaps(uint32_t block, uint32_t count); /* after a change of Map, WriteMap, MemorySpeed or BlockIsRAM */
+
 uint8_t S9xGetByte(uint32_t Address);
 uint16_t S9xGetWord(uint32_t Address);
 void S9xSetByte(uint8_t Byte, uint32_t Address);

@@ -71,7 +71,7 @@ ALWAYS_INLINE uint32_t FindTile(uint32_t Tile, uint8_t** pixels, const uint16_t*
       *colours = DirectColourMaps[(Tile >> 10) & BG.PaletteMask];
    }
    else
-      *colours = &IPPU.ScreenColors[(((Tile >> 10) & BG.PaletteMask) << BG.PaletteShift) + BG.StartPalette];
+      *colours = &ScreenColors[(((Tile >> 10) & BG.PaletteMask) << BG.PaletteShift) + BG.StartPalette];
    return state;
 }
 
@@ -198,6 +198,29 @@ ALWAYS_INLINE void DrawRows(const int mode, const int wide, const int flip, cons
       {
          uint64_t depths = ((const LooseEight*) d)->v;
          uint64_t passes = PassMask(depths, limits);
+#ifdef _EE
+         if (mode == PLAIN)
+         {
+            if (state != SOLID_TILE)
+            {
+               uint64_t row = NonzeroMask(*(const Eight*) bp);
+               passes &= flip ? Reverse8(row) : row;
+            }
+            if (passes == ~0ull)
+            {
+               EIGHT(COPY)
+               ((LooseEight*) d)->v = fresh;
+            }
+            else if (passes)
+            {
+               uint16_t* const c = FastTables.Row;
+#define COLLECT(n) c[n] = colours[PIXEL(n)];
+               EIGHT(COLLECT)
+               Merge8(s, c, passes);
+               ((LooseEight*) d)->v = depths ^ ((depths ^ fresh) & passes);
+            }
+         }
+#else
          if (mode == PLAIN)
          {
             if (passes == ~0ull)
@@ -217,6 +240,7 @@ ALWAYS_INLINE void DrawRows(const int mode, const int wide, const int flip, cons
                EIGHT(TEST_AND_PLOT)
             }
          }
+#endif
          else
          {
             if (state != SOLID_TILE)
@@ -227,8 +251,7 @@ ALWAYS_INLINE void DrawRows(const int mode, const int wide, const int flip, cons
             if (passes)
             {
 #ifdef _EE
-               uint16_t __attribute__((aligned(16))) c[8];
-#define COLLECT(n) c[n] = colours[PIXEL(n)];
+               uint16_t* const c = FastTables.Row;
                EIGHT(COLLECT)
                Blend8(mode, s, c, &s[delta], ((const LooseEight*) sub)->v, fixed4, passes);
 #else

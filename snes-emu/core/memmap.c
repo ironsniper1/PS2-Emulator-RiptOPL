@@ -1428,6 +1428,7 @@ void InitROM(bool Interleaved)
    Settings.Shutdown = true;
    ResetSpeedMap();
    ApplyROMFixes();
+   S9xPackMaps(0, MEMMAP_NUM_BLOCKS);
    sprintf(Memory.ROMName, "%s", Safe(Memory.ROMName));
    sprintf(Memory.ROMId, "%s", Safe(Memory.ROMId));
    sprintf(Memory.CompanyId, "%s", Safe(Memory.CompanyId));
@@ -1444,6 +1445,7 @@ void FixROMSpeed(void)
    for (c = 0x800; c < 0x1000; c++)
       if (c & 0x8 || c & 0x400)
          Memory.MemorySpeed [c] = (uint8_t) CPU.FastROMSpeed;
+   S9xPackMaps(0x800, 0x800);
 }
 
 void ResetSpeedMap(void)

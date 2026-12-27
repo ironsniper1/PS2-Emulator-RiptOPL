@@ -76,23 +76,29 @@ static INLINE void CLEAR_IRQ_SOURCE(uint32_t M)
       CPU.Flags &= ~IRQ_PENDING_FLAG;
 }
 
+#ifdef _EE
+#define OPCODES(table, copy) ((SOpcodes*) FastTables.Main [copy])
+#else
+#define OPCODES(table, copy) table
+#endif
+
 static INLINE void S9xFixCycles(void)
 {
    if (CheckEmulation())
-      ICPU.S9xOpcodes = S9xOpcodesE1;
+      ICPU.S9xOpcodes = OPCODES(S9xOpcodesE1, 0);
    else if (CheckMemory())
    {
       if (CheckIndex())
-         ICPU.S9xOpcodes = S9xOpcodesM1X1;
+         ICPU.S9xOpcodes = OPCODES(S9xOpcodesM1X1, 1);
       else
-         ICPU.S9xOpcodes = S9xOpcodesM1X0;
+         ICPU.S9xOpcodes = OPCODES(S9xOpcodesM1X0, 2);
    }
    else
    {
       if (CheckIndex())
-         ICPU.S9xOpcodes = S9xOpcodesM0X1;
+         ICPU.S9xOpcodes = OPCODES(S9xOpcodesM0X1, 3);
       else
-         ICPU.S9xOpcodes = S9xOpcodesM0X0;
+         ICPU.S9xOpcodes = OPCODES(S9xOpcodesM0X0, 4);
    }
 }
 

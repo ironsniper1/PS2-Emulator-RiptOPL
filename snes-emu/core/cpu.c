@@ -62,7 +62,14 @@ void S9xResetCPU()
    CPU.IRQCycleCount = 0;
    S9xSetPCBase(ICPU.Registers.PC);
 
-   ICPU.S9xOpcodes = S9xOpcodesE1;
+#ifdef _EE
+   memcpy(FastTables.Main [0], S9xOpcodesE1, sizeof(FastTables.Main [0]));
+   memcpy(FastTables.Main [1], S9xOpcodesM1X1, sizeof(FastTables.Main [0]));
+   memcpy(FastTables.Main [2], S9xOpcodesM1X0, sizeof(FastTables.Main [0]));
+   memcpy(FastTables.Main [3], S9xOpcodesM0X1, sizeof(FastTables.Main [0]));
+   memcpy(FastTables.Main [4], S9xOpcodesM0X0, sizeof(FastTables.Main [0]));
+#endif
+   ICPU.S9xOpcodes = OPCODES(S9xOpcodesE1, 0);
    ICPU.CPUExecuting = true;
 
    S9xUnpackStatus();

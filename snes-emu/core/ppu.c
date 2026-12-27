@@ -95,7 +95,7 @@ void S9xFixColourBrightness()
       IPPU.Red [i] = IPPU.XB [PPU.CGDATA [i] & 0x1f];
       IPPU.Green [i] = IPPU.XB [(PPU.CGDATA [i] >> 5) & 0x1f];
       IPPU.Blue [i] = IPPU.XB [(PPU.CGDATA [i] >> 10) & 0x1f];
-      IPPU.ScreenColors [i] = BUILD_PIXEL(IPPU.Red [i], IPPU.Green [i], IPPU.Blue [i]);
+      ScreenColors [i] = BUILD_PIXEL(IPPU.Red [i], IPPU.Green [i], IPPU.Blue [i]);
    }
 }
 
@@ -1772,7 +1772,7 @@ static void CommonPPUReset()
    IPPU.RenderedScreenHeight = SNES_HEIGHT;
    IPPU.XB = NULL;
    for (c = 0; c < 256; c++)
-      IPPU.ScreenColors [c] = c;
+      ScreenColors [c] = c;
    S9xFixColourBrightness();
    IPPU.PreviousLine = IPPU.CurrentLine = 0;
 

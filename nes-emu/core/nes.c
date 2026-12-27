@@ -33,23 +33,132 @@ const uint8_t nes_palette[64][3] = {
 #define LINE_DOTS  341
 #define FRAME_DOTS (262 * LINE_DOTS)
 
-static int32_t clk; /* dots since the start of the frame */
+/* ---- working memory ----
+ * What is used all the time. On the PS2 it lives in the scratchpad, 16 KB that are as fast as the data cache and never
+ * miss: spread over main memory, some of it could share a place in the 8 KB cache and slow a game to half its speed. */
+typedef struct
+{
+    U8 start, loop, konst, vol, div, decay; /* envelope */
+    U8 enabled, halt, len;
+} Env;
+typedef struct
+{
+    Env e;
+    U8 duty, pos, sw_en, sw_period, sw_neg, sw_shift, sw_div, sw_reload, ones;
+    U16 timer;
+    int cnt;
+} Pulse;
+
+typedef struct
+{
+    U8 ram[0x800];
+    U64 wide[256]; /* one bitplane byte -> eight bytes, FF for a set bit */
+    U64 line[34];
+    U64 backdrop, mix[4][3];
+    U8 solid[40], oam[256], pal[32];
+    const U8 *prg[4];
+    U8 *chr[8], *nt[4];
+    int32_t clk; /* dots since the start of the frame */
+
+    U8 ppu_ctrl, ppu_mask, ppu_status, ppu_latch, oam_addr, ppu_buf, ppu_w, ppu_x;
+    U16 ppu_v, ppu_t;
+    U8 nmi_pending, irq_mapper, irq_frame, fc_mode5, fc_inhibit;
+    U8 pad_shift[2], pad_strobe;
+    int mix_grey, sprites_height;
+
+    Pulse pulse[2];
+    struct
+    {
+        U8 enabled, halt, len, linear, reload_val, reload, pos;
+        U16 timer;
+        int cnt;
+    } tri;
+    struct
+    {
+        Env e;
+        U8 mode;
+        U16 lfsr;
+        int period, cnt;
+    } noise;
+    struct
+    {
+        U8 irq_en, loop, level, shift, bits, buffer, has_buffer, silent, irq;
+        U16 addr, cur;
+        int len, left, period, cnt;
+    } dmc;
+    int fc_time, fc_step;
+    int32_t apu_clk;
+    int samp_acc, samp_cycles;
+    int32_t samp_sum, hp_acc;
+
+    U8 cycles_of[256];
+    U8 line_count[NES_H], line_sprites[NES_H][8];
+} Hot;
+
+#ifdef _EE
+#define hot (*(Hot *)0x70000000)
+_Static_assert(sizeof(Hot) <= 0x4000, "larger than the scratchpad");
+#else
+static Hot hot;
+#endif
+#define ram            hot.ram
+#define wide           hot.wide
+#define line           hot.line
+#define backdrop       hot.backdrop
+#define mix            hot.mix
+#define solid          hot.solid
+#define oam            hot.oam
+#define pal            hot.pal
+#define prg            hot.prg
+#define chr            hot.chr
+#define nt             hot.nt
+#define clk            hot.clk
+#define ppu_ctrl       hot.ppu_ctrl
+#define ppu_mask       hot.ppu_mask
+#define ppu_status     hot.ppu_status
+#define ppu_latch      hot.ppu_latch
+#define oam_addr       hot.oam_addr
+#define ppu_buf        hot.ppu_buf
+#define ppu_w          hot.ppu_w
+#define ppu_x          hot.ppu_x
+#define ppu_v          hot.ppu_v
+#define ppu_t          hot.ppu_t
+#define nmi_pending    hot.nmi_pending
+#define irq_mapper     hot.irq_mapper
+#define irq_frame      hot.irq_frame
+#define fc_mode5       hot.fc_mode5
+#define fc_inhibit     hot.fc_inhibit
+#define pad_shift      hot.pad_shift
+#define pad_strobe     hot.pad_strobe
+#define mix_grey       hot.mix_grey
+#define sprites_height hot.sprites_height
+#define pulse          hot.pulse
+#define tri            hot.tri
+#define noise          hot.noise
+#define dmc            hot.dmc
+#define fc_time        hot.fc_time
+#define fc_step        hot.fc_step
+#define apu_clk        hot.apu_clk
+#define samp_acc       hot.samp_acc
+#define samp_cycles    hot.samp_cycles
+#define samp_sum       hot.samp_sum
+#define hp_acc         hot.hp_acc
+#define cycles_of      hot.cycles_of
+#define line_count     hot.line_count
+#define line_sprites   hot.line_sprites
+
 
 /* ---- cartridge ---- */
 static const U8 *prg_rom, *chr_rom;
 static int prg_banks8, chr_banks1; /* sizes in 8 KB and 1 KB banks */
 static U8 chr_ram[0x2000];
 static int chr_is_ram, four_screen;
-static const U8 *prg[4];
-static U8 *chr[8];
 static U8 ciram[0x1000];
-static U8 *nt[4];
 
 enum { MIRROR_H, MIRROR_V, MIRROR_A, MIRROR_B };
 
 static U8 m1_shift, m1_count, m1_ctrl, m1_chr0, m1_chr1, m1_prg;
 static U8 m3_sel, m3_reg[8], m3_latch, m3_counter, m3_reload, m3_enable;
-static U8 irq_mapper;
 
 static void set_prg8(int slot, int bank)
 {
@@ -197,44 +306,7 @@ static void mapper_write(U16 a, U8 v)
 }
 
 /* ---- APU ---- */
-typedef struct
-{
-    U8 start, loop, konst, vol, div, decay; /* envelope */
-    U8 enabled, halt, len;
-} Env;
-typedef struct
-{
-    Env e;
-    U8 duty, pos, sw_en, sw_period, sw_neg, sw_shift, sw_div, sw_reload, ones;
-    U16 timer;
-    int cnt;
-} Pulse;
-
-static Pulse pulse[2];
-static struct
-{
-    U8 enabled, halt, len, linear, reload_val, reload, pos;
-    U16 timer;
-    int cnt;
-} tri;
-static struct
-{
-    Env e;
-    U8 mode;
-    U16 lfsr;
-    int period, cnt;
-} noise;
-static struct
-{
-    U8 irq_en, loop, level, shift, bits, buffer, has_buffer, silent, irq;
-    U16 addr, cur;
-    int len, left, period, cnt;
-} dmc;
-static U8 fc_mode5, fc_inhibit, irq_frame;
-static int fc_time, fc_step;
-static int32_t apu_clk;
-static int samp_step = 38182, samp_acc, samp_cycles; /* 1/1024 CPU cycles per sample */
-static int32_t samp_sum, hp_acc;
+static int samp_step = 38182; /* 1/1024 CPU cycles per sample */
 
 static const U8 len_table[32] = {10, 254, 20, 2, 40, 4, 80, 6, 160, 8, 60, 10, 14, 12, 26, 14,
                                  12, 16, 24, 18, 48, 20, 96, 22, 192, 24, 72, 26, 16, 28, 32, 30};
@@ -554,12 +626,6 @@ static U8 apu_status(void)
 }
 
 /* ---- PPU ---- */
-static U8 ppu_ctrl, ppu_mask, ppu_status, ppu_latch, oam_addr, ppu_buf, ppu_w, ppu_x;
-static U16 ppu_v, ppu_t;
-static U8 oam[256], pal[32];
-static U8 nmi_pending;
-static U64 wide[256]; /* one bitplane byte -> eight bytes, FF for a set bit */
-
 static void ppu_tables(void)
 {
     for (int i = 0; i < 256; i++) {
@@ -571,10 +637,8 @@ static void ppu_tables(void)
 }
 
 /* The colours of the background, as eight equal bytes to mix with the masks in wide[]: a pixel is
- * backdrop ^ (low & mix[p][0]) ^ (high & mix[p][1]) ^ (low & high & mix[p][2]) */
-static U64 backdrop, mix[4][3];
-static int mix_grey; /* the mask they were made with; 0 when a colour has changed */
-
+ * backdrop ^ (low & mix[p][0]) ^ (high & mix[p][1]) ^ (low & high & mix[p][2]). mix_grey is the mask they were made
+ * with, or 0 when a colour has changed. */
 static void make_mix(int grey)
 {
     const U64 all = 0x0101010101010101ULL;
@@ -590,10 +654,8 @@ static void make_mix(int grey)
     }
 }
 
-/* The first 8 sprites of every line, and how many there are; 9 stands for more than 8 */
-static U8 line_sprites[NES_H][8], line_count[NES_H];
-static int sprites_height; /* what they were made for; 0 when sprites have changed */
-
+/* line_sprites: the first 8 sprites of every line, line_count: how many there are, 9 for more than 8. sprites_height is
+ * what they were made for, or 0 when sprites have changed. */
 static void find_sprites(int height)
 {
     sprites_height = height;
@@ -688,8 +750,7 @@ static void ppu_write(int reg, U8 v)
 static int render_line(int y, int draw)
 {
     typedef struct { U64 v; } __attribute__((packed, may_alias)) Loose; /* eight pixels at any address */
-    static U64 line[34];
-    U8 solid[34], *bg = (U8 *)line + ppu_x, *out = nes_fb[y]; /* solid: a bit for each pixel that is not backdrop */
+    U8 *bg = (U8 *)line + ppu_x, *out = nes_fb[y]; /* solid: a bit for each pixel that is not backdrop */
     int height = (ppu_ctrl & 0x20) ? 16 : 8, grey = (ppu_mask & 1) ? 0x30 : 0x3F, hit = -1, n, zero;
 
     if (!(ppu_mask & 0x18)) {
@@ -714,25 +775,27 @@ static int render_line(int y, int draw)
         make_mix(grey);
 
     if (ppu_mask & 8) {
-        U16 v = ppu_v;
-        int fine = v >> 12, table = (ppu_ctrl & 0x10) << 8;
+        const int row = ppu_v & 0x3E0, attrs = 0x3C0 | (row >> 4 & 0x38), down = row >> 4 & 4;
+        const U8 *name = nt[(ppu_v >> 10) & 3], *patterns[4];
+        const U64 back = backdrop;
+        int x = ppu_v & 31;
+        for (int i = 0; i < 4; i++)
+            patterns[i] = chr[(ppu_ctrl & 0x10) >> 2 | i] + (ppu_v >> 12 & 7);
         for (int i = 0; i < 33; i++) {
-            const U8 *name = nt[(v >> 10) & 3];
-            int tile = table + name[v & 0x3FF] * 16 + fine;
-            const U8 *c = chr[tile >> 10] + (tile & 0x3FF);
+            int tile = name[row | x];
+            const U8 *c = patterns[tile >> 6] + (tile & 63) * 16;
             int lo = c[0], hi = c[8];
             solid[i] = lo | hi;
             if (lo | hi) {
-                int attr = name[0x3C0 | ((v >> 4) & 0x38) | ((v >> 2) & 7)] >> (((v >> 4) & 4) | (v & 2));
-                const U64 *m = mix[attr & 3];
+                const U64 *m = mix[name[attrs | x >> 2] >> (down | (x & 2)) & 3];
                 U64 l = wide[lo], h = wide[hi];
-                line[i] = backdrop ^ (l & m[0]) ^ (h & m[1]) ^ (l & h & m[2]);
+                line[i] = back ^ (l & m[0]) ^ (h & m[1]) ^ (l & h & m[2]);
             } else
-                line[i] = backdrop;
-            if ((v & 31) == 31)
-                v = (v & ~31) ^ 0x400;
-            else
-                v++;
+                line[i] = back;
+            if (++x == 32) {
+                x = 0;
+                name = nt[(ppu_v >> 10 & 3) ^ 1];
+            }
         }
         if (!(ppu_mask & 2)) {
             memcpy(bg, &backdrop, 8);
@@ -797,10 +860,8 @@ static void scroll_next_line(void)
 static void scroll_reload_x(void) { ppu_v = (ppu_v & ~0x041F) | (ppu_t & 0x041F); }
 
 /* ---- CPU ---- */
-static U8 ram[0x800];
 static U8 A, X, Y, S, P;
 static U16 PC;
-static U8 pad_shift[2], pad_strobe;
 
 enum { FC = 1, FZ = 2, FI = 4, FD = 8, FB = 16, FU = 32, FV = 64, FN = 128 };
 
@@ -829,7 +890,7 @@ typedef struct {
     U32 p;     /* V, I and D */
     U32 carry; /* 0 or 1 */
     U32 nz;    /* the last result: Z is set when the low 8 bits are 0, N when bit 7 or 8 is set */
-    int32_t clk;
+    int32_t time;  /* clk */
     int look;  /* an interrupt may be due */
 } Cpu;
 
@@ -896,9 +957,9 @@ FAST U8 cpu_rd(Cpu *c, U32 a)
         return ram[a & 0x7FF];
     if (a & 0x8000)
         return prg[(a >> 13) & 3][a & 0x1FFF];
-    at = c->clk;
+    at = c->time;
     v = slow_read(a, &at);
-    c->clk = at;
+    c->time = at;
     c->look = 1;
     return v;
 }
@@ -909,9 +970,9 @@ FAST U8 cpu_fetch(Cpu *c, U32 a)
     U8 v;
     if (__builtin_expect(a & 0x8000, 1))
         return prg[(a >> 13) & 3][a & 0x1FFF];
-    at = c->clk;
+    at = c->time;
     v = slow_read(a, &at);
-    c->clk = at;
+    c->time = at;
     c->look = 1;
     return v;
 }
@@ -920,9 +981,9 @@ FAST void cpu_wr(Cpu *c, U32 a, U8 v)
     if (a < 0x2000)
         ram[a & 0x7FF] = v;
     else {
-        int32_t at = c->clk;
+        int32_t at = c->time;
         slow_write(a, v, &at);
-        c->clk = at;
+        c->time = at;
         c->look = 1;
     }
 }
@@ -940,12 +1001,12 @@ FAST void set_flags(Cpu *c, U8 v)
 }
 FAST void cpu_load(Cpu *c)
 {
-    c->a = A, c->x = X, c->y = Y, c->s = S, c->pc = PC, c->clk = clk;
+    c->a = A, c->x = X, c->y = Y, c->s = S, c->pc = PC, c->time = clk;
     set_flags(c, P);
 }
 FAST void cpu_store(const Cpu *c)
 {
-    A = c->a, X = c->x, Y = c->y, S = c->s, PC = c->pc, clk = c->clk;
+    A = c->a, X = c->x, Y = c->y, S = c->s, PC = c->pc, clk = c->time;
     P = flags(c) | FU;
 }
 
@@ -999,7 +1060,7 @@ FAST U8 op_rra(Cpu *c, U8 m) { m = op_ror(c, m); op_adc(c, m); return m; }
 FAST U8 op_dcp(Cpu *c, U8 m) { m--; op_cmp(c, A, m); return m; }
 FAST U8 op_isb(Cpu *c, U8 m) { m++; op_sbc(c, m); return m; }
 
-static const U8 cycles_of[256] = {
+static const U8 cycle_table[256] = {
     7, 6, 2, 8, 3, 3, 5, 5, 3, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
     6, 6, 2, 8, 3, 3, 5, 5, 4, 2, 2, 2, 4, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
     6, 6, 2, 8, 3, 3, 5, 5, 3, 2, 2, 2, 3, 4, 6, 6, 2, 5, 2, 8, 4, 4, 6, 6, 2, 4, 2, 7, 4, 4, 7, 7,
@@ -1016,7 +1077,7 @@ FAST U16 a_izx(Cpu *c) { U8 z = cpu_fetch(c, NEXT) + X; return ram[z] | ram[(U8)
 FAST U16 a_izy(Cpu *c) { U8 z = cpu_fetch(c, NEXT); return ram[z] | ram[(U8)(z + 1)] << 8; }
 FAST U16 idx(U16 base, U8 i) { return base + i; }
 /* indexed reads take one more cycle when they cross a page */
-FAST U16 idx_r(Cpu *c, U16 base, U8 i) { U16 a = base + i; if ((a ^ base) & 0xFF00) c->clk += 3; return a; }
+FAST U16 idx_r(Cpu *c, U16 base, U8 i) { U16 a = base + i; if ((a ^ base) & 0xFF00) c->time += 3; return a; }
 #define ZP    cpu_fetch(c, NEXT)
 #define ZPX   (U8)(cpu_fetch(c, NEXT) + X)
 #define ZPY   (U8)(cpu_fetch(c, NEXT) + Y)
@@ -1044,13 +1105,31 @@ FAST U16 idx_r(Cpu *c, U16 base, U8 i) { U16 a = base + i; if ((a ^ base) & 0xFF
 #define COMBO(base, op)                            \
     RMW(base + 0x03, op, IZX) RMW(base + 0x07, op, ZP) RMW(base + 0x0F, op, ABS) RMW(base + 0x13, op, IZY) \
     RMW(base + 0x17, op, ZPX) RMW(base + 0x1B, op, ABY) RMW(base + 0x1F, op, ABX)
-#define BRANCH(code, cond)                         \
+/* Most games wait for the next picture in a loop that reads one byte of RAM (or in a jump to itself). Nothing changes until
+ * the next interrupt, so all rounds that would end before `until` are done at once. d is the branch, v the byte. */
+#define WAIT_LOOP(again)                                                                   \
+    if (__builtin_expect(d == -4 || d == -5, 0) && !c->look && (PC & 0x8000)) {            \
+        U32 load = cpu_fetch(c, PC), at = cpu_fetch(c, PC + 1), step = d == -4 ? 18 : 21;  \
+        if (d == -5)                                                                       \
+            at |= cpu_fetch(c, PC + 2) << 8;                                               \
+        if (load == (d == -4 ? 0xA5 : 0xAD) && at < 0x2000 && ((PC - d) ^ PC) < 0x100) {   \
+            U8 v = ram[at & 0x7FF];                                                        \
+            if (again && until - 1 - c->time >= (int32_t)step) {                           \
+                c->time += (until - 1 - c->time) / (int32_t)step * (int32_t)step;          \
+                A = v;                                                                     \
+                NZ(v);                                                                     \
+            }                                                                              \
+        }                                                                                  \
+    }
+#define BRANCH(code, cond) BRANCH_OR_WAIT(code, cond, 0)
+#define BRANCH_OR_WAIT(code, cond, again)                         \
     case code: {                                   \
         int8_t d = cpu_fetch(c, NEXT);                       \
         if (cond) {                                \
             U16 to = PC + d;                       \
-c->clk += ((to ^ PC) & 0xFF00) ? 6 : 3;   \
+c->time += ((to ^ PC) & 0xFF00) ? 6 : 3;   \
             PC = to;                               \
+            WAIT_LOOP(again)                       \
         }                                          \
         break;                                     \
     }
@@ -1060,23 +1139,23 @@ static void cpu_run(int32_t until)
     Cpu now, *c = &now;
 
     cpu_load(c);
-    while (c->clk < until) {
+    while (c->time < until) {
         U8 op;
 
         if (c->look && nmi_pending) {
             nmi_pending = 0;
             interrupt(c, 0xFFFA, flags(c) | FU);
-            c->clk += 21;
+            c->time += 21;
             continue;
         }
         if (c->look && (irq_mapper | irq_frame | dmc.irq) && !(c->p & FI)) {
             interrupt(c, 0xFFFE, flags(c) | FU);
-            c->clk += 21;
+            c->time += 21;
             continue;
         }
         c->look = 0;
         op = cpu_fetch(c, NEXT);
-        c->clk += cycles_of[op] * 3;
+        c->time += cycles_of[op] * 3;
         switch (op) {
             ALU(0x00, op_ora)
             ALU(0x20, op_and)
@@ -1103,14 +1182,14 @@ static void cpu_run(int32_t until)
             case 0x4A: A = op_lsr(c, A); break;
             case 0x6A: A = op_ror(c, A); break;
 
-            BRANCH(0x10, !N_SET)
-            BRANCH(0x30, N_SET)
+            BRANCH_OR_WAIT(0x10, !N_SET, !(v & 0x80))
+            BRANCH_OR_WAIT(0x30, N_SET, (v & 0x80))
             BRANCH(0x50, !(c->p & FV))
             BRANCH(0x70, c->p & FV)
             BRANCH(0x90, !c->carry)
             BRANCH(0xB0, c->carry)
-            BRANCH(0xD0, !Z_SET)
-            BRANCH(0xF0, Z_SET)
+            BRANCH_OR_WAIT(0xD0, !Z_SET, v)
+            BRANCH_OR_WAIT(0xF0, Z_SET, !v)
 
             case 0x81: cpu_wr(c, IZX, A); break;
             case 0x85: cpu_wr(c, ZP, A); break;
@@ -1181,7 +1260,13 @@ static void cpu_run(int32_t until)
             case 0x08: PUSH(flags(c) | FB | FU); break;
             case 0x28: { U8 v = POP(); set_flags(c, v); break; }
 
-            case 0x4C: PC = ABS; break;
+            case 0x4C: {
+                U32 from = PC - 1;
+                PC = ABS;
+                if (PC == from && !c->look && until - 1 - c->time >= 9)
+                    c->time += (until - 1 - c->time) / 9 * 9;
+                break;
+            }
             case 0x6C: { /* the high byte is read from the same page */
                 U16 a = ABS;
                 PC = cpu_rd(c, a) | cpu_rd(c, (a & 0xFF00) | (U8)(a + 1)) << 8;
@@ -1217,7 +1302,7 @@ static void cpu_run(int32_t until)
             /* The rest halt a real CPU (x2) or are unstable stores no game relies on */
             case 0x9B: case 0x9C: case 0x9E: case 0x9F: case 0xBB: PC = (PC + 2) & 0xFFFF; break;
             case 0x8B: case 0x93: (void)NEXT; break;
-            default: PC = (PC - 1) & 0xFFFF; c->clk = until; break;
+            default: PC = (PC - 1) & 0xFFFF; c->time = until; break;
         }
     }
     cpu_store(c);
@@ -1261,13 +1346,12 @@ int nes_load(const uint8_t *rom, size_t size)
     four_screen = (rom[6] >> 3) & 1;
     nes_battery = (rom[6] >> 1) & 1;
 
-    memset(ram, 0, sizeof(ram));
+    memset(&hot, 0, sizeof(hot));
+    memcpy(cycles_of, cycle_table, sizeof(cycles_of));
     memset(nes_wram, 0, sizeof(nes_wram));
     memset(chr_ram, 0, sizeof(chr_ram));
     memset(ciram, 0, sizeof(ciram));
     memset(oam, 0xFF, sizeof(oam));
-    memset(pal, 0, sizeof(pal));
-    mix_grey = sprites_height = 0;
     memset(nes_fb, 0x0F, sizeof(nes_fb));
     nes_wram_dirty = 0;
     ppu_tables();

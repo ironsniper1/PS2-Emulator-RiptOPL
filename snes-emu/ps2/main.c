@@ -117,7 +117,6 @@ static void start_iop(void)
 
 static void leave(void)
 {
-    audsrv_stop_audio();
     padEnd();
     if (return_elf[0]) {
         char *args[1] = {return_elf};
@@ -188,6 +187,27 @@ static void fail(const char *what, const char *detail)
     while (!(pad_held(0) & PAD_START))
         DelayThread(20000);
     leave();
+}
+
+/* ---- threads ---- */
+/* The game runs at 40: sound (30) goes before it, writing saves (100) uses what time it leaves */
+static int new_sema(int count)
+{
+    ee_sema_t sema = {0};
+    sema.init_count = count;
+    sema.max_count = 1;
+    return CreateSema(&sema);
+}
+
+static void start_thread(void *func, void *stack, int size, int priority)
+{
+    ee_thread_t thread = {0};
+    thread.func = func;
+    thread.stack = stack;
+    thread.stack_size = size;
+    thread.gp_reg = &_gp;
+    thread.initial_priority = priority;
+    StartThread(CreateThread(&thread), NULL);
 }
 
 /* ---- files ---- */
@@ -281,11 +301,8 @@ static int save_write(const char *path)
     return close(fd) >= 0 && ok;
 }
 
-static int save_store(void)
+static int save_write_all(void)
 {
-    if (!memcmp(saved, sram, sram_size))
-        return 1;
-    memcpy(saved, sram, sram_size);
     /* Written beside the old save first, so losing power half way cannot destroy it */
     if (!save_write(save_new())) {
         unlink(save_new());
@@ -299,6 +316,56 @@ static int save_store(void)
         return 0;
     unlink(save_new());
     return 1;
+}
+
+/* Writing takes up to a third of a second on a USB drive, so a thread does it that runs while the game waits for the TV.
+ * It alone uses `saved` while save_busy is set. */
+static volatile int save_busy, save_failed;
+static int save_wake;
+
+static void save_thread(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        WaitSema(save_wake);
+        save_failed = !save_write_all();
+        save_busy = 0;
+    }
+}
+
+static void save_start(void)
+{
+    static u8 stack[16 * 1024] __attribute__((aligned(16)));
+    save_wake = new_sema(0);
+    start_thread(save_thread, stack, sizeof(stack), 100);
+}
+
+/* Copy what is to be written, if there is anything new */
+static int save_take(void)
+{
+    if (!save_failed && !memcmp(saved, sram, sram_size))
+        return 0;
+    memcpy(saved, sram, sram_size);
+    return 1;
+}
+
+/* Returns 0 when the last save is still being written */
+static int save_later(void)
+{
+    if (save_busy)
+        return 0;
+    if (save_take()) {
+        save_busy = 1;
+        SignalSema(save_wake);
+    }
+    return 1;
+}
+
+static int save_now(void)
+{
+    while (save_busy)
+        DelayThread(1000);
+    return !save_take() || save_write_all();
 }
 
 /* ---- video ---- */
@@ -363,7 +430,7 @@ static void video_draw(void)
     while (flip) /* the other buffer is still on screen */
         WaitSema(vsync_sema);
     tex.Height = h;
-    SyncDCache(tex.Mem, (u8 *)tex.Mem + SNES_PITCH * 2 * h);
+    FlushCache(0); /* quicker than looking for each line of the picture */
     gsKit_clear(gs, GS_SETREG_RGBAQ(0, 0, 0, 0x80, 0));
     gsKit_texture_upload(gs, &tex);
     /* Every SNES line becomes two (one if the game itself draws both). 584 wide gives the 8:7 pixels of a
@@ -377,7 +444,7 @@ static void video_draw(void)
     }
     gsKit_prim_sprite_texture(gs, &tex, 28.0f, y, 0.0f, top, 612.0f, gs->Height - y, w, h - top, 1, GS_SETREG_RGBAQ(0x80, 0x80, 0x80, 0x80, 0));
     gsKit_queue_exec(gs);
-    gsKit_finish();
+    dmaKit_wait_fast(); /* the game may draw again; the graphics chip is done well before the TV starts on this picture */
     flip_to = (u64)(gs->ScreenBuffer[gs->ActiveBuffer & 1] / 8192) | (u64)(gs->Width / 64) << 9 | (u64)gs->PSM << 15;
     flip = 1;
     gs->ActiveBuffer ^= 1;
@@ -391,16 +458,57 @@ static void wait_vblank(int target)
 }
 
 /* ---- sound ---- */
-static int audio_ok;
+/* A call to the I/O processor takes a while, and there are two for every frame. A thread of its own waits for them while
+ * the game goes on. */
+static int audio_ok, audio_room, audio_free, audio_wake, audio_bytes;
+static volatile int audio_queued; /* what was still to be played, one frame ago */
+static char audio_data[4 * 700] __attribute__((aligned(64)));
+
+static void audio_thread(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        int queued;
+        WaitSema(audio_wake);
+        queued = audsrv_queued();
+        if (audio_room - queued >= audio_bytes)
+            audsrv_play_audio(audio_data, audio_bytes);
+        audio_queued = queued;
+        SignalSema(audio_free);
+    }
+}
+
+static void audio_send(const void *data, int bytes)
+{
+    WaitSema(audio_free);
+    memcpy(audio_data, data, bytes);
+    audio_bytes = bytes;
+    SignalSema(audio_wake);
+}
+
+static void audio_stop(void)
+{
+    if (!audio_ok)
+        return;
+    WaitSema(audio_free); /* the last call is over, and there will be no more */
+    audio_ok = 0;
+    audsrv_stop_audio();
+}
 
 static void audio_start(void)
 {
+    static u8 stack[8 * 1024] __attribute__((aligned(16)));
     struct audsrv_fmt_t fmt = {SNES_AUDIO_RATE, 16, 2};
     audio_ok = audsrv_init() == 0;
     if (!audio_ok)
         return;
     audsrv_set_format(&fmt);
     audsrv_set_volume(MAX_VOLUME);
+    audio_room = audsrv_queued();
+    audio_room += audsrv_available();
+    audio_free = new_sema(1);
+    audio_wake = new_sema(0);
+    start_thread(audio_thread, stack, sizeof(stack), 30);
 }
 
 static void audio_push(void)
@@ -411,7 +519,7 @@ static void audio_push(void)
 
     if (!audio_ok)
         return;
-    queued = audsrv_queued();
+    queued = audio_queued;
     /* The TV and the sound chip run on different clocks: up to 3 samples more or less keep the queue level */
     part += snes_is_pal() ? 640 * 256 : 136670; /* 32000 / 59.94 = 533.87 */
     frames = part >> 8;
@@ -419,8 +527,7 @@ static void audio_push(void)
     if (queued < AUDIO_TARGET - 1000) frames += 3;
     if (queued > AUDIO_TARGET + 1000) frames -= 3;
     snes_mix(pcm, frames);
-    if (audsrv_available() >= frames * 4)
-        audsrv_play_audio((char *)pcm, frames * 4);
+    audio_send(pcm, frames * 4);
 }
 int main(int argc, char *argv[])
 {
@@ -443,7 +550,9 @@ int main(int argc, char *argv[])
         memcpy(saved, sram, sram_size);
         save_locate();
         save_load();
+        save_start();
     }
+    ChangeThreadPriority(GetThreadId(), 40);
     pads_open();
     audio_start();
     video_start();
@@ -481,15 +590,12 @@ int main(int argc, char *argv[])
         if (sram_size) {
             if (snes_sram_written()) {
                 quiet = 1;
-            } else if (quiet && ++quiet > 120) {
+            } else if (quiet && ++quiet > 120 && save_later())
                 quiet = 0;
-                save_store();
-                next = vblanks + 1;
-            }
         }
     }
-    audsrv_stop_audio();
-    if (sram_size && !save_store())
+    audio_stop();
+    if (sram_size && !save_now())
         fail("the save could not be written", save_path);
     leave();
     return 0;

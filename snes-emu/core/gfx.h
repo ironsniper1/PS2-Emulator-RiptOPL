@@ -84,6 +84,11 @@ typedef struct
       uint16_t HOffset;
    } BG [4];
 } SLineData;
+#ifdef _EE
+#define LineData ((SLineData*) FastTables.Lines)
+#else
+extern SLineData LineData [240];
+#endif
 
 #define H_FLIP 0x4000
 #define V_FLIP 0x8000

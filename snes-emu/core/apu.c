@@ -82,6 +82,10 @@ void S9xResetAPU()
 
    for (i = 0; i < 256; i++)
       S9xAPUCycles [i] = S9xAPUCycleLengths [i] * IAPU.OneCycle;
+#ifdef _EE
+   memcpy(FastTables.Apu, S9xApuOpcodes, sizeof(FastTables.Apu));
+   memcpy(FastTables.ApuCycles, S9xAPUCycles, sizeof(FastTables.ApuCycles));
+#endif
 
    APU.DSP [APU_ENDX] = 0;
    APU.DSP [APU_KOFF] = 0;

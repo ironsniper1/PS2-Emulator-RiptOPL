@@ -52,7 +52,10 @@ uint8_t* HDMABasePointers [8];
 HOT SBG BG;
 
 HOT SGFX GFX;
+#ifndef _EE
 SLineData LineData[240];
+uint16_t ScreenColors [256];
+#endif
 SLineMatrixData LineMatrixData [240];
 
 uint8_t Mode7Depths [2];

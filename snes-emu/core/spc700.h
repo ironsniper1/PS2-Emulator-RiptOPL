@@ -62,11 +62,20 @@ typedef struct
 /* Needed by ILLUSION OF GAIA */
 #define ONE_APU_CYCLE 21
 
+#ifdef _EE
+#define APU_EXECUTE1() \
+{ \
+    uint32_t op = *IAPU.PC; \
+    APU.Cycles += FastTables.ApuCycles [op]; \
+    (*FastTables.Apu [op]) (); \
+}
+#else
 #define APU_EXECUTE1() \
 { \
     APU.Cycles += S9xAPUCycles [*IAPU.PC]; \
     (*S9xApuOpcodes[*IAPU.PC]) (); \
 }
+#endif
 
 /* Runs the sound CPU up to a point in time, or until it finds itself waiting for something */
 void S9xAPURun(int32_t until);

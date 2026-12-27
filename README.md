@@ -147,6 +147,7 @@ These are the saves the cartridge itself made with a battery. There are no save 
 - They are kept as files in the `SAVES` folder next to the game, one per game, with the game's name.
 - They are written about 2 seconds after the game stops changing its save memory, and again when you leave with the button
   combination above. **Leave that way before you switch the console off**, because some games are only saved then.
+- The game carries on while a save is written.
 - The new save is written beside the old one before replacing it, so losing power half way should not destroy it.
 - `.srm` files are plain copies of the cartridge's memory. SNES ones work with Snes9x and RetroArch, and Genesis ones are in
   the form RetroArch's PicoDrive core uses, so you can move your progress between a PC and the PS2.
@@ -306,6 +307,27 @@ heavy: layers filled with small tiles, many sprites and all the sound channels.
 
 They were measured in PCSX2, which does not imitate the PS2's memory caches. **A real console will be slower than this by an
 unknown amount.**
+
+### Changes since v0.3.0
+
+The tables above were made before these changes. NES and SNES now keep their busiest data in the 16 KB of fast memory inside
+the PS2's processor, and draw backgrounds with less work. On all four consoles the game no longer waits for the sound chip.
+
+These numbers cannot be compared with the ones above. They come from a simulator that does imitate the PS2's memory caches,
+over 250 frames of each game. They leave out the PS2 side: files, sound output and sending the picture to the TV. They are
+estimates, not measurements on a console.
+
+| Game | v0.3.0, average | Now, average | v0.3.0, heaviest frame | Now, heaviest frame |
+|---|---|---|---|---|
+| Super Mario Bros. (NES) | 27% | 20% | 29% | 22% |
+| Super Mario Bros. 2 (NES) | 27% | 21% | 31% | 26% |
+| Super Mario Bros. 3 (NES) | 32% | 24% | 35% | 27% |
+| Super Mario World (SNES) | 76% | 66% | 123% | 110% |
+| Zelda: A Link to the Past (SNES) | 56% | 46% | 66% | 54% |
+| Super Mario Kart (SNES) | 49% | 43% | 54% | 48% |
+
+By the same estimate, Sonic The Hedgehog takes 39% on average and 74% at most, and the two Game Boy games above about 20%.
+Genesis and Game Boy emulation itself did not change.
 
 ## Troubleshooting
 
